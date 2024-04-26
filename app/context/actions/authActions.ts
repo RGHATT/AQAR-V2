@@ -1,0 +1,171 @@
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  UserCredential,
+  signOut,
+  GoogleAuthProvider,
+  signInWithCredential,
+} from "firebase/auth";
+import {
+  FIREBASE_APP,
+  FIREBASE_AUTH,
+  FIRESTORE_DB,
+} from "../../../services/firebase/config";
+import store from "../store";
+import { Dispatch, UnknownAction } from "redux";
+import { ThunkAction } from "redux-thunk";
+import {
+  SignUpData,
+  AuthAction,
+  SET_USER,
+  User,
+  SET_LOADING,
+  SIGN_OUT,
+  SignInData,
+  SET_ERROR,
+  NEED_VERIFICATION,
+  SET_SUCCESS,
+} from "../types";
+import { RootState } from "../reducers";
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+/*
+import {
+  GoogleSignin,
+  GoogleSigninButton,
+  statusCodes,
+} from "@react-native-google-signin/google-signin";
+*/
+export const signup = (
+  data: SignUpData,
+  onError: () => void
+): ThunkAction<void, RootState, null, AuthAction> => {
+  return async (dispatch) => {
+    try {
+      const res = await createUserWithEmailAndPassword(
+        FIREBASE_AUTH,
+        data.email,
+        data.password
+      );
+      if (res.user) {
+        const userData: User = {
+          email: data.email,
+          displayName: data.displayName,
+          id: res.user.uid,
+          isAdmin: false,
+          phoneNumber: data.phoneNumber,
+        };
+        await setDoc(doc(FIRESTORE_DB, "users", userData.id), userData);
+        dispatch({
+          type: SET_USER,
+          payload: userData,
+        });
+      }
+    } catch (error: any) {
+      onError();
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};
+
+export const signIn = (
+  data: SignInData,
+  onError: () => void
+): ThunkAction<void, RootState, null, AuthAction> => {
+  return async (dispatch) => {
+    try {
+      const res = await signInWithEmailAndPassword(
+        FIREBASE_AUTH,
+        data.email,
+        data.password
+      );
+      if (res.user) {
+        const docSnap = await getDoc(doc(FIRESTORE_DB, "users", res.user.uid));
+        if (docSnap.exists()) {
+          console.log("Document data:", docSnap.data());
+
+          const docData = docSnap.data() as User;
+          const userData: User = {
+            email: docData.email,
+            displayName: docData.displayName,
+            id: res.user.uid,
+            isAdmin: docData.isAdmin,
+            phoneNumber: docData.phoneNumber,
+          };
+          dispatch({
+            type: SET_USER,
+            payload: userData,
+          });
+        } else {
+          throw console.error("User document is not found!");
+        }
+      }
+    } catch (error: any) {
+      onError();
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};
+
+export const googleSignIn = (
+  onError: () => void
+): ThunkAction<void, RootState, null, AuthAction> => {
+  return async (dispatch) => {
+    try {
+      const idToken = ""; // await GoogleSignin.signIn();
+      const googleCredential = GoogleAuthProvider.credential(idToken);
+
+      const res = await signInWithCredential(FIREBASE_AUTH, googleCredential);
+
+      if (res.user) {
+        const docSnap = await getDoc(doc(FIRESTORE_DB, "users", res.user.uid));
+        if (docSnap.exists()) {
+          console.log("Document data:", docSnap.data());
+
+          const docData = docSnap.data() as User;
+          const userData: User = {
+            email: docData.email,
+            displayName: docData.displayName,
+            id: res.user.uid,
+            isAdmin: docData.isAdmin,
+            phoneNumber: docData.phoneNumber,
+          };
+          dispatch({
+            type: SET_USER,
+            payload: userData,
+          });
+        } else {
+          throw console.error("User document is not found!");
+        }
+      }
+    } catch (error: any) {
+      onError();
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};
+
+export const logout = (): ThunkAction<void, RootState, null, AuthAction> => {
+  return async (dispatch) => {
+    try {
+      await signOut(FIREBASE_AUTH);
+      dispatch({
+        type: SIGN_OUT,
+      });
+    } catch (error: any) {
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};
+//Google SignIN
