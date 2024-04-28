@@ -1,5 +1,5 @@
 import * as React from "react";
-import TabNavigator from "../components/TabNavigator";
+import TabNavigator from "./components/TabNavigator";
 import LoginScreen from "./screens/LoginScreen";
 import {
   ActivityIndicator,
@@ -13,7 +13,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import RegisterScreen from "./screens/RegisterScreen";
 import PropertyDetailsScreen from "./screens/PropertyDetailsScreen";
-import { FIREBASE_AUTH, FIRESTORE_DB } from "../services/firebase/config";
+import { FIREBASE_AUTH, FIRESTORE_DB } from "./firebase/config";
 import { Provider, useSelector } from "react-redux";
 import store from "./context/store";
 import { useDispatch } from "react-redux";
@@ -41,6 +41,7 @@ export default function MainContainer() {
 
           const docData = docSnap.data() as User;
           const userData: User = {
+            pfp: docData.pfp,
             email: docData.email,
             displayName: docData.displayName,
             id: user.uid,

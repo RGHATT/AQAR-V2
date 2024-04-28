@@ -8,10 +8,10 @@ import {
   Button,
 } from "react-native";
 import React, { useState, useEffect } from "react";
-import CustomInput from "../../components/Input/CustomInput";
+import CustomInput from "../components/Input/CustomInput";
 import { styled } from "nativewind";
 import tailwind from "twrnc";
-import CustomButton from "../../components/Input/CustomButton";
+import CustomButton from "../components/Input/CustomButton";
 
 import { useDispatch } from "react-redux";
 import { signup } from "../context/actions/authActions";
@@ -109,6 +109,8 @@ export default function RegisterScreen({ navigation }: any) {
           Create a new account
         </Text>
         <CustomInput
+          secureTextEntry={false}
+          keyboardType="default"
           isIncorrect={validationStatus.displayName}
           value={displayName}
           OnChangeText={(value) => setDisplayName(value)}
@@ -116,6 +118,8 @@ export default function RegisterScreen({ navigation }: any) {
           label="Name"
         />
         <CustomInput
+          secureTextEntry={false}
+          keyboardType="default"
           isIncorrect={validationStatus.email}
           value={email}
           OnChangeText={(value) => setEmail(value)}
@@ -123,6 +127,8 @@ export default function RegisterScreen({ navigation }: any) {
           label="Email"
         />
         <CustomInput
+          secureTextEntry={false}
+          keyboardType="numeric"
           isIncorrect={validationStatus.phoneNumber}
           value={phoneNumber}
           OnChangeText={(value) => setPhoneNumber(value)}
@@ -130,6 +136,8 @@ export default function RegisterScreen({ navigation }: any) {
           label="Phone Number"
         />
         <CustomInput
+          secureTextEntry={true}
+          keyboardType="default"
           isIncorrect={validationStatus.password}
           value={password}
           OnChangeText={(value) => {
@@ -139,6 +147,8 @@ export default function RegisterScreen({ navigation }: any) {
           label="Password"
         />
         <CustomInput
+          secureTextEntry={true}
+          keyboardType="default"
           isIncorrect={validationStatus.password}
           value={passwordConfirmation}
           OnChangeText={(value) => setpasswordConfirmation(value)}

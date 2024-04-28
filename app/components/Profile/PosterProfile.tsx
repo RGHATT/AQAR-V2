@@ -1,0 +1,84 @@
+import { View, Text, Image, TouchableOpacity, Linking } from "react-native";
+import React from "react";
+import tailwind from "twrnc";
+import { Icon } from "@rneui/base";
+import { useSelector } from "react-redux";
+import { User } from "../../context/types";
+
+interface IposterProfileProps {
+  userData: User | undefined;
+}
+
+export default function PosterProfile({ userData }: IposterProfileProps) {
+  function handleCallOwner() {
+    if (userData == undefined) return;
+    const phoneUrl = `tel:${userData.phoneNumber}`;
+    Linking.openURL(phoneUrl);
+  }
+
+  function handleMessageOwner() {
+    if (userData == undefined) return;
+    const whatsappUrl = `whatsapp://send?phone=+216${userData.phoneNumber}`;
+    Linking.openURL(whatsappUrl);
+  }
+
+  if (userData == undefined) return;
+
+  return (
+    <View
+      style={tailwind`flex flex-row justify-start items-center w-10/12 h-18 bg-[#EEF4FF] rounded-full `}
+    >
+      <TouchableOpacity activeOpacity={0.9}>
+        <View style={tailwind`flex flex-row items-center`}>
+          <Image
+            style={tailwind`aspect-1 w-18 rounded-full`}
+            source={{
+              uri: userData.pfp,
+            }}
+          />
+          <View style={tailwind`ml-4 h-full`}>
+            <Text style={tailwind`font-bold text-lg h-6 p-0 mt-4`}>
+              {userData.displayName}
+            </Text>
+            <Text
+              style={tailwind`font-400 text-slate-500 text-base h-5 p-0  mb-5`}
+            >
+              Owner
+            </Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+      <View
+        style={tailwind`flex-row items-center ml-auto mr-4 h-full justify-center  w-3/12`}
+      >
+        <View style={tailwind`flex flex-row items-center justify-center mx-2`}>
+          <TouchableOpacity
+            onPress={() => {
+              handleCallOwner();
+            }}
+            activeOpacity={0.9}
+            style={tailwind`flex justify-center `}
+          >
+            <Icon size={25} name="call" type="ionicon" color="#4882FE" />
+          </TouchableOpacity>
+        </View>
+        <View style={tailwind`flex flex-row items-center justify-center ml-2`}>
+          <TouchableOpacity
+            onPress={() => {
+              handleMessageOwner();
+            }}
+            activeOpacity={0.9}
+            style={tailwind`flex justify-center `}
+          >
+            <Icon
+              size={25}
+              name="logo-whatsapp"
+              type="ionicon"
+              color="#4882FE"
+            />
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  );
+}

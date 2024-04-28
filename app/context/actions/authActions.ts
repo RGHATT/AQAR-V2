@@ -10,7 +10,7 @@ import {
   FIREBASE_APP,
   FIREBASE_AUTH,
   FIRESTORE_DB,
-} from "../../../services/firebase/config";
+} from "../../firebase/config";
 import store from "../store";
 import { Dispatch, UnknownAction } from "redux";
 import { ThunkAction } from "redux-thunk";
@@ -48,6 +48,7 @@ export const signup = (
       );
       if (res.user) {
         const userData: User = {
+          pfp: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
           email: data.email,
           displayName: data.displayName,
           id: res.user.uid,
@@ -84,10 +85,9 @@ export const signIn = (
       if (res.user) {
         const docSnap = await getDoc(doc(FIRESTORE_DB, "users", res.user.uid));
         if (docSnap.exists()) {
-          console.log("Document data:", docSnap.data());
-
           const docData = docSnap.data() as User;
           const userData: User = {
+            pfp: docData.pfp,
             email: docData.email,
             displayName: docData.displayName,
             id: res.user.uid,
@@ -129,6 +129,8 @@ export const googleSignIn = (
 
           const docData = docSnap.data() as User;
           const userData: User = {
+            pfp: docData.pfp,
+
             email: docData.email,
             displayName: docData.displayName,
             id: res.user.uid,

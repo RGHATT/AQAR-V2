@@ -5,13 +5,10 @@ import {
   Animated,
   TouchableOpacity,
 } from "react-native";
-import React, { useRef, useState } from "react";
-import Map from "../../components/Map/MainMap";
-import { markers } from "../../components/constants";
-import RadioButton from "../../components/Input/RadioButton";
+import React, { useEffect, useRef, useState } from "react";
+import RadioButton from "../components/Input/RadioButton";
 import tailwind from "twrnc";
-import PropertyDetails from "../../components/Display/PropertyDetails";
-import { MarkerData, PropertyType } from "../../types/Types";
+import PropertyDetails from "../components/Display/PropertyDetails";
 import {
   MapPressEvent,
   MarkerPressEvent,
@@ -19,18 +16,53 @@ import {
 } from "react-native-maps";
 import { Icon } from "@rneui/base";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
-import FiltersTab from "../../components/Display/FilterTab";
+import FiltersTab from "../components/Display/FilterTab";
+import { useDispatch, useSelector } from "react-redux";
+import { getAllApprovedPropertyData } from "../context/actions/propertiesActions";
+import { MarkerData, PropertyData } from "../context/types";
+import MainMap from "../components/Map/MainMap";
 
 export default function HomeScreen({ navigation }: any) {
   const animation = useRef(new Animated.Value(-200)).current;
   const translateY = useRef(new Animated.Value(800)).current;
   const [filtersIsOpen, setfiltersIsOpen] = useState(false);
+  const dispatch = useDispatch<any>();
+  const propertiesData = useSelector(
+    (state: any) => state.data.properties
+  ) as PropertyData[];
 
   const [isVisible, setIsVisible] = useState(false);
+
+  const [selectedProperty, setSelectedProperty] = useState<PropertyData>();
+  const [markersData, setMarkersData] = useState<MarkerData[]>();
+
+  useEffect(() => {
+    // Dispatch the action only if data has not been loaded yet
+    dispatch(
+      getAllApprovedPropertyData((error) => {
+        // Optional error callback
+        console.error(error);
+      })
+    );
+  }, [dispatch]); // Include dataLoaded in the dependency array
+
+  useEffect(() => {
+    if (propertiesData == null) return;
+    const markers: MarkerData[] = propertiesData.map((propertyData) => ({
+      latitude: propertyData.coordinates.latitude,
+      longitude: propertyData.coordinates.longitude,
+      latitudeDelta: 5,
+      longitudeDelta: 5,
+      propertyData: propertyData,
+    }));
+    setMarkersData(markers);
+    console.log(markers);
+  }, [propertiesData]); // Include dataLoaded in the dependency array
 
   const onMarkerPress = (event: MarkerPressEvent, marker: MarkerData) => {
     event.preventDefault(); // Stop the event from propagating to the map
     event.stopPropagation();
+    setSelectedProperty(marker.propertyData);
     //mapRef.current?.animateToRegion(marker);
     openPropertyDetails();
     // alert(marker.latitude);
@@ -78,9 +110,9 @@ export default function HomeScreen({ navigation }: any) {
   //Make the API call for fetching all markers data and rendring them
   return (
     <View style={tailwind`flex-1 `}>
-      <Map
+      <MainMap
         onMapPress={onMapPress}
-        markers={markers}
+        markers={markersData ? markersData : []}
         onMarkerPress={onMarkerPress}
       />
       <View style={tailwind`absolute w-full top-15`}>
@@ -102,7 +134,7 @@ export default function HomeScreen({ navigation }: any) {
           { bottom: animation },
         ]}
       >
-        <PropertyDetails navigationObj={navigation} />
+        <PropertyDetails propertyData={selectedProperty} navigationObj={navigation} />
       </Animated.View>
       <TouchableOpacity
         onPress={() => {

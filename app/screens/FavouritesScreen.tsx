@@ -1,9 +1,14 @@
 import { View, Text } from "react-native";
-import React from "react";
+import React, { useEffect } from "react";
 import tw from "twrnc";
-import PropertyDetails from "../../components/Display/PropertyDetails";
+import PropertyDetails from "../components/Display/PropertyDetails";
 
 const FavouritesScreen = ({ navigation }) => {
+
+
+  
+  useEffect(() => {}, []);
+
   return (
     <View style={tw`flex-col w-full h-full bg-[#F9F9F9]`}>
       <View style={tw`pl-5 pt-5 pb-3`}>

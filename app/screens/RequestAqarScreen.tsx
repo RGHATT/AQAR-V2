@@ -1,10 +1,10 @@
 import { View, Text } from "react-native";
 import React from "react";
 import tw from "twrnc";
-import CustomButton from "../../components/Input/CustomButton";
+import CustomButton from "../components/Input/CustomButton";
 import { Icon } from "@rneui/base";
-import AllRequests from "../../components/RequestAqar/AllAqarRequests";
-import AddRequest from "../../components/RequestAqar/AddAqarRequest";
+import AllRequests from "../components/RequestAqar/AllAqarRequests";
+import AddRequest from "../components/RequestAqar/AddAqarRequest";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 
 export default function RequestAqarScreen() {

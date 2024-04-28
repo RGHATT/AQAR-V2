@@ -1,19 +1,32 @@
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import tailwind from "twrnc";
-import CustomCarousel from "../../components/Display/CustomCarousel";
+import CustomCarousel from "../components/Display/CustomCarousel";
 import { Icon } from "@rneui/base";
-import MapLocationPointer from "../../components/Map/MapLocationPointer";
-import DetailsIcon from "../../components/Display/DetailsIcon";
-import PosterProfile from "../../components/Profile/PosterProfile";
-import PropertyFacility from "../../components/Display/PropertyFacility";
-import CustomRangeSlider from "../../components/RangeSlider/CustomRangeSlider";
+import DetailsIcon from "../components/Display/DetailsIcon";
+import PosterProfile from "../components/Profile/PosterProfile";
+import PropertyFacility from "../components/Display/PropertyFacility";
+import { PropertyData, User } from "../context/types";
+import { getUserProfile } from "../context/actions/userProfileActions";
+import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 
-export default function PropertyDetailsScreen({ navigation }: any) {
+export default function PropertyDetailsScreen({ route, navigation }: any) {
+  const { propertyData }: { propertyData: PropertyData } = route.params;
+  const [ownerProfile, setOwnerProfile] = useState<User>();
+
+  useEffect(() => {
+    const fetchOwnerData = async () => {
+      const data = await getUserProfile(propertyData.ownerID);
+      console.log("ownerData " + JSON.stringify(data));
+      setOwnerProfile(data);
+    };
+    fetchOwnerData();
+  }, []);
+
   return (
     <ScrollView>
-      <View style={tailwind`flex flex-col items-center bg-white`}>
-        <View style={tailwind`flex flex-row items-center w-full`}>
+      <View style={tailwind` flex-col items-center bg-white`}>
+        <View style={tailwind` flex-row items-center w-full`}>
           <TouchableOpacity
             onPress={() => {
               navigation.goBack();
@@ -31,20 +44,18 @@ export default function PropertyDetailsScreen({ navigation }: any) {
             Property Details
           </Text>
         </View>
-        <CustomCarousel />
+        <CustomCarousel imageUris={propertyData.images} />
         <View style={tailwind`w-full`}>
-          <Text style={tailwind` font-bold text-3xl text-start ml-5	mt-2 mb-1`}>
-            Modernica Apartment
+          <Text style={tailwind` font-bold text-3xl ml-5	mt-2 mb-1`}>
+            {propertyData.title}
           </Text>
         </View>
         <View style={tailwind`flex flex-row items-center w-full`}>
           <View
             style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[#EEF4FF] ml-5	`}
           >
-            <Text
-              style={tailwind` font-bold text-sm text-center text-blue-500`}
-            >
-              Apartment
+            <Text style={tailwind`font-bold text-sm text-center text-blue-500`}>
+              {propertyData.category}
             </Text>
           </View>
           <View
@@ -53,51 +64,70 @@ export default function PropertyDetailsScreen({ navigation }: any) {
             <Text
               style={tailwind` font-bold text-base text-center text-blue-500`}
             >
-              2500$
+              {propertyData.price}
             </Text>
           </View>
           <TouchableOpacity
             activeOpacity={0.8}
             style={tailwind`flex justify-center ml-auto bg-[#EEF4FF] rounded-full w-12 h-12 mr-7`}
           >
-            <Icon size={30} name="heart" type="ionicon" color="#4882FE" />
+            <Icon
+              size={30}
+              name="heart-outline"
+              type="ionicon"
+              color="#4882FE"
+            />
           </TouchableOpacity>
         </View>
         <View style={tailwind`flex flex-row w-full items-center  my-2`}>
-          <DetailsIcon iconName="bed" iconType="ionicon" label="2" />
-          <DetailsIcon iconName="shower" iconType="fontawesome" label="2" />
           <DetailsIcon
+            amount={propertyData.pieces.toString()}
+            iconName="door-front"
+            iconType="MaterialIcons"
+            label={"Pieces"}
+          />
+          <DetailsIcon
+            amount={propertyData.floors.toString()}
+            iconName="stairs"
+            iconType="MaterialIcons"
+            label={"Floors"}
+          />
+          <DetailsIcon
+            amount={propertyData.area.toString() + " m"}
             iconName="resize-full-screen"
             iconType="entypo"
-            label="200m"
+            label="Area"
           />
         </View>
         <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
 
-        <View style={tailwind`w-full px-6`}>
+        {/* <View style={tailwind`w-full px-6`}>
           <Text style={tailwind`font-bold text-2xl`}>Description :</Text>
           <Text style={tailwind`text-slate-600 py-2`}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eget
             leo in nisl laoreet vestibulum ut in ante. Nulla auctor non sem vel
             blandit. Curabitur semper felis quis augue maximus condimentum.
           </Text>
-        </View>
+        </View> */}
         <View style={tailwind`flex flex-col w-full px-6`}>
           <Text style={tailwind`font-bold text-2xl`}>Facilities: </Text>
           <View
             style={tailwind`flex flex-row items-center justify-start w-full`}
           >
-            <PropertyFacility name="Garage" iconName="car" iconType="ionicon" />
-            <PropertyFacility
-              name="Electricity"
-              iconName="electric-bolt"
-              iconType="materialicon"
-            />
-            <PropertyFacility
-              name="Water"
-              iconName="water"
-              iconType="ionicon"
-            />
+            {propertyData.garage ? (
+              <PropertyFacility
+                name="Garage"
+                iconName="car"
+                iconType="ionicon"
+              />
+            ) : (
+              ""
+            )}
+            {propertyData.isNew ? (
+              <PropertyFacility name="New" iconName="new" iconType="entypo" />
+            ) : (
+              <PropertyFacility name="Used" iconName="hand" iconType="entypo" />
+            )}
           </View>
         </View>
         <View style={tailwind`w-10.6/12 my-2 mt-4 h-0.5 bg-slate-100`}></View>
@@ -108,28 +138,84 @@ export default function PropertyDetailsScreen({ navigation }: any) {
           >
             <Icon size={25} color={"#4882FE"} name="location" type="ionicon" />
             <Text style={tailwind`font-medium text-base`}>
-              123 address address address address
+              {propertyData.address}
             </Text>
+          </View>
+          <View
+            style={tailwind`flex flex-row my-1 w-11/12 items-center justify-center`}
+          >
+            <View
+              style={tailwind`bg-[#EEF4FF] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
+            >
+              <Text style={tailwind`font-bold text-base`}>Governorate:</Text>
+            </View>
+            <View
+              style={tailwind`bg-[#EEF4FF] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
+            >
+              <Text style={tailwind`font-bold text-base`}>
+                {propertyData.governorate}
+              </Text>
+            </View>
+          </View>
+          <View
+            style={tailwind`flex flex-row my-1 w-11/12 items-center justify-center`}
+          >
+            <View
+              style={tailwind`bg-[#EEF4FF] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
+            >
+              <Text style={tailwind`font-bold text-base`}>Municipality:</Text>
+            </View>
+            <View
+              style={tailwind`bg-[#EEF4FF] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
+            >
+              <Text style={tailwind`font-bold text-base`}>
+                {propertyData.municipality}
+              </Text>
+            </View>
+          </View>
+          <View
+            style={tailwind`flex flex-row my-1 w-11/12 items-center justify-center`}
+          >
+            <View
+              style={tailwind`bg-[#EEF4FF] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
+            >
+              <Text style={tailwind`font-bold text-base`}>District:</Text>
+            </View>
+            <View
+              style={tailwind`bg-[#EEF4FF] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
+            >
+              <Text style={tailwind`font-bold text-base`}>
+                {propertyData.district}
+              </Text>
+            </View>
           </View>
 
           <View
             style={tailwind`flex-1 w-11/12 bg-black mt-2 h-50 overflow-hidden rounded-lg `}
           >
-            <MapLocationPointer
-              locationData={{
-                latitude: 36.841051634371716,
-                longitude: 10.207817343980363,
-                latitudeDelta: 0.05,
-                longitudeDelta: 0.05,
+            <MapView
+              scrollEnabled={false}
+              style={tailwind`w-full h-full `}
+              provider={PROVIDER_GOOGLE}
+              moveOnMarkerPress={false}
+              toolbarEnabled={false}
+              zoomEnabled={false}
+              initialRegion={{
+                latitude: propertyData.coordinates.latitude,
+                longitude: propertyData.coordinates.longitude,
+                latitudeDelta: 0.2,
+                longitudeDelta: 0.2,
               }}
-            />
+            >
+              <Marker key={0} coordinate={propertyData.coordinates} />
+            </MapView>
           </View>
         </View>
 
         <View
           style={tailwind`mt-2 mb-3 flex items-center justify-center w-full `}
         >
-          <PosterProfile />
+          <PosterProfile userData={ownerProfile} />
         </View>
       </View>
     </ScrollView>

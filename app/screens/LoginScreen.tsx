@@ -8,11 +8,11 @@ import {
   ActivityIndicator,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import CustomInput from "../../components/Input/CustomInput";
+import CustomInput from "../components/Input/CustomInput";
 import { styled } from "nativewind";
 import tailwind from "twrnc";
-import CustomButton from "../../components/Input/CustomButton";
-import { googleSignIn, signIn } from "../../app/context/actions/authActions";
+import CustomButton from "../components/Input/CustomButton";
+import { googleSignIn, signIn } from "../context/actions/authActions";
 import { useDispatch, useSelector } from "react-redux";
 import validator from "validator";
 
@@ -98,6 +98,8 @@ export default function LoginScreen({ navigation }: any) {
         Login to your account
       </Text>
       <CustomInput
+        secureTextEntry={false}
+        keyboardType="default"
         isIncorrect={true}
         value={email}
         OnChangeText={(val) => setEmail(val)}
@@ -105,6 +107,8 @@ export default function LoginScreen({ navigation }: any) {
         label="Email"
       />
       <CustomInput
+        secureTextEntry={true}
+        keyboardType="numeric"
         isIncorrect={true}
         value={password}
         OnChangeText={(val) => setPassword(val)}

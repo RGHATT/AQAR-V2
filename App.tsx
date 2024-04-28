@@ -7,8 +7,8 @@ import store from "./app/context/store";
 
 export default function App() {
   return (
-      <NavigationContainer>
-        <MainContainer />
-      </NavigationContainer>
+    <NavigationContainer>
+      <MainContainer />
+    </NavigationContainer>
   );
 }
