@@ -9,22 +9,22 @@ import CustomDropDown from "../Input/CustomDropDown";
 import CustomRangeSlider from "../Input/CustomRangeSlider";
 import CustomToggle from "../Input/CustomToggle";
 import FiltersToggle from "../Input/FiltersToggle";
+import { FiltersData } from "../../context/types";
 
 interface IFiltersTabProps {
+  filtersData: FiltersData;
+  setFiltersData: (data: FiltersData) => void;
   translateY: Animated.Value;
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export default function FiltersTab({
+  setFiltersData,
+  filtersData,
   translateY,
-  isOpen,
   setIsOpen,
 }: IFiltersTabProps) {
-  const [selected, setSelected] = React.useState("");
-  const [hasGarage, setHasGarage] = React.useState(false);
-  const [isNew, setIsNew] = React.useState(false);
-
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
@@ -55,7 +55,7 @@ export default function FiltersTab({
   return (
     <Animated.View
       style={[
-        tailwind`absolute bottom-0 left-0 right-0 items-center`,
+        tailwind`absolute  bottom-0 left-0 right-0 items-center`,
         {
           transform: [{ translateY: translateY }],
         },
@@ -76,6 +76,11 @@ export default function FiltersTab({
           <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
           <View style={tailwind`h-15`}>
             <RadioButton
+              selectedOption={filtersData.category}
+              setSelected={(value) => {
+                const { category, ...restData } = filtersData;
+                setFiltersData({ category: value, ...restData });
+              }}
               options={[
                 { label: "Apartments", value: "option1" },
                 { label: "Buildings", value: "option2" },
@@ -90,35 +95,98 @@ export default function FiltersTab({
           <CustomDropDown
             label="Governorate:"
             data={governorateData}
-            setSelected={setSelected}
+            setSelected={(value: string) => {
+              const { governorate, ...restData } = filtersData;
+              setFiltersData({ governorate: value, ...restData });
+            }}
           />
           <CustomDropDown
             label="Municipality:"
             data={municipalityData}
-            setSelected={setSelected}
+            setSelected={(value: string) => {
+              const { municipality, ...restData } = filtersData;
+              setFiltersData({ municipality: value, ...restData });
+            }}
           />
           <CustomDropDown
             label="District:"
             data={districtData}
-            setSelected={setSelected}
+            setSelected={(value: string) => {
+              const { district, ...restData } = filtersData;
+              setFiltersData({ district: value, ...restData });
+            }}
           />
-          <CustomRangeSlider label={"Price range"} />
-          <CustomRangeSlider label={"Area range"} />
-          <CustomRangeSlider label={"Number of pieces"} />
+          <CustomRangeSlider
+            start={20000}
+            end={500000}
+            minRange={50000}
+            step={1000}
+            lowValue={filtersData.priceLow}
+            highValue={filtersData.priceHigh}
+            setLowValue={(value) => {
+              const { priceLow, ...restData } = filtersData;
+              setFiltersData({ priceLow: value, ...restData });
+            }}
+            setHighValue={(value) => {
+              const { priceHigh, ...restData } = filtersData;
+              setFiltersData({ priceHigh: value, ...restData });
+            }}
+            label={"Price range"}
+          />
+          <CustomRangeSlider
+            start={10}
+            end={2500}
+            minRange={30}
+            step={10}
+            lowValue={filtersData.areaLow}
+            highValue={filtersData.areaHigh}
+            setLowValue={(value) => {
+              const { areaLow, ...restData } = filtersData;
+              setFiltersData({ areaLow: value, ...restData });
+            }}
+            setHighValue={(value) => {
+              const { areaHigh, ...restData } = filtersData;
+              setFiltersData({ areaHigh: value, ...restData });
+            }}
+            label={"Area range"}
+          />
+          <CustomRangeSlider
+            start={1}
+            end={50}
+            minRange={5}
+            step={1}
+            lowValue={filtersData.piecesLow}
+            highValue={filtersData.piecesHigh}
+            setLowValue={(value) => {
+              const { piecesLow, ...restData } = filtersData;
+              setFiltersData({ piecesLow: value, ...restData });
+            }}
+            setHighValue={(value) => {
+              const { piecesHigh, ...restData } = filtersData;
+              setFiltersData({ piecesHigh: value, ...restData });
+            }}
+            label={"Number of pieces"}
+          />
           <View style={tailwind`flex-row mb-6`}>
             <FiltersToggle
               title="Garage"
               optionOne="Yes"
               optionTwo="No"
-              currentValue={hasGarage}
-              setValue={setHasGarage}
+              currentValue={filtersData.garage}
+              setValue={(value) => {
+                const { garage, ...restData } = filtersData;
+                setFiltersData({ garage: value, ...restData });
+              }}
             />
             <FiltersToggle
               title="Condition"
               optionOne="New"
               optionTwo="Used"
-              currentValue={isNew}
-              setValue={setIsNew}
+              currentValue={filtersData.isNew}
+              setValue={(value) => {
+                const { isNew, ...restData } = filtersData;
+                setFiltersData({ isNew: value, ...restData });
+              }}
             />
           </View>
         </ScrollView>

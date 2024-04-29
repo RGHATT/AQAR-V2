@@ -6,24 +6,66 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import tailwind from "twrnc";
 import ImagePickerButton from "../Input/ImagePickerButton";
 import { Icon } from "@rneui/themed";
-import { PropertyData } from "../../context/types";
+import { PropertyData, User } from "../../context/types";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import {
+  addPropertyToUserFavorites,
+  removePropertyFromUserFavorites,
+} from "../../context/actions/userProfileActions";
 
 interface IPropertyDetailsProps {
   navigationObj: any;
-  propertyData: PropertyData | undefined;
+  propertyData: PropertyData;
 }
 
 export default function PropertyDetails({
   navigationObj,
   propertyData,
 }: IPropertyDetailsProps) {
+  const userData = useSelector((state: any) => state.auth).user as User;
+  const dispatch = useDispatch<any>();
+  const [isFavorited, setIsFavorited] = useState(false);
+
+  useEffect(() => {
+    setIsFavorited(userData.favorites.some((item) => item === propertyData.id));
+
+  }, [userData, propertyData]);
+
   if (propertyData == undefined) {
     return <ActivityIndicator />;
   }
+  if (userData == undefined) {
+    return <ActivityIndicator />;
+  }
+
+  function handleFavoritesClick() {
+    if (!isFavorited) {
+      setIsFavorited(true);
+      dispatch(
+        addPropertyToUserFavorites(userData.id, propertyData.id, (error) => {
+          console.error(error);
+        })
+      );
+    } else {
+      setIsFavorited(false);
+
+      dispatch(
+        removePropertyFromUserFavorites(
+          userData.id,
+          propertyData.id,
+          (error) => {
+            console.error(error);
+          }
+        )
+      );
+    }
+  }
+
 
   return (
     <View
@@ -116,18 +158,19 @@ export default function PropertyDetails({
           style={tailwind`w-3.5/12 h-full flex flex-col justify-center items-center`}
         >
           <TouchableOpacity
+            onPress={() => handleFavoritesClick()}
             activeOpacity={0.8}
             style={tailwind`flex justify-center ml-auto bg-[#EEF4FF] rounded-full w-12 h-12 mr-9`}
           >
             <Icon
               size={30}
-              name="heart-outline"
+              name={isFavorited ? "heart" : "heart-outline"}
               type="ionicon"
               color="#4882FE"
             />
           </TouchableOpacity>
           <Text style={tailwind`font-bold mt-3 mr-3 text-2xl`}>
-            {propertyData.price}
+            {"$" + propertyData.price }
           </Text>
         </View>
       </TouchableOpacity>

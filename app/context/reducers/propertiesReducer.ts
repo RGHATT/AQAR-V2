@@ -2,6 +2,7 @@ import { PropertyData } from "../types";
 
 const initialState = {
   properties: null,
+  favorites: null,
   error: null,
 };
 
@@ -14,6 +15,12 @@ const propertiesReducer = (
       return {
         ...state,
         properties: action.payload,
+        error: null,
+      };
+    case "SET_FAVORITES":
+      return {
+        ...state,
+        favorites: action.payload,
         error: null,
       };
     case "SET_ERROR":

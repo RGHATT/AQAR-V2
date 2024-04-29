@@ -1,6 +1,8 @@
 import { LatLng } from "react-native-maps";
 
 export const SET_ALLPROPERTIES = "SET_ALLPROPERTIES";
+export const SET_FAVORITES = "SET_FAVORITES";
+
 export const SET_USER = "SET_USER";
 export const SIGN_OUT = "SIGN_OUT";
 export const SET_LOADING = "SET_LOADING";
@@ -15,6 +17,7 @@ export interface User {
   id: string;
   isAdmin: boolean;
   phoneNumber: string;
+  favorites: string[];
 }
 
 export interface PropertyData {
@@ -36,6 +39,22 @@ export interface PropertyData {
   approved: boolean;
   ownerID: string;
 }
+
+export interface FiltersData {
+  category: string;
+  governorate: string;
+  municipality: string;
+  district: string;
+  priceLow: number;
+  priceHigh: number;
+  areaLow: number;
+  areaHigh: number;
+  piecesLow: number;
+  piecesHigh: number;
+  garage: boolean;
+  isNew: boolean;
+}
+
 export type MarkerData = {
   latitude: number;
   longitude: number;
@@ -73,6 +92,11 @@ interface SET_ALLPROPERTIES {
   payload: PropertyData[];
 }
 
+interface SET_FAVORITES {
+  type: typeof SET_FAVORITES;
+  payload: PropertyData[];
+}
+
 interface SetUserAction {
   type: typeof SET_USER;
   payload: User;
@@ -101,7 +125,7 @@ interface SetSuccessAction {
   payload: string;
 }
 
-export type PropertyAction = SET_ALLPROPERTIES | SetErrorAction;
+export type PropertyAction = SET_ALLPROPERTIES | SET_FAVORITES | SetErrorAction;
 
 export type AuthAction =
   | SetUserAction

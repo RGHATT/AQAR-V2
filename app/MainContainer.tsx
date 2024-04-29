@@ -47,6 +47,7 @@ export default function MainContainer() {
             id: user.uid,
             isAdmin: docData.isAdmin,
             phoneNumber: docData.phoneNumber,
+            favorites: docData.favorites,
           };
           dispatch({
             type: SET_USER,

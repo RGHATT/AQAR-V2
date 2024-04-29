@@ -1,13 +1,33 @@
-import { View, Text } from "react-native";
-import React, { useEffect } from "react";
+import { View, Text, ActivityIndicator } from "react-native";
+import React, { useEffect, useState } from "react";
 import tw from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
+import {
+  setFavoritedPropertyData,
+  getPropertiesFromIDs,
+} from "../context/actions/propertiesActions";
+import { useSelector } from "react-redux";
+import { PropertyData, User } from "../context/types";
+import { useDispatch } from "react-redux";
 
-const FavouritesScreen = ({ navigation }) => {
+const FavouritesScreen = ({ navigation } :any) => {
+  const userData = useSelector((state: any) => state.auth).user as User;
+  const favoritesData = useSelector((state: any) => state.data)
+    .favorites as PropertyData[];
 
+  const dispatch = useDispatch<any>();
 
-  
-  useEffect(() => {}, []);
+  useEffect(() => {
+    dispatch(
+      setFavoritedPropertyData(userData.favorites, (error) => {
+        console.error(error);
+      })
+    );
+  }, [dispatch]);
+
+  if (favoritesData == undefined) {
+    return <ActivityIndicator />;
+  }
 
   return (
     <View style={tw`flex-col w-full h-full bg-[#F9F9F9]`}>
@@ -18,12 +38,11 @@ const FavouritesScreen = ({ navigation }) => {
         style={tw`w-11/12 self-center h-0.5 rounded-full bg-slate-300`}
       ></View>
       <View style={tw`flex-col`}>
-        <View style={tw`my-3`}>
-          <PropertyDetails navigationObj={navigation} />
-        </View>
-        <View style={tw`my-3`}>
-          <PropertyDetails navigationObj={navigation} />
-        </View>
+        {favoritesData.map((val, index) => (
+          <View key={index} style={tw`my-3`}>
+            <PropertyDetails propertyData={val} navigationObj={navigation} />
+          </View>
+        ))}
       </View>
     </View>
   );

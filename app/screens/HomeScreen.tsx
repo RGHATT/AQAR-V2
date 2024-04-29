@@ -19,7 +19,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 import FiltersTab from "../components/Display/FilterTab";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllApprovedPropertyData } from "../context/actions/propertiesActions";
-import { MarkerData, PropertyData } from "../context/types";
+import { FiltersData, MarkerData, PropertyData } from "../context/types";
 import MainMap from "../components/Map/MainMap";
 
 export default function HomeScreen({ navigation }: any) {
@@ -31,9 +31,43 @@ export default function HomeScreen({ navigation }: any) {
     (state: any) => state.data.properties
   ) as PropertyData[];
 
+  const [filters, setFilters] = useState<FiltersData>({
+    category: "",
+    governorate: "",
+    municipality: "",
+    district: "",
+    priceLow: 20000,
+    priceHigh: 500000,
+    areaLow: 10,
+    areaHigh: 2500,
+    piecesLow: 1,
+    piecesHigh: 50,
+    garage: false,
+    isNew: false,
+  });
+
+  const [filteredData, setFilteredData] = useState<PropertyData[]>();
   const [isVisible, setIsVisible] = useState(false);
 
-  const [selectedProperty, setSelectedProperty] = useState<PropertyData>();
+  const [selectedProperty, setSelectedProperty] = useState<PropertyData>({
+    id: "",
+    images: [],
+    category: "",
+    coordinates: { latitude: 0, longitude: 0 }, // Or a default LatLng object
+    governorate: "",
+    municipality: "",
+    district: "",
+    address: "",
+    title: "",
+    price: 0,
+    area: 0,
+    pieces: 0,
+    floors: 0,
+    garage: false,
+    isNew: false,
+    approved: false,
+    ownerID: "",
+  });
   const [markersData, setMarkersData] = useState<MarkerData[]>();
 
   useEffect(() => {
@@ -46,6 +80,8 @@ export default function HomeScreen({ navigation }: any) {
     );
   }, [dispatch]); // Include dataLoaded in the dependency array
 
+  useEffect(() => {}, [filters]); // Include dataLoaded in the dependency array
+
   useEffect(() => {
     if (propertiesData == null) return;
     const markers: MarkerData[] = propertiesData.map((propertyData) => ({
@@ -56,7 +92,6 @@ export default function HomeScreen({ navigation }: any) {
       propertyData: propertyData,
     }));
     setMarkersData(markers);
-    console.log(markers);
   }, [propertiesData]); // Include dataLoaded in the dependency array
 
   const onMarkerPress = (event: MarkerPressEvent, marker: MarkerData) => {
@@ -107,6 +142,10 @@ export default function HomeScreen({ navigation }: any) {
     }).start();
   };
 
+  function applyFilters(data: FiltersData) {
+    setFilters(data);
+  }
+
   //Make the API call for fetching all markers data and rendring them
   return (
     <View style={tailwind`flex-1 `}>
@@ -134,7 +173,10 @@ export default function HomeScreen({ navigation }: any) {
           { bottom: animation },
         ]}
       >
-        <PropertyDetails propertyData={selectedProperty} navigationObj={navigation} />
+        <PropertyDetails
+          propertyData={selectedProperty}
+          navigationObj={navigation}
+        />
       </Animated.View>
       <TouchableOpacity
         onPress={() => {
@@ -149,6 +191,8 @@ export default function HomeScreen({ navigation }: any) {
         <FontAwesome name="sliders" size={30} color={"#4882FE"} />
       </TouchableOpacity>
       <FiltersTab
+        filtersData={filters}
+        setFiltersData={(data: FiltersData) => applyFilters(data)}
         isOpen={filtersIsOpen}
         setIsOpen={setfiltersIsOpen}
         translateY={translateY}

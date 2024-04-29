@@ -7,12 +7,20 @@ import DetailsIcon from "../components/Display/DetailsIcon";
 import PosterProfile from "../components/Profile/PosterProfile";
 import PropertyFacility from "../components/Display/PropertyFacility";
 import { PropertyData, User } from "../context/types";
-import { getUserProfile } from "../context/actions/userProfileActions";
+import {
+  addPropertyToUserFavorites,
+  getUserProfile,
+  removePropertyFromUserFavorites,
+} from "../context/actions/userProfileActions";
 import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function PropertyDetailsScreen({ route, navigation }: any) {
   const { propertyData }: { propertyData: PropertyData } = route.params;
   const [ownerProfile, setOwnerProfile] = useState<User>();
+  const dispatch = useDispatch<any>();
+  const [isFavorited, setIsFavorited] = useState(false);
+  const userData = useSelector((state: any) => state.auth).user as User;
 
   useEffect(() => {
     const fetchOwnerData = async () => {
@@ -22,6 +30,33 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
     };
     fetchOwnerData();
   }, []);
+
+  useEffect(() => {
+    setIsFavorited(userData.favorites.some((item) => item === propertyData.id));
+  }, [userData, propertyData]);
+
+  function handleFavoritesClick() {
+    if (!isFavorited) {
+      setIsFavorited(true);
+      dispatch(
+        addPropertyToUserFavorites(userData.id, propertyData.id, (error) => {
+          console.error(error);
+        })
+      );
+    } else {
+      setIsFavorited(false);
+
+      dispatch(
+        removePropertyFromUserFavorites(
+          userData.id,
+          propertyData.id,
+          (error) => {
+            console.error(error);
+          }
+        )
+      );
+    }
+  }
 
   return (
     <ScrollView>
@@ -68,12 +103,15 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             </Text>
           </View>
           <TouchableOpacity
+            onPress={() => {
+              handleFavoritesClick();
+            }}
             activeOpacity={0.8}
             style={tailwind`flex justify-center ml-auto bg-[#EEF4FF] rounded-full w-12 h-12 mr-7`}
           >
             <Icon
               size={30}
-              name="heart-outline"
+              name={isFavorited ? "heart" : "heart-outline"}
               type="ionicon"
               color="#4882FE"
             />

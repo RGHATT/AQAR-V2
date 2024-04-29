@@ -1,13 +1,15 @@
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import {
-  addDoc,
   collection,
+  addDoc,
   doc,
+  documentId,
   getDoc,
   getDocs,
   query,
   setDoc,
   where,
+  updateDoc,
 } from "firebase/firestore";
 import { FIREBASE_STORAGE, FIRESTORE_DB } from "../../firebase/config";
 import {
@@ -15,6 +17,8 @@ import {
   PropertyData,
   SET_ALLPROPERTIES,
   SET_ERROR,
+  SET_FAVORITES,
+  User,
 } from "../types";
 import { ThunkAction } from "redux-thunk";
 import { RootState } from "../reducers";
@@ -124,7 +128,40 @@ export const getAllApprovedPropertyData = (
   };
 };
 
-export async function getUserFavorites(uid:string){
+export const setFavoritedPropertyData = (
+  favoritedIDs: string[],
+  onError: (error: any) => void
+): ThunkAction<void, RootState, null, PropertyAction> => {
+  return async (dispatch) => {
+    try {
+      const data = await getPropertiesFromIDs(favoritedIDs);
+      dispatch({
+        type: SET_FAVORITES,
+        payload: data,
+      });
+    } catch (error: any) {
+      onError(error);
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};
 
-  
+export async function getPropertiesFromIDs(IDs: string[]) {
+  if (IDs.length < 1) return [];
+  const q = query(
+    collection(FIRESTORE_DB, "properties"),
+    where(documentId(), "in", IDs)
+  );
+
+  const propertiesDocsSnap = await getDocs(q);
+
+  const data: PropertyData[] = [];
+  propertiesDocsSnap.forEach((doc) => {
+    // doc.data() is never undefined for query doc snapshots
+    data.push({ ...(doc.data() as PropertyData), id: doc.id });
+  });
+  return data;
 }

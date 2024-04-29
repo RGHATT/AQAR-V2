@@ -54,6 +54,7 @@ export const signup = (
           id: res.user.uid,
           isAdmin: false,
           phoneNumber: data.phoneNumber,
+          favorites: [],
         };
         await setDoc(doc(FIRESTORE_DB, "users", userData.id), userData);
         dispatch({
@@ -93,6 +94,7 @@ export const signIn = (
             id: res.user.uid,
             isAdmin: docData.isAdmin,
             phoneNumber: docData.phoneNumber,
+            favorites: docData.favorites,
           };
           dispatch({
             type: SET_USER,
@@ -136,6 +138,7 @@ export const googleSignIn = (
             id: res.user.uid,
             isAdmin: docData.isAdmin,
             phoneNumber: docData.phoneNumber,
+            favorites:docData.favorites
           };
           dispatch({
             type: SET_USER,

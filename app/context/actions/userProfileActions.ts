@@ -34,6 +34,7 @@ import {
   setDoc,
   updateDoc,
 } from "firebase/firestore";
+import { setFavoritedPropertyData } from "./propertiesActions";
 
 export const updatePhoneNumber = (
   uid: string,
@@ -55,6 +56,7 @@ export const updatePhoneNumber = (
         id: data.id,
         isAdmin: data.isAdmin,
         phoneNumber: newPhoneNumber,
+        favorites: data.favorites,
       };
       dispatch({
         type: SET_USER,
@@ -90,6 +92,7 @@ export const updateUserName = (
         id: data.id,
         isAdmin: data.isAdmin,
         phoneNumber: data.phoneNumber,
+        favorites: data.favorites,
       };
       dispatch({
         type: SET_USER,
@@ -109,3 +112,85 @@ export async function getUserProfile(uid: string) {
   const docSnap = await getDoc(doc(FIRESTORE_DB, "users", uid));
   return docSnap.data() as User;
 }
+
+export const addPropertyToUserFavorites = (
+  uid: string,
+  propertyID: string,
+  onError: (error: any) => void
+): ThunkAction<void, RootState, null, AuthAction> => {
+  return async (dispatch) => {
+    try {
+      const docSnap = await getDoc(doc(FIRESTORE_DB, "users", uid));
+      const data = docSnap.data() as User;
+
+      data.favorites.push(propertyID);
+      await updateDoc(docSnap.ref, {
+        favorites: data.favorites,
+      });
+
+      const userData: User = {
+        pfp: data.pfp,
+        email: data.email,
+        displayName: data.displayName,
+        id: data.id,
+        isAdmin: data.isAdmin,
+        phoneNumber: data.phoneNumber,
+        favorites: data.favorites,
+      };
+      dispatch({
+        type: SET_USER,
+        payload: userData,
+      });
+      dispatch(setFavoritedPropertyData(data.favorites, () => {}));
+    } catch (error: any) {
+      onError(error);
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};
+
+export const removePropertyFromUserFavorites = (
+  uid: string,
+  propertyID: string,
+  onError: (error: any) => void
+): ThunkAction<void, RootState, null, AuthAction> => {
+  return async (dispatch) => {
+    try {
+      const docSnap = await getDoc(doc(FIRESTORE_DB, "users", uid));
+      const data = docSnap.data() as User;
+
+      const index = data.favorites.indexOf(propertyID);
+      if (index > -1) {
+        // only splice array when item is found
+        data.favorites.splice(index, 1); // 2nd parameter means remove one item only
+      }
+      await updateDoc(docSnap.ref, {
+        favorites: data.favorites,
+      });
+
+      const userData: User = {
+        pfp: data.pfp,
+        email: data.email,
+        displayName: data.displayName,
+        id: data.id,
+        isAdmin: data.isAdmin,
+        phoneNumber: data.phoneNumber,
+        favorites: data.favorites,
+      };
+      dispatch({
+        type: SET_USER,
+        payload: userData,
+      });
+      dispatch(setFavoritedPropertyData(data.favorites, () => {}));
+    } catch (error: any) {
+      onError(error);
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};

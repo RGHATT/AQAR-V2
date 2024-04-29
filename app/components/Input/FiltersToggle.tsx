@@ -8,7 +8,7 @@ interface ICustomToggleProps {
   optionTwo: boolean | string;
   currentValue: boolean | string;
 
-  setValue: React.Dispatch<React.SetStateAction<boolean>>;
+  setValue: (value: boolean) => void;
 }
 
 export default function FiltersToggle({

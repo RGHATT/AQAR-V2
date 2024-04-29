@@ -11,7 +11,7 @@ export default function CustomDropDown({ label, setSelected, data }: any) {
       <Text style={tailwind`w-30 text-center font-bold text-lg`}>{label}</Text>
       <View style={tailwind` w-40`}>
         <SelectList
-          setSelected={(val: any) => setSelected(val)}
+          setSelected={(val: string) => setSelected(val)}
           data={data}
           save="value"
         />
