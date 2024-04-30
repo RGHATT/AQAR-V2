@@ -7,9 +7,13 @@ import { User } from "../../context/types";
 
 interface IposterProfileProps {
   userData: User | undefined;
+  navigation: any;
 }
 
-export default function PosterProfile({ userData }: IposterProfileProps) {
+export default function PosterProfile({
+  navigation,
+  userData,
+}: IposterProfileProps) {
   function handleCallOwner() {
     if (userData == undefined) return;
     const phoneUrl = `tel:${userData.phoneNumber}`;
@@ -28,7 +32,12 @@ export default function PosterProfile({ userData }: IposterProfileProps) {
     <View
       style={tailwind`flex flex-row justify-start items-center w-10/12 h-18 bg-[#EEF4FF] rounded-full `}
     >
-      <TouchableOpacity activeOpacity={0.9}>
+      <TouchableOpacity
+        onPress={() => {
+          navigation.navigate("PostHistory", { uid: userData.id });
+        }}
+        activeOpacity={0.9}
+      >
         <View style={tailwind`flex flex-row items-center`}>
           <Image
             style={tailwind`aspect-1 w-18 rounded-full`}

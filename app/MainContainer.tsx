@@ -21,6 +21,7 @@ import { useEffect, useState } from "react";
 import tailwind from "twrnc";
 import { SET_USER, User } from "./context/types";
 import { doc, getDoc } from "firebase/firestore";
+import PostHistoryScreen from "./screens/PostHistoryScreen";
 
 export default function MainContainer() {
   const Stack = createNativeStackNavigator();
@@ -79,6 +80,10 @@ export default function MainContainer() {
       <Stack.Screen
         name="PropertyDetails"
         component={PropertyDetailsScreen}
+      ></Stack.Screen>
+      <Stack.Screen
+        name="PostHistory"
+        component={PostHistoryScreen}
       ></Stack.Screen>
 
       <Stack.Screen name="TabNavigator" component={TabNavigator}></Stack.Screen>

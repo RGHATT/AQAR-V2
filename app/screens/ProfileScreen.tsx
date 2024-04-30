@@ -179,6 +179,9 @@ const ProfileScreen = ({ navigation }: any) => {
       <View style={tailwind`w-11/12 h-0.5 rounded-full bg-slate-200`}></View>
       <ScrollView>
         <TouchableOpacity
+          onPress={() => {
+            navigation.navigate("PostHistory", { uid: userData.id });
+          }}
           //  activeOpacity={0.9}
           style={tailwind`flex-row  w-full px-8 pt-7 items-center`}
         >

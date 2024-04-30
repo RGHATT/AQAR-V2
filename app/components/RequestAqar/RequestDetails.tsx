@@ -35,59 +35,70 @@ export default function RequestDetails({
           style={tailwind`flex flex-col w-5/12 mt-5 h-full justify-start items-start`}
         >
           <Text style={tailwind`font-bold text-lg mb-1`}>
-            {`${data.category} request on 2/2/2024`}
+            {`${data.category} Request`}
           </Text>
-          <View style={tailwind`flex flex-row`}>
-            <Icon
-              name="house"
-              size={20}
-              color={"#3062C8"}
-              type="MaterialIcons"
-            />
-            <Text
-              style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
-            >
-              2
-            </Text>
-            <Icon
-              name="bathroom"
-              size={20}
-              color={"#3062C8"}
-              type="MaterialIcons"
-            />
-            <Text
-              style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
-            >
-              2
-            </Text>
-            <Icon name="bed" size={20} color={"#3062C8"} type="MaterialIcons" />
-            <Text
-              style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
-            >
-              2
-            </Text>
-            <Icon
-              name="door-front"
-              size={20}
-              color={"#3062C8"}
-              type="MaterialIcons"
-            />
-            <Text
-              style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
-            >
-              2
+          <View style={tailwind`flex flex-col`}>
+            <View style={tailwind`flex-row items-center`}>
+              <Icon
+                name="resize-sharp"
+                size={20}
+                color={"#3062C8"}
+                type="ionicon"
+              />
+              <Text
+                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+              >
+                {data.areaLow}
+              </Text>
+              <Text
+                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+              >
+                -
+              </Text>
+              <Text
+                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+              >
+                {data.areaHigh}
+              </Text>
+            </View>
+            <View style={tailwind`flex-row items-center`}>
+              <Icon
+                name="door-front"
+                size={20}
+                color={"#3062C8"}
+                type="MaterialIcons"
+              />
+              <Text
+                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+              >
+                {data.piecesLow}
+              </Text>
+              <Text
+                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+              >
+                -
+              </Text>
+              <Text
+                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+              >
+                {data.piecesHigh}
+              </Text>
+            </View>
+          </View>
+          <View style={tailwind`flex flex-row items-center mt-1`}>
+            <Text style={tailwind`text-xs`}>
+              {data.governorate}-{data.municipality}-{data.district}
             </Text>
           </View>
-          <View style={tailwind`flex flex-row items-center mt-8`}></View>
         </View>
         <View
-          style={tailwind`w-3.5/12 h-full flex flex-col justify-center items-center`}
+          style={tailwind`w-3.5/12 h-full flex flex-col justify-center items-center mr-3`}
         >
-          <Text style={tailwind`font-bold mr-3 text-xl`}>
+          <Text style={tailwind`font-bold  text-xl`}>
             {`${data.priceLow}$ `}
           </Text>
-          <Text style={tailwind`font-bold  mr-3 text-xl`}>{`-`}</Text>
-          <Text style={tailwind`font-bold mr-3 text-xl`}>
+          <Text style={tailwind`font-bold  text-xl`}>-</Text>
+          <Text style={tailwind`font-bold text-xl`}>
             {`${data.priceHigh}$ `}
           </Text>
         </View>

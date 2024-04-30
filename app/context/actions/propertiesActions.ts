@@ -165,3 +165,19 @@ export async function getPropertiesFromIDs(IDs: string[]) {
   });
   return data;
 }
+
+export async function getOwnerProperties(uid: string) {
+  const q = query(
+    collection(FIRESTORE_DB, "properties"),
+    where("ownerID", "==", uid)
+  );
+
+  const propertiesDocsSnap = await getDocs(q);
+
+  const data: PropertyData[] = [];
+  propertiesDocsSnap.forEach((doc) => {
+    // doc.data() is never undefined for query doc snapshots
+    data.push({ ...(doc.data() as PropertyData), id: doc.id });
+  });
+  return data;
+}

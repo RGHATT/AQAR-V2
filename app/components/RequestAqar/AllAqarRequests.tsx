@@ -1,13 +1,29 @@
-import { View, Text, ScrollView } from "react-native";
-import React from "react";
+import { View, Text, ScrollView, ActivityIndicator } from "react-native";
+import React, { useEffect } from "react";
 import tailwind from "twrnc";
 import RequestDetails from "./RequestDetails";
 import { useSelector } from "react-redux";
-import { FiltersData } from "../../context/types";
+import { FiltersData, User } from "../../context/types";
+import { useDispatch } from "react-redux";
+import { getAllUserRequests } from "../../context/actions/requestsActions";
 
 export default function AllRequests({ navigation }) {
   const requestsData = useSelector((state: any) => state.requests)
     .myRequests as FiltersData[];
+  const userData = useSelector((state: any) => state.auth).user as User;
+  const dispatch = useDispatch<any>();
+
+  useEffect(() => {
+    dispatch(
+      getAllUserRequests(userData.id, (error) => {
+        console.error(error);
+      })
+    );
+  }, []);
+
+  if (requestsData == null) {
+    return <ActivityIndicator />;
+  }
 
   return (
     <ScrollView>

@@ -253,7 +253,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
         <View
           style={tailwind`mt-2 mb-3 flex items-center justify-center w-full `}
         >
-          <PosterProfile userData={ownerProfile} />
+          <PosterProfile navigation={navigation} userData={ownerProfile} />
         </View>
       </View>
     </ScrollView>
