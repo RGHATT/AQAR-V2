@@ -1,26 +1,16 @@
-import {
-  View,
-  Text,
-  StyleSheet,
-  Animated,
-  TouchableOpacity,
-} from "react-native";
+import { View, Animated, TouchableOpacity } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import RadioButton from "../components/Input/RadioButton";
 import tailwind from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
-import {
-  MapPressEvent,
-  MarkerPressEvent,
-  PanDragEvent,
-} from "react-native-maps";
-import { Icon } from "@rneui/base";
+import { MarkerPressEvent, PanDragEvent } from "react-native-maps";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import FiltersTab from "../components/Display/FilterTab";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllApprovedPropertyData } from "../context/actions/propertiesActions";
 import { FiltersData, MarkerData, PropertyData } from "../context/types";
 import MainMap from "../components/Map/MainMap";
+import { propertyCategories } from "../components/constants";
 
 export default function HomeScreen({ navigation }: any) {
   const animation = useRef(new Animated.Value(-200)).current;
@@ -32,6 +22,7 @@ export default function HomeScreen({ navigation }: any) {
   ) as PropertyData[];
 
   const [filters, setFilters] = useState<FiltersData>({
+    ownerID: "",
     category: "",
     governorate: "",
     municipality: "",
@@ -80,11 +71,39 @@ export default function HomeScreen({ navigation }: any) {
     );
   }, [dispatch]); // Include dataLoaded in the dependency array
 
-  useEffect(() => {}, [filters]); // Include dataLoaded in the dependency array
-
   useEffect(() => {
     if (propertiesData == null) return;
-    const markers: MarkerData[] = propertiesData.map((propertyData) => ({
+    // Assuming properties is your array of PropertyData
+    const filteredProperties = propertiesData.filter((property) => {
+      // Check if each property satisfies the filter conditions
+      return (
+        // Check category
+        (filters.category === "" || property.category === filters.category) &&
+        // Check governorate
+        (filters.governorate === "" ||
+          property.governorate === filters.governorate) &&
+        // Check municipality
+        (filters.municipality === "" ||
+          property.municipality === filters.municipality) &&
+        // Check district
+        (filters.district === "" || property.district === filters.district) &&
+        // Check price range
+        property.price >= filters.priceLow &&
+        property.price <= filters.priceHigh &&
+        // Check area range
+        property.area >= filters.areaLow &&
+        property.area <= filters.areaHigh &&
+        // Check pieces range
+        property.pieces >= filters.piecesLow &&
+        property.pieces <= filters.piecesHigh &&
+        // Check garage
+        (!filters.garage || property.garage) &&
+        // Check isNew
+        (!filters.isNew || property.isNew)
+      );
+    });
+
+    const markers: MarkerData[] = filteredProperties.map((propertyData) => ({
       latitude: propertyData.coordinates.latitude,
       longitude: propertyData.coordinates.longitude,
       latitudeDelta: 5,
@@ -92,7 +111,7 @@ export default function HomeScreen({ navigation }: any) {
       propertyData: propertyData,
     }));
     setMarkersData(markers);
-  }, [propertiesData]); // Include dataLoaded in the dependency array
+  }, [propertiesData, filters]); // Include dataLoaded in the dependency array
 
   const onMarkerPress = (event: MarkerPressEvent, marker: MarkerData) => {
     event.preventDefault(); // Stop the event from propagating to the map
@@ -156,14 +175,12 @@ export default function HomeScreen({ navigation }: any) {
       />
       <View style={tailwind`absolute w-full top-15`}>
         <RadioButton
-          options={[
-            { label: "Apartments", value: "option1" },
-            { label: "Buildings", value: "option2" },
-            { label: "Chalets", value: "option3" },
-            { label: "Villas", value: "option4" },
-            { label: "Shops", value: "option5" },
-            { label: "Workspaces", value: "Workspace" },
-          ]}
+          setSelected={(value) => {
+            const { category, ...restData } = filters;
+            setFilters({ category: value, ...restData });
+          }}
+          selectedOption={filters.category}
+          options={propertyCategories}
           color={"#3062C8"}
         />
       </View>

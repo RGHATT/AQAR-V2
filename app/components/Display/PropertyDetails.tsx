@@ -32,8 +32,8 @@ export default function PropertyDetails({
   const [isFavorited, setIsFavorited] = useState(false);
 
   useEffect(() => {
+    if (propertyData.id == null || userData == null) return;
     setIsFavorited(userData.favorites.some((item) => item === propertyData.id));
-
   }, [userData, propertyData]);
 
   if (propertyData == undefined) {
@@ -65,7 +65,6 @@ export default function PropertyDetails({
       );
     }
   }
-
 
   return (
     <View
@@ -170,7 +169,7 @@ export default function PropertyDetails({
             />
           </TouchableOpacity>
           <Text style={tailwind`font-bold mt-3 mr-3 text-2xl`}>
-            {"$" + propertyData.price }
+            {"$" + propertyData.price}
           </Text>
         </View>
       </TouchableOpacity>

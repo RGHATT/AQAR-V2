@@ -3,12 +3,15 @@ import React from "react";
 import tailwind from "twrnc";
 import ImagePickerButton from "../Input/ImagePickerButton";
 import { Icon } from "@rneui/themed";
+import { FiltersData } from "../../context/types";
 
 interface IRequestDetailsProps {
+  data: FiltersData;
   navigationObj: any;
 }
 
 export default function RequestDetails({
+  data,
   navigationObj,
 }: IRequestDetailsProps) {
   return (
@@ -19,7 +22,7 @@ export default function RequestDetails({
         style={tailwind`flex flex-row justify-center items-center pl-1 bg-white w-full h-full`}
         activeOpacity={0.9}
         onPress={() => {
-          navigationObj.navigate("PropertyDetails", { name: "Jane" });
+          //   navigationObj.navigate("PropertyDetails", { name: "Jane" });
         }}
         // This allows TouchableOpacity to respond to touch events
       >
@@ -32,7 +35,7 @@ export default function RequestDetails({
           style={tailwind`flex flex-col w-5/12 mt-5 h-full justify-start items-start`}
         >
           <Text style={tailwind`font-bold text-lg mb-1`}>
-            Villa request on 2/2/2024
+            {`${data.category} request on 2/2/2024`}
           </Text>
           <View style={tailwind`flex flex-row`}>
             <Icon
@@ -80,8 +83,12 @@ export default function RequestDetails({
         <View
           style={tailwind`w-3.5/12 h-full flex flex-col justify-center items-center`}
         >
-          <Text style={tailwind`font-bold mt-3 mr-3 text-2xl`}>
-            22000- 55000$
+          <Text style={tailwind`font-bold mr-3 text-xl`}>
+            {`${data.priceLow}$ `}
+          </Text>
+          <Text style={tailwind`font-bold  mr-3 text-xl`}>{`-`}</Text>
+          <Text style={tailwind`font-bold mr-3 text-xl`}>
+            {`${data.priceHigh}$ `}
           </Text>
         </View>
       </TouchableOpacity>

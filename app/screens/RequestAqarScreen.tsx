@@ -1,4 +1,4 @@
-import { View, Text } from "react-native";
+import { View, Text, ActivityIndicator } from "react-native";
 import React from "react";
 import tw from "twrnc";
 import CustomButton from "../components/Input/CustomButton";
@@ -12,6 +12,7 @@ export default function RequestAqarScreen() {
 
   const requestsName = "My Requests";
   const addRequestName = "Add Request";
+
   return (
     <TopTab.Navigator
       initialRouteName={requestsName}
@@ -45,7 +46,7 @@ export default function RequestAqarScreen() {
       })}
     >
       <TopTab.Screen name={addRequestName} component={AddRequest} />
-      <TopTab.Screen name={requestsName} component={AllRequests} />
+      <TopTab.Screen name={requestsName} component={AllRequests} /> 
     </TopTab.Navigator>
   );
 }
