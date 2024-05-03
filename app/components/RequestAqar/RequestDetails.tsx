@@ -29,12 +29,12 @@ export default function RequestDetails({
         <View
           style={tailwind`flex items-center mx-2  justify-center  w-3.5/12 h-full `}
         >
-          <Icon name="villa" size={50} type="MaterialIcons" />
+          <Icon name="villa" color={"#4CBB17"} size={50} type="MaterialIcons" />
         </View>
         <View
           style={tailwind`flex flex-col w-5/12 mt-5 h-full justify-start items-start`}
         >
-          <Text style={tailwind`font-bold text-lg mb-1`}>
+          <Text style={tailwind`font-bold text-base mb-1`}>
             {`${data.category} Request`}
           </Text>
           <View style={tailwind`flex flex-col`}>
@@ -42,7 +42,7 @@ export default function RequestDetails({
               <Icon
                 name="resize-sharp"
                 size={20}
-                color={"#3062C8"}
+                color={"#4CBB17"}
                 type="ionicon"
               />
               <Text
@@ -65,7 +65,7 @@ export default function RequestDetails({
               <Icon
                 name="door-front"
                 size={20}
-                color={"#3062C8"}
+                color={"#4CBB17"}
                 type="MaterialIcons"
               />
               <Text
@@ -94,11 +94,11 @@ export default function RequestDetails({
         <View
           style={tailwind`w-3.5/12 h-full flex flex-col justify-center items-center mr-3`}
         >
-          <Text style={tailwind`font-bold  text-xl`}>
+          <Text style={tailwind`font-bold  text-base`}>
             {`${data.priceLow}$ `}
           </Text>
-          <Text style={tailwind`font-bold  text-xl`}>-</Text>
-          <Text style={tailwind`font-bold text-xl`}>
+          <Text style={tailwind`font-bold  text-base`}>-</Text>
+          <Text style={tailwind`font-bold text-base`}>
             {`${data.priceHigh}$ `}
           </Text>
         </View>

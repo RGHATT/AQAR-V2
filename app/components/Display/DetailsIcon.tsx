@@ -22,7 +22,7 @@ export default function DetailsIcon({
         <View
           style={tailwind`flex items-center justify-center rounded-full w-12 h-12 bg-[#EEF4FF]`}
         >
-          <Icon color="#4882FE" name={iconName} type={iconType} />
+          <Icon color="#4CBB17" name={iconName} type={iconType} />
         </View>
         <Text style={tailwind`font-bold`}>{label}</Text>
       </View>

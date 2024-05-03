@@ -8,8 +8,14 @@ import AddAqarScreen from "../screens/AddAqarScreen";
 import RequestAqarScreen from "../screens/RequestAqarScreen";
 import ProfileScreen from "../screens/ProfileScreen";
 import FavouritesScreen from "../screens/FavouritesScreen";
+import AdminScreen from "../screens/AdminScreen";
+import { useSelector } from "react-redux";
+import { User } from "../context/types";
+import tailwind, { useAppColorScheme } from "twrnc";
 
 //Screen names
+const adminName = "Admin";
+
 const homeName = "Home";
 const addAqarName = "Add Aqar";
 const requestAqarName = "Request Aqar";
@@ -18,6 +24,12 @@ const favouritesName = "Favorites";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigator() {
+  const userData = useSelector((state: any) => state.auth).user as User;
+  const [colorScheme, toggleColorScheme, setColorScheme] =
+    useAppColorScheme(tailwind);
+
+  // Update colorScheme state when theme changes
+
   return (
     <Tab.Navigator
       initialRouteName={homeName}
@@ -53,20 +65,36 @@ export default function TabNavigator() {
               iconType = "ionicon";
 
               break;
+            case adminName:
+              iconName = focused ? "settings" : "settings-outline";
+              iconType = "ionicon";
+
+              break;
           }
 
           return (
-            <Icon name={iconName} type={iconType} size={size} color={color} />
+            <Icon name={iconName} type={iconType} size={size} color="#4CBB17" />
           );
         },
         tabBarLabelStyle: {
           paddingBottom: 10,
           fontSize: 10,
           fontWeight: "bold",
+          color: "#808080",
         },
-        tabBarStyle: { paddingBottom: 5, paddingTop: 5, height: 65 },
+        tabBarStyle: {
+          paddingBottom: 5,
+          paddingTop: 5,
+          height: 65,
+          backgroundColor: "#FFFFFF",
+        },
       })}
     >
+      {userData?.isAdmin ? (
+        <Tab.Screen name={adminName} component={AdminScreen} />
+      ) : (
+        <></>
+      )}
       <Tab.Screen name={homeName} component={HomeScreen} />
       <Tab.Screen name={favouritesName} component={FavouritesScreen} />
       <Tab.Screen name={addAqarName} component={AddAqarScreen} />

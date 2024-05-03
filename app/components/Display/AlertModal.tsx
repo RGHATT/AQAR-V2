@@ -25,7 +25,7 @@ export default function AlertModal({
         style={tailwind`flex-1  justify-center items-center bg-opacity-50 bg-gray-900`}
       >
         <View
-          style={tailwind`bg-white flex-col justify-center items-center w-85 h-55 p-4 rounded-lg`}
+          style={tailwind`bg-white flex-col justify-center items-center w-9/12 h-30 p-4 rounded-3xl`}
         >
           <Text
             style={tailwind`text-lg text-center font-bold text-xl mb-2 mt-3`}
@@ -38,7 +38,7 @@ export default function AlertModal({
           >
             <TouchableOpacity
               activeOpacity={0.6}
-              style={tailwind`flex items-center justify-center bg-blue-500 w-5/12 h-6/12 mx-1 rounded-lg`}
+              style={tailwind`flex items-center justify-center bg-[#4CBB17] w-5/12 h-6/12 mx-1 rounded-lg`}
               onPress={() => {
                 OnSubmit();
               }}

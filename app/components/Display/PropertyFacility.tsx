@@ -21,7 +21,7 @@ export default function PropertyFacility({
       <View
         style={tailwind`flex items-center justify-center rounded-full w-17 h-17  bg-[#EEF4FF]`}
       >
-        <Icon size={32} color="#4882FE" name={iconName} type={iconType} />
+        <Icon size={32} color="#4CBB17" name={iconName} type={iconType} />
       </View>
       <Text style={tailwind`w-20 my-1 text-center font-medium`}>{name}</Text>
     </View>

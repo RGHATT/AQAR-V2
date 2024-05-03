@@ -103,15 +103,12 @@ export default function RegisterScreen({ navigation }: any) {
   return (
     <View style={tailwind`flex-1 justify-center w-full h-full`}>
       <ScrollView
-        contentContainerStyle={tailwind`flex-col pt-10 pb-20 w-full items-center justify-center bg-white`}
+        contentContainerStyle={tailwind`flex-col pt-20 pb-20 w-full items-center justify-center bg-white`}
       >
-        <Text style={tailwind`text-3xl text-center font-bold mb-4 text-black`}>
-          Create a new account
-        </Text>
         <CustomInput
           secureTextEntry={false}
           keyboardType="default"
-          isIncorrect={validationStatus.displayName}
+          isIncorrect={!validationStatus.displayName}
           value={displayName}
           OnChangeText={(value) => setDisplayName(value)}
           placeholder="Enter your full name"
@@ -120,7 +117,7 @@ export default function RegisterScreen({ navigation }: any) {
         <CustomInput
           secureTextEntry={false}
           keyboardType="default"
-          isIncorrect={validationStatus.email}
+          isIncorrect={!validationStatus.email}
           value={email}
           OnChangeText={(value) => setEmail(value)}
           placeholder="Enter your email address"
@@ -129,7 +126,7 @@ export default function RegisterScreen({ navigation }: any) {
         <CustomInput
           secureTextEntry={false}
           keyboardType="numeric"
-          isIncorrect={validationStatus.phoneNumber}
+          isIncorrect={!validationStatus.phoneNumber}
           value={phoneNumber}
           OnChangeText={(value) => setPhoneNumber(value)}
           placeholder="Enter your phone number"
@@ -138,7 +135,7 @@ export default function RegisterScreen({ navigation }: any) {
         <CustomInput
           secureTextEntry={true}
           keyboardType="default"
-          isIncorrect={validationStatus.password}
+          isIncorrect={!validationStatus.password}
           value={password}
           OnChangeText={(value) => {
             setPassword(value);
@@ -149,7 +146,7 @@ export default function RegisterScreen({ navigation }: any) {
         <CustomInput
           secureTextEntry={true}
           keyboardType="default"
-          isIncorrect={validationStatus.password}
+          isIncorrect={!validationStatus.password}
           value={passwordConfirmation}
           OnChangeText={(value) => setpasswordConfirmation(value)}
           placeholder="Enter you Password"
@@ -162,17 +159,17 @@ export default function RegisterScreen({ navigation }: any) {
         >
           {errorMessage}
         </Text>
-        {isLoading && <ActivityIndicator size="large" color="#4882FE" />}
+        {isLoading && <ActivityIndicator size="large" color="#009E60" />}
         <CustomButton
           disabled={isLoading}
           title="Sign up"
-          color="#3062C8"
+          color="#009E60"
           onPress={handleSignUp}
         />
         <CustomButton
           disabled={isLoading}
           title="Login To An Existing Account"
-          color="#3062C8"
+          color="#009E60"
           onPress={() => {
             navigation.navigate("Login");
           }}

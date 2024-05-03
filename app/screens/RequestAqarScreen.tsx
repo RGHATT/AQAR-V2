@@ -35,18 +35,25 @@ export default function RequestAqarScreen() {
               break;
           }
 
-          return <Icon name={iconName} type={iconType} color="#4882FE" />;
+          return <Icon name={iconName} type={iconType} color="#4CBB17" />;
+        },
+        indicatorStyle: {
+          backgroundColor: "#4CBB17",
         },
         tabBarLabelStyle: {
-          paddingBottom: 10,
+          paddingBottom: 12,
           fontSize: 10,
           fontWeight: "bold",
         },
-        tabBarStyle: { paddingBottom: 5, paddingTop: 5, height: 65 },
+        tabBarStyle: {
+          paddingBottom: 5,
+          paddingTop: 5,
+          height: 65,
+        },
       })}
     >
       <TopTab.Screen name={addRequestName} component={AddRequest} />
-      <TopTab.Screen name={requestsName} component={AllRequests} /> 
+      <TopTab.Screen name={requestsName} component={AllRequests} />
     </TopTab.Navigator>
   );
 }

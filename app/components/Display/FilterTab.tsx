@@ -3,7 +3,12 @@ import React, { useRef } from "react";
 import tailwind from "twrnc";
 import RadioButton from "../Input/RadioButton";
 import { SelectList } from "react-native-dropdown-select-list";
-import { districtData, governorateData, municipalityData, propertyCategories } from "../constants";
+import {
+  districtData,
+  governorateData,
+  municipalityData,
+  propertyCategories,
+} from "../constants";
 import CustomInput from "../Input/CustomInput";
 import CustomDropDown from "../Input/CustomDropDown";
 import CustomRangeSlider from "../Input/CustomRangeSlider";
@@ -82,7 +87,7 @@ export default function FiltersTab({
                 setFiltersData({ category: value, ...restData });
               }}
               options={propertyCategories}
-              color={"#3062C8"}
+              color={"#4CBB17"}
             />
           </View>
           <CustomDropDown

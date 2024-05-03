@@ -5,6 +5,8 @@ import {
   TextInput,
   Pressable,
   Button,
+  Image,
+  ScrollView,
   ActivityIndicator,
 } from "react-native";
 import React, { useEffect, useState } from "react";
@@ -93,61 +95,71 @@ export default function LoginScreen({ navigation }: any) {
   }, [navigation]);
 
   return (
-    <View style={tailwind`flex-1 w-full items-center justify-center bg-white`}>
-      <Text style={tailwind`text-3xl text-center font-bold mb-4 text-black`}>
-        Login to your account
-      </Text>
-      <CustomInput
-        secureTextEntry={false}
-        keyboardType="default"
-        isIncorrect={true}
-        value={email}
-        OnChangeText={(val) => setEmail(val)}
-        placeholder="Enter your email address"
-        label="Email"
-      />
-      <CustomInput
-        secureTextEntry={true}
-        keyboardType="numeric"
-        isIncorrect={true}
-        value={password}
-        OnChangeText={(val) => setPassword(val)}
-        placeholder="Enter you Password"
-        label="Password"
-      />
-      <Text
-        style={tailwind`${
-          errorMessage ? "" : "absolute"
-        } font-bold text-lg text-[#FF5733]`}
+    <ScrollView contentContainerStyle={tailwind``}>
+      <View
+        style={tailwind`flex-1 flex-col pt-15 pb-25 w-full items-center justify-center bg-white`}
       >
-        {errorMessage}
-      </Text>
-      {isLoading && <ActivityIndicator size="large" color="#4882FE" />}
+        <View
+          style={tailwind`flex-col items-center justify-center w-full h-70`}
+        >
+          <Image
+            style={tailwind`aspect-1 h-full`}
+            source={require("../../assets/logo.png")}
+          />
+        </View>
 
-      <CustomButton
-        disabled={isLoading}
-        title="Login"
-        color="#3062C8"
-        onPress={() => {
-          handleLogin();
-        }}
-      />
-      <CustomButton
+        <CustomInput
+          secureTextEntry={false}
+          keyboardType="default"
+          isIncorrect={!validationStatus.email}
+          value={email}
+          OnChangeText={(val) => setEmail(val)}
+          placeholder="Enter your email address"
+          label="Email"
+        />
+        <CustomInput
+          secureTextEntry={true}
+          keyboardType="default"
+          isIncorrect={!validationStatus.password}
+          value={password}
+          OnChangeText={(val) => setPassword(val)}
+          placeholder="Enter you Password"
+          label="Password"
+        />
+        <Text
+          style={tailwind`${
+            errorMessage ? "" : "absolute"
+          } font-bold text-lg text-[#FF5733]`}
+        >
+          {errorMessage}
+        </Text>
+        {isLoading && <ActivityIndicator size="large" color="#009E60" />}
+
+        <CustomButton
+          disabled={isLoading}
+          title="Login"
+          color="#009E60"
+          onPress={() => {
+            handleLogin();
+          }}
+        />
+        {/* <CustomButton
         disabled={isLoading}
         title="Login with Google"
         color="#3062C8"
         onPress={() => {
           handleLoginWithGoogle();
         }}
-      />
-      <CustomButton
-        disabled={isLoading}
-        title="Register"
-        color="#3062C8"
-        onPress={() => {
-          navigation.navigate("Register");
-        }}
-      />
-    </View>
+      /> */}
+        <CustomButton
+          disabled={isLoading}
+          title="Register"
+          color="#009E60"
+          onPress={() => {
+            navigation.navigate("Register");
+          }}
+        />
+      </View>
+    </ScrollView>
   );
 }

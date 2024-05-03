@@ -34,7 +34,11 @@ import {
   setDoc,
   updateDoc,
 } from "firebase/firestore";
-import { setFavoritedPropertyData } from "./propertiesActions";
+import {
+  getBlobFromUri,
+  setFavoritedPropertyData,
+  uploadImageBlob,
+} from "./propertiesActions";
 
 export const updatePhoneNumber = (
   uid: string,
@@ -100,6 +104,45 @@ export const updateUserName = (
       });
     } catch (error: any) {
       onError();
+      dispatch({
+        type: SET_ERROR,
+        payload: error.message,
+      });
+    }
+  };
+};
+
+export const updateUserImage = (
+  uid: string,
+  imageSrc: string,
+  onError: (error: any) => void
+): ThunkAction<void, RootState, null, AuthAction> => {
+  return async (dispatch) => {
+    try {
+      const blob = await getBlobFromUri(imageSrc);
+      const imageDownloadURL = await uploadImageBlob(blob);
+
+      const docSnap = await getDoc(doc(FIRESTORE_DB, "users", uid));
+      const data = docSnap.data() as User;
+      await updateDoc(docSnap.ref, {
+        pfp: imageDownloadURL,
+      });
+
+      const userData: User = {
+        pfp: imageSrc,
+        email: data.email,
+        displayName: data.displayName,
+        id: data.id,
+        isAdmin: data.isAdmin,
+        phoneNumber: data.phoneNumber,
+        favorites: data.favorites,
+      };
+      dispatch({
+        type: SET_USER,
+        payload: userData,
+      });
+    } catch (error: any) {
+      onError(error);
       dispatch({
         type: SET_ERROR,
         payload: error.message,

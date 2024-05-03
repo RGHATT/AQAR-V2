@@ -20,21 +20,21 @@ export default function FiltersToggle({
 }: ICustomToggleProps) {
   return (
     <View style={tailwind`w-6/12  flex-col justify-center items-center`}>
-      <Text style={tailwind`text-lg font-bold`}>{title}</Text>
+      <Text style={tailwind`text-base font-bold`}>{title}</Text>
       <View style={tailwind`mt-2 flex-row`}>
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => {
             setValue(true);
           }}
-          style={tailwind`flex items-center justify-center w-17 h-13 rounded-l-full ${
-            currentValue ? "bg-[#3062C8]" : "bg-slate-300"
+          style={tailwind`flex items-center justify-center w-15 h-11 rounded-l-full ${
+            currentValue ? "bg-[#4CBB17]" : "bg-slate-300"
           }`}
         >
           <Text
             style={tailwind`${
               currentValue ? "text-white" : "text-black"
-            } font-bold text-base`}
+            } font-bold text-sm`}
           >
             {optionOne}
           </Text>
@@ -44,14 +44,14 @@ export default function FiltersToggle({
           onPress={() => {
             setValue(false);
           }}
-          style={tailwind`flex items-center justify-center w-17 h-13 rounded-r-full ${
-            currentValue ? "bg-slate-300" : "bg-[#3062C8]"
+          style={tailwind`flex items-center justify-center w-15 h-11 rounded-r-full ${
+            currentValue ? "bg-slate-300" : "bg-[#4CBB17]"
           }`}
         >
           <Text
             style={tailwind`${
               currentValue ? "text-black" : "text-white"
-            } font-bold text-base`}
+            } font-bold text-sm`}
           >
             {optionTwo}
           </Text>

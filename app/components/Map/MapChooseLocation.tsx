@@ -18,10 +18,7 @@ import MapView, {
 import * as Location from "expo-location";
 import { useNavigation } from "expo-router";
 import { INITIAL_REGION } from "../constants";
-import { MarkerData, PropertyType } from "../../types/Types";
-import { Colors } from "react-native/Libraries/NewAppScreen";
-import { Icon } from "@rneui/themed";
-import { styled } from "nativewind";
+
 import tailwind from "twrnc";
 
 interface IMapChooseLocationProps {
@@ -81,7 +78,7 @@ export default function MapChooseLocation({
       >
         <TouchableOpacity
           activeOpacity={0.6}
-          style={tailwind` flex items-center  justify-center bg-blue-500 w-5/12 h-7/12 mx-1 rounded-lg`}
+          style={tailwind` flex items-center  justify-center  bg-[#4CBB17] w-5/12 h-7/12 mx-1 rounded-lg`}
           onPress={() => {
             setModalVisible(false);
           }}
@@ -91,7 +88,7 @@ export default function MapChooseLocation({
         <TouchableOpacity
           disabled={markerPosition == null}
           activeOpacity={0.6}
-          style={tailwind`  flex  items-center  justify-center bg-blue-500 w-5/12 h-7/12 mx-1 rounded-lg`}
+          style={tailwind`  flex  items-center  justify-center bg-[#4CBB17] w-5/12 h-7/12 mx-1 rounded-lg`}
           onPress={() => {
             handleSubmit();
           }}

@@ -104,7 +104,7 @@ export default function AddRequest() {
             }}
             selectedOption={data.category}
             options={propertyCategories}
-            color={"#3062C8"}
+            color={"#4CBB17"}
           />
 
           <CustomDropDown
@@ -214,7 +214,7 @@ export default function AddRequest() {
               <CustomButton
                 disabled={isLoading}
                 title="Add Request"
-                color="#3062C8"
+                color="#4CBB17"
                 onPress={() => {
                   handleAddRequest();
                 }}

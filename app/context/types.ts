@@ -1,5 +1,7 @@
 import { LatLng } from "react-native-maps";
 
+export const SET_ADMINALLPROPERTIES = "SET_ADMINALLPROPERTIES";
+
 export const SET_ALLPROPERTIES = "SET_ALLPROPERTIES";
 export const SET_FAVORITES = "SET_FAVORITES";
 export const SET_MYREQUESTS = "SET_MYREQUESTS";
@@ -37,6 +39,7 @@ export interface PropertyData {
   garage: boolean;
   isNew: boolean;
   approved: boolean;
+  pending: boolean;
   ownerID: string;
 }
 
@@ -93,6 +96,11 @@ interface SET_ALLPROPERTIES {
   payload: PropertyData[];
 }
 
+interface SET_ADMINALLPROPERTIES {
+  type: typeof SET_ADMINALLPROPERTIES;
+  payload: PropertyData[];
+}
+
 interface SET_FAVORITES {
   type: typeof SET_FAVORITES;
   payload: PropertyData[];
@@ -130,10 +138,9 @@ interface SetSuccessAction {
   payload: string;
 }
 
-export type PropertyAction =
-  | SET_ALLPROPERTIES
-  | SET_FAVORITES
-  | SetErrorAction;
+export type AdminAction = SET_ADMINALLPROPERTIES | SetErrorAction;
+
+export type PropertyAction = SET_ALLPROPERTIES | SET_FAVORITES | SetErrorAction;
 
 export type AuthAction =
   | SetUserAction

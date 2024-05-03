@@ -21,7 +21,7 @@ import {
   propertyCategories,
 } from "../components/constants";
 import MapChooseLocation from "../components/Map/MapChooseLocation";
-import MapView, { Marker, LatLng } from "react-native-maps";
+import MapView, { Marker, LatLng, PROVIDER_GOOGLE } from "react-native-maps";
 import { Asset } from "react-native-image-picker";
 
 import * as MediaLibrary from "expo-media-library";
@@ -50,7 +50,8 @@ const AddAqarScreen = () => {
     garage: false,
     isNew: false,
     approved: false,
-    ownerID: userData.id,
+    pending: true,
+    ownerID: userData?.id,
   };
   const [data, setData] = React.useState<PropertyData>(intialDataState);
 
@@ -220,7 +221,7 @@ const AddAqarScreen = () => {
               setData({ category: val, ...restData });
             }}
             options={propertyCategories}
-            color={"#3062C8"}
+            color={"#4CBB17"}
           />
           <View
             style={tailwind`flex flex-row my-2 justify-start w-10/12 items-center`}
@@ -276,18 +277,18 @@ const AddAqarScreen = () => {
           {data.coordinates.latitude === 0 ? (
             <CustomButton
               title="Choose Location On Map"
-              color="#3062C8"
+              color="#4CBB17"
               onPress={() => {
                 setChooseLocationVisible(true);
               }}
               disabled={false}
             />
           ) : (
-            <View style={tailwind`flex-row items-center w-10/12 mt-3`}>
+            <View style={tailwind`flex-col items-center w-10/12 mt-3`}>
               <TouchableOpacity
                 disabled={false}
                 activeOpacity={0.9}
-                style={tailwind`rounded-md flex flex-col items-center justify-center  w-6/12 h-13 bg-[#3062C8]`}
+                style={tailwind`rounded-md flex flex-col items-center justify-center  w-6/12 h-13 bg-[#4CBB17]`}
                 accessibilityLabel="Learn more about this purple button"
                 onPress={() => {
                   setChooseLocationVisible(true);
@@ -299,35 +300,25 @@ const AddAqarScreen = () => {
                   Choose Another Location On Map
                 </Text>
               </TouchableOpacity>
-              <View style={tailwind`flex-row`}>
-                <View
-                  style={tailwind`flex-col ml-1 pb-1 mx-1 bg-[#3062C8] rounded`}
+              <View
+                style={tailwind`w-full bg-black mt-2 h-50 overflow-hidden rounded-2xl `}
+              >
+                <MapView
+                  scrollEnabled={false}
+                  style={tailwind`w-full h-full `}
+                  provider={PROVIDER_GOOGLE}
+                  moveOnMarkerPress={false}
+                  toolbarEnabled={false}
+                  zoomEnabled={false}
+                  region={{
+                    latitude: data.coordinates.latitude,
+                    longitude: data.coordinates.longitude,
+                    latitudeDelta: 0.2,
+                    longitudeDelta: 0.2,
+                  }}
                 >
-                  <Text
-                    style={tailwind`text-center pt-1 mx-1 text-sm text-white font-bold`}
-                  >
-                    Lat:
-                  </Text>
-                  <Text
-                    style={tailwind`text-center px-1  text-sm text-white font-bold`}
-                  >
-                    {data.coordinates.latitude.toString().substring(0, 8)}
-                  </Text>
-                </View>
-                <View
-                  style={tailwind`flex-col ml-1 pb-1 mx-1 bg-[#3062C8] rounded`}
-                >
-                  <Text
-                    style={tailwind`text-center pt-1 mx-1 text-sm text-white font-bold`}
-                  >
-                    Long:
-                  </Text>
-                  <Text
-                    style={tailwind`text-center px-1  text-sm text-white font-bold`}
-                  >
-                    {data.coordinates.longitude.toString().substring(0, 8)}
-                  </Text>
-                </View>
+                  <Marker key={0} coordinate={data.coordinates} />
+                </MapView>
               </View>
             </View>
           )}
@@ -413,9 +404,11 @@ const AddAqarScreen = () => {
               label="Floors"
             />
 
-            <View style={tailwind`flex flex-row items-center w-10/12`}>
+            <View
+              style={tailwind`flex flex-row justify-center items-center w-10/12`}
+            >
               <CustomToggle
-                title="Garage:"
+                title="Garage"
                 optionOne="Yes"
                 optionTwo="No"
                 currentValue={data.garage}
@@ -424,10 +417,8 @@ const AddAqarScreen = () => {
                   setData({ garage: val, ...restData });
                 }}
               />
-            </View>
-            <View style={tailwind`flex flex-row items-center w-10/12`}>
               <CustomToggle
-                title="State:"
+                title="State"
                 optionOne="New"
                 optionTwo="Used"
                 currentValue={data.isNew}
@@ -437,6 +428,7 @@ const AddAqarScreen = () => {
                 }}
               />
             </View>
+            <View style={tailwind`flex flex-row items-center w-10/12`}></View>
             {errorMessage == "" ? (
               ""
             ) : (
@@ -447,7 +439,7 @@ const AddAqarScreen = () => {
             <CustomButton
               disabled={isLoading}
               title="Add property"
-              color="#3062C8"
+              color="#4CBB17"
               onPress={() => {
                 handleAddProperty();
               }}

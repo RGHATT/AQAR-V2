@@ -68,7 +68,7 @@ export default function PosterProfile({
             activeOpacity={0.9}
             style={tailwind`flex justify-center `}
           >
-            <Icon size={25} name="call" type="ionicon" color="#4882FE" />
+            <Icon size={25} name="call" type="ionicon" color="#4CBB17" />
           </TouchableOpacity>
         </View>
         <View style={tailwind`flex flex-row items-center justify-center ml-2`}>
@@ -83,7 +83,7 @@ export default function PosterProfile({
               size={25}
               name="logo-whatsapp"
               type="ionicon"
-              color="#4882FE"
+              color="#4CBB17"
             />
           </TouchableOpacity>
         </View>

@@ -8,7 +8,7 @@ interface ICustomToggleProps {
   optionTwo: boolean | string;
   currentValue: boolean | string;
 
-  setValue: (val:boolean) => void;
+  setValue: (val: boolean) => void;
 }
 
 export default function CustomToggle({
@@ -19,22 +19,22 @@ export default function CustomToggle({
   setValue,
 }: ICustomToggleProps) {
   return (
-    <View style={tailwind` flex-col justify-center`}>
-      <Text style={tailwind`text-lg font-bold`}>{title}</Text>
-      <View style={tailwind`mt-2 ml-5 flex-row`}>
+    <View style={tailwind` mx-4 flex-col justify-center`}>
+      <Text style={tailwind`self-center text-base font-bold`}>{title}</Text>
+      <View style={tailwind`mt-2  flex-row`}>
         <TouchableOpacity
           activeOpacity={0.9}
           onPress={() => {
             setValue(true);
           }}
-          style={tailwind`flex items-center justify-center w-20 h-15 rounded-l-full ${
-            currentValue ? "bg-[#3062C8]" : "bg-slate-300"
+          style={tailwind`flex items-center justify-center w-15 h-11 rounded-l-full ${
+            currentValue ? "bg-[#4CBB17]" : "bg-slate-300"
           }`}
         >
           <Text
             style={tailwind`${
               currentValue ? "text-white" : "text-black"
-            } font-bold text-base`}
+            } font-bold text-sm`}
           >
             {optionOne}
           </Text>
@@ -44,14 +44,14 @@ export default function CustomToggle({
           onPress={() => {
             setValue(false);
           }}
-          style={tailwind`flex items-center justify-center w-20 h-15 rounded-r-full ${
-            currentValue ? "bg-slate-300" : "bg-[#3062C8]"
+          style={tailwind`flex items-center justify-center w-15 h-11 rounded-r-full ${
+            currentValue ? "bg-slate-300" : "bg-[#4CBB17]"
           }`}
         >
           <Text
             style={tailwind`${
               currentValue ? "text-black" : "text-white"
-            } font-bold text-base`}
+            } font-bold text-sm`}
           >
             {optionTwo}
           </Text>

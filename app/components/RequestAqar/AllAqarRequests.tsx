@@ -7,7 +7,7 @@ import { FiltersData, User } from "../../context/types";
 import { useDispatch } from "react-redux";
 import { getAllUserRequests } from "../../context/actions/requestsActions";
 
-export default function AllRequests({ navigation }) {
+export default function AllRequests({ navigation }: any) {
   const requestsData = useSelector((state: any) => state.requests)
     .myRequests as FiltersData[];
   const userData = useSelector((state: any) => state.auth).user as User;

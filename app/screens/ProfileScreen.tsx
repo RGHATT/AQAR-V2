@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import tailwind from "twrnc";
+import tailwind, { useAppColorScheme } from "twrnc";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import { Icon } from "@rneui/base";
 import { useDispatch } from "react-redux";
@@ -17,6 +17,7 @@ import { User } from "../context/types";
 import ChangeInfo from "../components/Input/ChangeInfo";
 import {
   updatePhoneNumber,
+  updateUserImage,
   updateUserName,
 } from "../context/actions/userProfileActions";
 import ConfirmationModal from "../components/Input/ConfirmationModal";
@@ -24,9 +25,9 @@ import ConfirmationModal from "../components/Input/ConfirmationModal";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { FIREBASE_AUTH } from "../firebase/config";
 import AlertModal from "../components/Display/AlertModal";
+import * as ImagePicker from "expo-image-picker";
 
 const ProfileScreen = ({ navigation }: any) => {
-  const [darkmode, setDarkmode] = React.useState(false);
   const dispatch = useDispatch<any>();
   const userData = useSelector((state: any) => state.auth).user as User;
   const [changeNumberVisible, setChangeNumberVisible] = useState(false);
@@ -36,14 +37,16 @@ const ProfileScreen = ({ navigation }: any) => {
 
   const [newPhoneNumber, setNewPhoneNumber] = useState("");
   const [newName, setNewName] = useState("");
-  const [newPassword, setNewPassword] = useState("");
+  const [newImageSrc, setNewImageSrc] = useState<string[]>([]);
   const [updateInfoLoading, setUpdateInfoLoading] = useState(false);
   const [updateInfoError, setUpdateInfoError] = useState("");
   const [alertVisible, setAlertVisible] = useState(false);
+  const [colorScheme, toggleColorScheme, setColorScheme] =
+    useAppColorScheme(tailwind);
 
   function handleLogout() {
-    navigation.navigate("Login");
     dispatch(logout());
+    navigation.navigate("Login");
   }
 
   async function handleChangePhone() {
@@ -92,6 +95,33 @@ const ProfileScreen = ({ navigation }: any) => {
     setAlertVisible(true);
   }
 
+  const selectImage = async () => {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (status !== "granted") {
+      console.log("Permission denied!");
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsMultipleSelection: true,
+      quality: 1,
+      selectionLimit: 1,
+    });
+
+    if (result.assets != undefined) {
+      let uris: string[] = [];
+      for (const asset of result.assets) {
+        uris.push(asset.uri);
+      }
+      setNewImageSrc(uris);
+      await dispatch(
+        updateUserImage(userData.id, uris[0], (error) => {
+          console.error(error);
+        })
+      );
+    }
+  };
+
   function titleCase(str: string) {
     var splitStr = str.toLowerCase().split(" ");
     for (var i = 0; i < splitStr.length; i++) {
@@ -105,7 +135,9 @@ const ProfileScreen = ({ navigation }: any) => {
   }
 
   return (
-    <View style={tailwind`flex-col items-center w-full h-full bg-white`}>
+    <View
+      style={tailwind`flex-col items-center w-full h-full bg-white dark:bg-[#181A1F]`}
+    >
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
         titleText="An email with the password reset details was sent to your account"
@@ -154,25 +186,29 @@ const ProfileScreen = ({ navigation }: any) => {
       />
 
       <View style={tailwind`flex-row self-start items-center p-5`}>
-        <Text style={tailwind`font-bold text-3xl`}>Profile</Text>
+        <Text style={tailwind`font-bold text-2xl text-black dark:text-white`}>
+          Profile
+        </Text>
       </View>
       <View style={tailwind`flex-col items-center w-full`}>
-        <TouchableOpacity activeOpacity={0.9}>
+        <TouchableOpacity onPress={() => selectImage()} activeOpacity={0.9}>
           <Image
             style={tailwind`aspect-1 w-30 rounded-full`}
             source={{
-              uri: userData.pfp,
+              uri: userData?.pfp,
             }}
           />
           <FontAwesome
             style={tailwind`absolute top-22 left-23`}
-            color={"#246BFD"}
-            size={35}
+            color={"#4CBB17"}
+            size={30}
             name="pencil-square"
           />
         </TouchableOpacity>
 
-        <Text style={tailwind`my-2 font-bold text-2xl`}>
+        <Text
+          style={tailwind`my-2 font-bold text-2xl text-black dark:text-white`}
+        >
           {userData !== null ? titleCase(userData.displayName) : ""}
         </Text>
       </View>
@@ -186,13 +222,24 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-7 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <FontAwesome size={35} name="history" />
+            <FontAwesome
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="history"
+            />
           </View>
-          <Text style={tailwind`ml-5 font-semibold text-lg`}>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+          >
             View post history
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon size={32} name="chevron-forward" type="ionicon" />
+            <Icon
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="chevron-forward"
+              type="ionicon"
+            />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
@@ -205,14 +252,26 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon size={35} name="phone" type="enttypo" />
+            <Icon
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="phone"
+              type="enttypo"
+            />
           </View>
 
-          <Text style={tailwind`ml-5 font-semibold text-lg`}>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+          >
             Change phone number
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon size={32} name="chevron-forward" type="ionicon" />
+            <Icon
+              size={32}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="chevron-forward"
+              type="ionicon"
+            />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
@@ -225,14 +284,25 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <FontAwesome size={35} name="user" />
+            <FontAwesome
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              size={30}
+              name="user"
+            />
           </View>
 
-          <Text style={tailwind`ml-5 font-semibold text-lg`}>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+          >
             Change user name
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon size={32} name="chevron-forward" type="ionicon" />
+            <Icon
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="chevron-forward"
+              type="ionicon"
+            />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
@@ -241,36 +311,57 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon size={35} name="password" type="materialicon" />
+            <Icon
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="password"
+              type="materialicon"
+            />
           </View>
 
-          <Text style={tailwind`ml-5 font-semibold text-lg`}>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+          >
             Reset password
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon size={32} name="chevron-forward" type="ionicon" />
+            <Icon
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="chevron-forward"
+              type="ionicon"
+            />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
           //  activeOpacity={0.9}
           onPress={() => {
             console.log(userData.pfp);
-            setDarkmode(!darkmode);
+            // toggleColorScheme();
           }}
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon size={40} name="light-down" type="entypo" />
+            <Icon
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="light-down"
+              type="entypo"
+            />
           </View>
-          <Text style={tailwind`ml-5 font-semibold text-lg`}>Dark Mode </Text>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+          >
+            Dark Mode
+          </Text>
           <View style={tailwind`ml-auto`}>
             <Switch
               style={{ transform: [{ scaleX: 1.5 }, { scaleY: 1.5 }] }}
               trackColor={{ false: "#EEEEEE", true: "#FFFFFF" }}
-              thumbColor={darkmode ? "#4882FE" : "#f4f3f4"}
+              thumbColor={colorScheme == "dark" ? "#4CBB17" : "#808080"}
               ios_backgroundColor="#3e3e3e"
-              onValueChange={(val) => setDarkmode(val)}
-              value={darkmode}
+              //    onValueChange={(val) => toggleColorScheme()}
+              value={colorScheme == "dark"}
             />
           </View>
         </TouchableOpacity>
@@ -281,16 +372,26 @@ const ProfileScreen = ({ navigation }: any) => {
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
             <Icon
-              size={34}
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
               style={tailwind`pl-2`}
               name="logout"
               type="MaterialIcons"
             />
           </View>
 
-          <Text style={tailwind`ml-5 font-semibold text-lg `}>Logout</Text>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+          >
+            Logout
+          </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon size={32} name="chevron-forward" type="ionicon" />
+            <Icon
+              size={30}
+              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              name="chevron-forward"
+              type="ionicon"
+            />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
@@ -300,14 +401,14 @@ const ProfileScreen = ({ navigation }: any) => {
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
             <Icon
               color={"#FA706F"}
-              size={34}
+              size={30}
               style={tailwind``}
               name="delete"
               type="MaterialIcons"
             />
           </View>
 
-          <Text style={tailwind`ml-5 font-semibold text-lg text-[#FA706F]`}>
+          <Text style={tailwind`ml-5 font-semibold text-base text-[#FA706F] `}>
             Delete Account
           </Text>
           <View style={tailwind`ml-auto`}>

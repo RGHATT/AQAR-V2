@@ -17,27 +17,35 @@ import { styled } from "nativewind";
 import tailwind from "twrnc";
 
 interface IMapProps {
+  isSatellite: boolean;
   markers: MarkerData[];
   onMarkerPress: (event: MarkerPressEvent, marker: MarkerData) => void;
   onMapPress: (event: PanDragEvent) => void;
+  mapRef: any;
 }
 
 export default function MainMap({
+  isSatellite,
   markers,
   onMarkerPress,
   onMapPress,
+  mapRef,
 }: IMapProps) {
   const navigation = useNavigation();
+  // State to store the map type
+
+  // Effect to update map type when isSatellite prop changes
 
   return (
     <MapView
+      ref={mapRef}
+      mapType={isSatellite ? "satellite" : "standard"}
       onPanDrag={onMapPress}
       style={tailwind`w-full h-full `}
       provider={PROVIDER_GOOGLE}
       initialRegion={INITIAL_REGION}
       showsUserLocation={true}
-      showsMyLocationButton={false}
-      mapPadding={{ top: 0, right: 0, bottom: 0, left: 0 }}
+      mapPadding={{ top: 50, right: 0, bottom: 0, left: 0 }}
     >
       {markers.map((marker: MarkerData, index) => (
         <Marker

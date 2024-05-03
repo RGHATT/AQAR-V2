@@ -23,7 +23,7 @@ import {
 import { ThunkAction } from "redux-thunk";
 import { RootState } from "../reducers";
 
-const getBlobFromUri = async (uri: string) => {
+export const getBlobFromUri = async (uri: string) => {
   const blob: Blob = await new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.onload = function () {
@@ -40,7 +40,7 @@ const getBlobFromUri = async (uri: string) => {
   return blob;
 };
 
-const uploadImageBlob = async (fileBlob: Blob) => {
+export const uploadImageBlob = async (fileBlob: Blob) => {
   return new Promise<string>((resolve, reject) => {
     const imgName = "img-" + new Date().getTime();
 
@@ -95,6 +95,10 @@ export async function addPropertyData(data: PropertyData) {
     collection(FIRESTORE_DB, "properties"),
     propertyDataWithoutId
   );
+
+  await updateDoc(docRef, {
+    id: docRef.id,
+  });
 }
 
 export const getAllApprovedPropertyData = (

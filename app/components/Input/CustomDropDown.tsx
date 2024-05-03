@@ -8,8 +8,10 @@ export default function CustomDropDown({ label, setSelected, data }: any) {
     <View
       style={tailwind`flex flex-row my-2 justify-start w-10/12 items-center`}
     >
-      <Text style={tailwind`w-30 text-center font-bold text-lg`}>{label}</Text>
-      <View style={tailwind` w-40`}>
+      <Text style={tailwind`w-30 text-center font-bold text-base`}>
+        {label}
+      </Text>
+      <View style={tailwind` w-35`}>
         <SelectList
           setSelected={(val: string) => setSelected(val)}
           data={data}

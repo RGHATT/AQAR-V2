@@ -93,7 +93,7 @@ export default function PropertyDetails({
         <View
           style={tailwind`flex flex-col w-5/12 mt-5 ml-1 h-full justify-start items-start`}
         >
-          <Text style={tailwind`font-bold text-lg mb-1`}>
+          <Text style={tailwind`font-bold text-sm mb-1`}>
             {propertyData.title}
           </Text>
           <View style={tailwind`flex flex-row`}>
@@ -101,7 +101,7 @@ export default function PropertyDetails({
               <Icon
                 name="resize-sharp"
                 size={20}
-                color={"#3062C8"}
+                color={"#4CBB17"}
                 type="ionicon"
               />
               <Text
@@ -115,7 +115,7 @@ export default function PropertyDetails({
               <Icon
                 name="door-front"
                 size={20}
-                color={"#3062C8"}
+                color={"#4CBB17"}
                 type="MaterialIcons"
               />
               <Text
@@ -129,7 +129,7 @@ export default function PropertyDetails({
               <Icon
                 name="stairs"
                 size={20}
-                color={"#3062C8"}
+                color={"#4CBB17"}
                 type="MaterialIcons"
               />
               <Text
@@ -139,11 +139,11 @@ export default function PropertyDetails({
               </Text>
             </View>
           </View>
-          <View style={tailwind`flex flex-row items-center mt-8`}>
+          <View style={tailwind`flex flex-row items-center mt-auto mb-4`}>
             <Icon
               name="location-pin"
               size={20}
-              color={"#3062C8"}
+              color={"#4CBB17"}
               type="MaterialIcons"
             />
             <Text
@@ -165,7 +165,7 @@ export default function PropertyDetails({
               size={30}
               name={isFavorited ? "heart" : "heart-outline"}
               type="ionicon"
-              color="#4882FE"
+              color="#4CBB17"
             />
           </TouchableOpacity>
           <Text style={tailwind`font-bold mt-3 mr-3 text-xl`}>

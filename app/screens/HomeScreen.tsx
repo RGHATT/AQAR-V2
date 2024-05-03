@@ -1,9 +1,16 @@
-import { View, Animated, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  Animated,
+  TouchableOpacity,
+  Modal,
+  ScrollView,
+} from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import RadioButton from "../components/Input/RadioButton";
-import tailwind from "twrnc";
+import tailwind, { useAppColorScheme } from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
-import { MarkerPressEvent, PanDragEvent } from "react-native-maps";
+import MapView, { MarkerPressEvent, PanDragEvent } from "react-native-maps";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import FiltersTab from "../components/Display/FilterTab";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,11 +18,18 @@ import { getAllApprovedPropertyData } from "../context/actions/propertiesActions
 import { FiltersData, MarkerData, PropertyData } from "../context/types";
 import MainMap from "../components/Map/MainMap";
 import { propertyCategories } from "../components/constants";
+import { Icon } from "@rneui/base";
+import * as Location from "expo-location";
 
 export default function HomeScreen({ navigation }: any) {
   const animation = useRef(new Animated.Value(-200)).current;
   const translateY = useRef(new Animated.Value(800)).current;
   const [filtersIsOpen, setfiltersIsOpen] = useState(false);
+  const [isSatalite, setIsSatalite] = useState(false);
+  const [layoutVisible, setLayoutVisible] = useState(false);
+  const [colorScheme, toggleColorScheme, setColorScheme] =
+    useAppColorScheme(tailwind);
+
   const dispatch = useDispatch<any>();
   const propertiesData = useSelector(
     (state: any) => state.data.properties
@@ -37,8 +51,9 @@ export default function HomeScreen({ navigation }: any) {
     isNew: false,
   });
 
-  const [filteredData, setFilteredData] = useState<PropertyData[]>();
+  const [filteredData, setFilteredData] = useState<PropertyData[]>([]);
   const [isVisible, setIsVisible] = useState(false);
+  const allData = useSelector((state: any) => state.admin).data;
 
   const [selectedProperty, setSelectedProperty] = useState<PropertyData>({
     id: "",
@@ -57,9 +72,22 @@ export default function HomeScreen({ navigation }: any) {
     garage: false,
     isNew: false,
     approved: false,
+    pending: false,
     ownerID: "",
   });
   const [markersData, setMarkersData] = useState<MarkerData[]>();
+
+  React.useEffect(() => {
+    const unsubscribe = navigation.addListener("focus", () => {
+      // The screen is focused
+      setLayoutVisible(false);
+      console.log("layout reset");
+      // Call any action
+    });
+
+    // Return the function to unsubscribe from the event so it gets removed on unmount
+    return unsubscribe;
+  }, [navigation]);
 
   useEffect(() => {
     // Dispatch the action only if data has not been loaded yet
@@ -69,7 +97,7 @@ export default function HomeScreen({ navigation }: any) {
         console.error(error);
       })
     );
-  }, [dispatch]); // Include dataLoaded in the dependency array
+  }, [dispatch, allData]); // Include dataLoaded in the dependency array
 
   useEffect(() => {
     if (propertiesData == null) return;
@@ -102,7 +130,7 @@ export default function HomeScreen({ navigation }: any) {
         (!filters.isNew || property.isNew)
       );
     });
-
+    setFilteredData(filteredProperties);
     const markers: MarkerData[] = filteredProperties.map((propertyData) => ({
       latitude: propertyData.coordinates.latitude,
       longitude: propertyData.coordinates.longitude,
@@ -111,7 +139,7 @@ export default function HomeScreen({ navigation }: any) {
       propertyData: propertyData,
     }));
     setMarkersData(markers);
-  }, [propertiesData, filters]); // Include dataLoaded in the dependency array
+  }, [propertiesData, filters, allData]); // Include dataLoaded in the dependency array
 
   const onMarkerPress = (event: MarkerPressEvent, marker: MarkerData) => {
     event.preventDefault(); // Stop the event from propagating to the map
@@ -164,11 +192,37 @@ export default function HomeScreen({ navigation }: any) {
   function applyFilters(data: FiltersData) {
     setFilters(data);
   }
+  const mapRef = useRef<MapView | null>(null);
+
+  const animateToCurrentLocation = async () => {
+    // Request location permission if needed
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== "granted") {
+      console.warn("Location permission not granted");
+      return;
+    }
+
+    // Get current location
+    const location = await Location.getCurrentPositionAsync({});
+
+    // Animate the map to the user's location with a smooth transition
+    mapRef.current?.animateToRegion(
+      {
+        latitude: location.coords.latitude,
+        longitude: location.coords.longitude,
+        latitudeDelta: 0.01, // Adjust for desired zoom level
+        longitudeDelta: 0.01, // Adjust for desired zoom level
+      },
+      1000
+    ); // Adjust animation duration in milliseconds (optional)
+  };
 
   //Make the API call for fetching all markers data and rendring them
   return (
     <View style={tailwind`flex-1 `}>
       <MainMap
+        mapRef={mapRef}
+        isSatellite={isSatalite}
         onMapPress={onMapPress}
         markers={markersData ? markersData : []}
         onMarkerPress={onMarkerPress}
@@ -181,7 +235,7 @@ export default function HomeScreen({ navigation }: any) {
           }}
           selectedOption={filters.category}
           options={propertyCategories}
-          color={"#3062C8"}
+          color={"#4CBB17"}
         />
       </View>
       <Animated.View
@@ -203,10 +257,95 @@ export default function HomeScreen({ navigation }: any) {
           }
         }}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.1/12 top-2 bg-white rounded-lg w-12 h-12`}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.3 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
       >
-        <FontAwesome name="sliders" size={30} color={"#4882FE"} />
+        <FontAwesome name="sliders" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => {
+          setLayoutVisible(true);
+        }}
+        activeOpacity={0.9}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-64 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
+      >
+        <Icon type="ionicon" name="menu" size={25} color={"#4CBB17"} />
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => {
+          setIsSatalite(!isSatalite);
+        }}
+        activeOpacity={0.9}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-50 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
+      >
+        <Icon name="layers" type="ionicon" size={25} color={"#4CBB17"} />
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={async () => {
+          await animateToCurrentLocation();
+        }}
+        activeOpacity={0.9}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-36 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
+      >
+        <FontAwesome name="location-arrow" size={25} color={"#4CBB17"} />
+      </TouchableOpacity>
+
+      <Modal
+        style={tailwind`flex-col w-full h-full bg-white`}
+        visible={layoutVisible}
+      >
+        <View style={tailwind`h-1/12`}>
+          <View style={tailwind`ml-6 mt-4 flex-row items-center`}>
+            <TouchableOpacity
+              onPress={() => {
+                setLayoutVisible(false);
+              }}
+              style={tailwind``}
+            >
+              <Icon
+                size={30}
+                name="arrow-back-outline"
+                type="ionicon"
+                color="#4CBB17"
+              />
+            </TouchableOpacity>
+            <Text style={tailwind`ml-5 font-bold text-xl`}>Property List</Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => {
+              if (!filtersIsOpen) openTab();
+              else {
+                closeTab();
+              }
+            }}
+            activeOpacity={0.9}
+            style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.7 bg-slate-200 rounded-lg w-10 h-10`}
+          >
+            <FontAwesome name="sliders" size={25} color={"#4882FE"} />
+          </TouchableOpacity>
+        </View>
+        <View style={tailwind`h-11/12`}>
+          <ScrollView>
+            {filteredData !== null &&
+              filteredData.map((data, index) => (
+                <View key={index} style={tailwind`flex-1`}>
+                  <View style={tailwind`my-4`}>
+                    <PropertyDetails
+                      propertyData={data}
+                      navigationObj={navigation}
+                    />
+                  </View>
+                </View>
+              ))}
+          </ScrollView>
+        </View>
+        <FiltersTab
+          filtersData={filters}
+          setFiltersData={(data: FiltersData) => applyFilters(data)}
+          isOpen={filtersIsOpen}
+          setIsOpen={setfiltersIsOpen}
+          translateY={translateY}
+        />
+      </Modal>
       <FiltersTab
         filtersData={filters}
         setFiltersData={(data: FiltersData) => applyFilters(data)}

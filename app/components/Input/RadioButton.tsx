@@ -37,15 +37,17 @@ const RadioButton = ({
                shadow
                shadow-black	
               rounded-xl
-              aspect-4/1.5 w-22
+              aspect-4/1.5 w-20
               justify-center items-center
               ${
                 option.value === selectedOption
-                  ? `bg-slate-400`
-                  : `bg-[${color}]`
+                  ? `bg-[${color}]`
+                  : `bg-slate-400`
               }`}
             >
-              <Text style={tailwind`  text-white font-bold text-center `}>
+              <Text
+                style={tailwind` text-sm text-white font-bold text-center `}
+              >
                 {option.label}
               </Text>
             </View>

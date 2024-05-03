@@ -72,16 +72,16 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               size={30}
               name="arrow-back-outline"
               type="ionicon"
-              color="#4882FE"
+              color="#4CBB17"
             />
           </TouchableOpacity>
-          <Text style={tailwind` font-bold text-2xl ml-5	my-3`}>
+          <Text style={tailwind` font-bold text-xl ml-5	my-3`}>
             Property Details
           </Text>
         </View>
         <CustomCarousel imageUris={propertyData.images} />
         <View style={tailwind`w-full`}>
-          <Text style={tailwind` font-bold text-3xl ml-5	mt-2 mb-1`}>
+          <Text style={tailwind` font-bold text-2xl ml-5	mt-2 mb-1`}>
             {propertyData.title}
           </Text>
         </View>
@@ -89,7 +89,9 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
           <View
             style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[#EEF4FF] ml-5	`}
           >
-            <Text style={tailwind`font-bold text-sm text-center text-blue-500`}>
+            <Text
+              style={tailwind`font-bold text-sm text-center text-[#4CBB17]`}
+            >
               {propertyData.category}
             </Text>
           </View>
@@ -97,7 +99,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[#EEF4FF] ml-2	`}
           >
             <Text
-              style={tailwind` font-bold text-base text-center text-blue-500`}
+              style={tailwind` font-bold text-base text-center text-[#4CBB17]`}
             >
               {propertyData.price}
             </Text>
@@ -113,7 +115,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               size={30}
               name={isFavorited ? "heart" : "heart-outline"}
               type="ionicon"
-              color="#4882FE"
+              color="#4CBB17"
             />
           </TouchableOpacity>
         </View>
@@ -147,10 +149,10 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             blandit. Curabitur semper felis quis augue maximus condimentum.
           </Text>
         </View> */}
-        <View style={tailwind`flex flex-col w-full px-6`}>
-          <Text style={tailwind`font-bold text-2xl`}>Facilities: </Text>
+        <View style={tailwind`flex flex-col my-2 w-full px-6`}>
+          <Text style={tailwind`font-bold mb-2 text-xl`}>Facilities: </Text>
           <View
-            style={tailwind`flex flex-row items-center justify-start w-full`}
+            style={tailwind`flex flex-row  items-center justify-start w-full`}
           >
             {propertyData.garage ? (
               <PropertyFacility
@@ -174,7 +176,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
           <View
             style={tailwind`flex flex-row w-11/12 items-center justify-start`}
           >
-            <Icon size={25} color={"#4882FE"} name="location" type="ionicon" />
+            <Icon size={25} color={"#4CBB17"} name="location" type="ionicon" />
             <Text style={tailwind`font-medium text-base`}>
               {propertyData.address}
             </Text>
@@ -229,29 +231,33 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
           </View>
 
           <View
-            style={tailwind`flex-1 w-11/12 bg-black mt-2 h-50 overflow-hidden rounded-lg `}
+            style={tailwind`w-11/12 bg-black mt-2 h-50 overflow-hidden rounded-2xl `}
           >
-            <MapView
-              scrollEnabled={false}
-              style={tailwind`w-full h-full `}
-              provider={PROVIDER_GOOGLE}
-              moveOnMarkerPress={false}
-              toolbarEnabled={false}
-              zoomEnabled={false}
-              initialRegion={{
-                latitude: propertyData.coordinates.latitude,
-                longitude: propertyData.coordinates.longitude,
-                latitudeDelta: 0.2,
-                longitudeDelta: 0.2,
-              }}
-            >
-              <Marker key={0} coordinate={propertyData.coordinates} />
-            </MapView>
+            {propertyData !== null ? (
+              <MapView
+                scrollEnabled={false}
+                style={tailwind`w-full h-full `}
+                provider={PROVIDER_GOOGLE}
+                moveOnMarkerPress={false}
+                toolbarEnabled={false}
+                zoomEnabled={false}
+                region={{
+                  latitude: propertyData.coordinates.latitude,
+                  longitude: propertyData.coordinates.longitude,
+                  latitudeDelta: 0.2,
+                  longitudeDelta: 0.2,
+                }}
+              >
+                <Marker key={0} coordinate={propertyData.coordinates} />
+              </MapView>
+            ) : (
+              <></>
+            )}
           </View>
         </View>
 
         <View
-          style={tailwind`mt-2 mb-3 flex items-center justify-center w-full `}
+          style={tailwind`mt-3 mb-3 flex items-center justify-center w-full `}
         >
           <PosterProfile navigation={navigation} userData={ownerProfile} />
         </View>

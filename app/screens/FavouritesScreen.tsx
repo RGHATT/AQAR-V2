@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 import { PropertyData, User } from "../context/types";
 import { useDispatch } from "react-redux";
 
-const FavouritesScreen = ({ navigation } :any) => {
+const FavouritesScreen = ({ navigation }: any) => {
   const userData = useSelector((state: any) => state.auth).user as User;
   const favoritesData = useSelector((state: any) => state.data)
     .favorites as PropertyData[];
@@ -26,7 +26,13 @@ const FavouritesScreen = ({ navigation } :any) => {
   }, [dispatch]);
 
   if (favoritesData == undefined) {
-    return <ActivityIndicator />;
+    return (
+      <View
+        style={tw`flex-1 flex-col justify-center items-center w-full h-full bg-[#F9F9F9]`}
+      >
+        <ActivityIndicator size={40} />
+      </View>
+    );
   }
 
   return (

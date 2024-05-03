@@ -59,11 +59,6 @@ function CustomCarousel({ imageUris }: ICustomCarouselProps) {
         onProgressChange={(_, absoluteProgress) =>
           (progressValue.value = absoluteProgress)
         }
-        mode="parallax"
-        modeConfig={{
-          parallaxScrollingScale: 0.9,
-          parallaxScrollingOffset: 50,
-        }}
         data={imageUris}
         renderItem={({ index }) => (
           <Image
