@@ -93,7 +93,7 @@ export default function HomeScreen({ navigation }: any) {
   }, [navigation]);
 
   useEffect(() => {
-    applySettings();
+    // applySettings();
   }, [userData]);
 
   useEffect(() => {
@@ -365,7 +365,6 @@ export default function HomeScreen({ navigation }: any) {
         />
       </Modal>
 
-      
       <FiltersTab
         filtersData={filters}
         setFiltersData={(data: FiltersData) => applyFilters(data)}
