@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity } from "react-native";
 import React from "react";
 import tailwind from "twrnc";
+import { useTheme } from "../../context/themeContext";
 
 interface ICustomToggleProps {
   title: string;
@@ -18,9 +19,15 @@ export default function CustomToggle({
   currentValue,
   setValue,
 }: ICustomToggleProps) {
+  const { theme } = useTheme();
+
   return (
     <View style={tailwind` mx-4 flex-col justify-center`}>
-      <Text style={tailwind`self-center text-base font-bold`}>{title}</Text>
+      <Text
+        style={tailwind`self-center text-[${theme.text}] text-base font-bold`}
+      >
+        {title}
+      </Text>
       <View style={tailwind`mt-2  flex-row`}>
         <TouchableOpacity
           activeOpacity={0.9}

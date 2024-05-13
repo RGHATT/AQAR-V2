@@ -2,7 +2,6 @@ import {
   View,
   ScrollView,
   Text,
-  Switch,
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
@@ -21,15 +20,14 @@ import {
   propertyCategories,
 } from "../components/constants";
 import MapChooseLocation from "../components/Map/MapChooseLocation";
-import MapView, { Marker, LatLng, PROVIDER_GOOGLE } from "react-native-maps";
-import { Asset } from "react-native-image-picker";
+import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 
-import * as MediaLibrary from "expo-media-library";
-import * as ImagePicker from "expo-image-picker";
 import { PropertyData, User } from "../context/types";
 import { useSelector } from "react-redux";
 import { addPropertyData } from "../context/actions/propertiesActions";
 import AlertModal from "../components/Display/AlertModal";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../context/themeContext";
 
 const AddAqarScreen = () => {
   const userData = useSelector((state: any) => state.auth).user as User;
@@ -48,7 +46,7 @@ const AddAqarScreen = () => {
     pieces: 0,
     floors: 0,
     garage: false,
-    isNew: false,
+    furnished: false,
     approved: false,
     pending: true,
     ownerID: userData?.id,
@@ -57,62 +55,66 @@ const AddAqarScreen = () => {
 
   const [alertVisible, setAlertVisible] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState("");
-
+  const { theme } = useTheme();
   const [isLoading, setIsLoading] = React.useState(false);
   const [chooseLocationVisible, setChooseLocationVisible] =
     React.useState(false);
-
+  const { t, i18n } = useTranslation();
   React.useEffect(() => {
     console.log(data);
   }, [data]);
 
   function validateData(data: PropertyData) {
     if (data.images.length < 2) {
-      setErrorMessage("You need to select two or more images!");
+      setErrorMessage(t("you need to select two or more images!"));
       return false;
     }
     if (data.category.length < 2) {
-      setErrorMessage("You need to select a category for your AD");
+      setErrorMessage(t("you need to select a category for your AD"));
       return false;
     }
     if (data.governorate.length < 2) {
-      setErrorMessage("You need to select a governorate for your AD");
+      setErrorMessage(t("you need to select a governorate for your AD"));
       return false;
     }
     if (data.municipality.length < 2) {
-      setErrorMessage("You need to select a municipality for your AD");
+      setErrorMessage(t("you need to select a municipality for your AD"));
       return false;
     }
     if (data.district.length < 2) {
-      setErrorMessage("You need to select a district for your AD");
+      setErrorMessage(t("you need to select a district for your AD"));
       return false;
     }
     if (data.coordinates.latitude == 0) {
-      setErrorMessage("You need to select a location for your AD");
+      setErrorMessage(t("you need to select a location for your AD"));
       return false;
     }
     if (data.title.length < 2) {
-      setErrorMessage("You need to enter a title for your AD");
+      setErrorMessage(t("you need to enter a title for your AD"));
       return false;
     }
     if (data.address.length < 2) {
-      setErrorMessage("You need to enter an address for your AD");
+      setErrorMessage(t("you need to enter an address for your AD"));
+      return false;
+    }
+    if (data.address.length > 40) {
+      setErrorMessage(t("this address is too long"));
       return false;
     }
     if (data.price == 0) {
-      setErrorMessage("You need to enter a price for your AD");
+      setErrorMessage(t("you need to enter a price for your AD"));
       return false;
     }
     if (data.area == 0) {
-      setErrorMessage("You need to enter the area of your AD");
+      setErrorMessage(t("you need to enter the area of your AD"));
       return false;
     }
     if (data.pieces == 0) {
-      setErrorMessage("You need to enter the pieces for your AD");
+      setErrorMessage(t("you need to enter the pieces for your AD"));
       return false;
     }
     if (data.floors == 0) {
-      setErrorMessage("You need to enter the floors for your AD");
+      setErrorMessage(t("you need to enter the floors for your AD"));
       return false;
     }
 
@@ -128,7 +130,7 @@ const AddAqarScreen = () => {
     } catch (error) {
       console.log(error);
     }
-    console.log("done...");
+    // console.log("done...");
     setData(intialDataState);
     setIsLoading(false);
     setAlertVisible(true);
@@ -146,7 +148,7 @@ const AddAqarScreen = () => {
     <View>
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
-        titleText="Property post was submited for admin review"
+        titleText={t("property post was submited for admin review")}
         modalVisible={alertVisible}
       />
       <MapChooseLocation
@@ -158,9 +160,11 @@ const AddAqarScreen = () => {
         modalVisible={chooseLocationVisible}
       />
       <ScrollView>
-        <View style={tailwind`flex-1 flex-col w-full items-center  bg-white `}>
+        <View
+          style={tailwind`flex-1 flex-col w-full items-center  bg-[${theme.background}] `}
+        >
           <View
-            style={tailwind`flex-1 flex-row justify-around mt-8 flex-wrap w-full bg-white`}
+            style={tailwind`flex-1 flex-row justify-around mt-8 flex-wrap w-full bg-[${theme.background}]`}
           >
             <ImagePickerButton
               index={0}
@@ -212,7 +216,9 @@ const AddAqarScreen = () => {
             />
           </View>
           <View style={tailwind`px-3 my-2 w-full`}>
-            <Text style={tailwind`font-bold text-xl`}>Select Category: </Text>
+            <Text style={tailwind`text-[${theme.text}] font-bold text-xl`}>
+              {t("select category") + ":"}
+            </Text>
           </View>
           <RadioButton
             selectedOption={data.category}
@@ -224,11 +230,17 @@ const AddAqarScreen = () => {
             color={"#4CBB17"}
           />
           <View
-            style={tailwind`flex flex-row my-2 justify-start w-10/12 items-center`}
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
-            <Text style={tailwind`w-27 text-center font-bold text-lg`}>
-              Governorate:
-            </Text>
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
+              >
+                {t("governorate")}
+              </Text>
+            ) : (
+              ""
+            )}
             <View style={tailwind` w-40`}>
               <SelectList
                 setSelected={(val: string) => {
@@ -236,47 +248,93 @@ const AddAqarScreen = () => {
                   setData({ governorate: val, ...restData });
                 }}
                 data={governorateData}
+                maxHeight={150}
                 save="value"
+                dropdownShown={false}
               />
             </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
+              >
+                {t("governorate")}
+              </Text>
+            ) : (
+              ""
+            )}
           </View>
           <View
-            style={tailwind`flex flex-row my-2 justify-start w-10/12 items-center`}
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
-            <Text style={tailwind`w-27 text-center font-bold text-lg`}>
-              Municipality:
-            </Text>
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
+              >
+                {t("municipality")}
+              </Text>
+            ) : (
+              ""
+            )}
             <View style={tailwind` w-40`}>
               <SelectList
+                disabled={data.governorate == ""}
+                maxHeight={150}
                 setSelected={(val: string) => {
                   const { municipality, ...restData } = data;
                   setData({ municipality: val, ...restData });
                 }}
-                data={municipalityData}
+                //  data={municipalityData}
                 save="value"
+                data={municipalityData[data.governorate]}
+                dropdownShown={false}
               />
             </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
+              >
+                {t("municipality")}
+              </Text>
+            ) : (
+              ""
+            )}
           </View>
           <View
-            style={tailwind`flex flex-row my-2  justify-start w-10/12 items-center`}
+            style={tailwind`flex flex-row my-2  justify-center w-10/12 items-center`}
           >
-            <Text style={tailwind`w-27 text-center font-bold text-lg `}>
-              District:
-            </Text>
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
+              >
+                {t("district")}
+              </Text>
+            ) : (
+              ""
+            )}
             <View style={tailwind` w-40`}>
               <SelectList
+                disabled={data.municipality == ""}
                 setSelected={(val: string) => {
                   const { district, ...restData } = data;
                   setData({ district: val, ...restData });
                 }}
-                data={districtData}
+                data={districtData[data.municipality]}
                 save="value"
               />
             </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
+              >
+                {t("district")}
+              </Text>
+            ) : (
+              ""
+            )}
           </View>
           {data.coordinates.latitude === 0 ? (
             <CustomButton
-              title="Choose Location On Map"
+              title={t("choose location on map")}
               color="#4CBB17"
               onPress={() => {
                 setChooseLocationVisible(true);
@@ -297,7 +355,7 @@ const AddAqarScreen = () => {
                 <Text
                   style={tailwind`text-center p-1 text-sm text-white font-bold`}
                 >
-                  Choose Another Location On Map
+                  {t("choose another location on map")}
                 </Text>
               </TouchableOpacity>
               <View
@@ -333,8 +391,8 @@ const AddAqarScreen = () => {
                 const { title, ...restData } = data;
                 setData({ title: text, ...restData });
               }}
-              placeholder="title"
-              label="Title"
+              placeholder={t("title")}
+              label={t("title")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -345,8 +403,8 @@ const AddAqarScreen = () => {
                 const { address, ...restData } = data;
                 setData({ address: text, ...restData });
               }}
-              placeholder="location"
-              label="Aqar location"
+              placeholder={t("location")}
+              label={t("aqar location")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -359,8 +417,8 @@ const AddAqarScreen = () => {
                 const { price, ...restData } = data;
                 setData({ price: parseInt(text), ...restData });
               }}
-              placeholder="price"
-              label="Price"
+              placeholder={t("price")}
+              label={t("price")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -373,8 +431,8 @@ const AddAqarScreen = () => {
                 const { area, ...restData } = data;
                 setData({ area: parseInt(text), ...restData });
               }}
-              placeholder="area"
-              label="Area"
+              placeholder={t("area")}
+              label={t("area")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -387,8 +445,8 @@ const AddAqarScreen = () => {
                 const { pieces, ...restData } = data;
                 setData({ pieces: parseInt(text), ...restData });
               }}
-              placeholder="pieces"
-              label="Pieces"
+              placeholder={t("pieces")}
+              label={t("pieces")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -400,17 +458,17 @@ const AddAqarScreen = () => {
                 const { floors, ...restData } = data;
                 setData({ floors: parseInt(text), ...restData });
               }}
-              placeholder="floors"
-              label="Floors"
+              placeholder={t("floors")}
+              label={t("floors")}
             />
 
             <View
               style={tailwind`flex flex-row justify-center items-center w-10/12`}
             >
               <CustomToggle
-                title="Garage"
-                optionOne="Yes"
-                optionTwo="No"
+                title={t("garage")}
+                optionOne={t("yes")}
+                optionTwo={t("no")}
                 currentValue={data.garage}
                 setValue={(val) => {
                   const { garage, ...restData } = data;
@@ -418,13 +476,13 @@ const AddAqarScreen = () => {
                 }}
               />
               <CustomToggle
-                title="State"
-                optionOne="New"
-                optionTwo="Used"
-                currentValue={data.isNew}
+                title={t("furnished")}
+                optionOne={t("yes")}
+                optionTwo={t("no")}
+                currentValue={data.furnished}
                 setValue={(val) => {
-                  const { isNew, ...restData } = data;
-                  setData({ isNew: val, ...restData });
+                  const { furnished, ...restData } = data;
+                  setData({ furnished: val, ...restData });
                 }}
               />
             </View>
@@ -438,7 +496,7 @@ const AddAqarScreen = () => {
             )}
             <CustomButton
               disabled={isLoading}
-              title="Add property"
+              title={t("add property")}
               color="#4CBB17"
               onPress={() => {
                 handleAddProperty();

@@ -12,24 +12,25 @@ import AdminScreen from "../screens/AdminScreen";
 import { useSelector } from "react-redux";
 import { User } from "../context/types";
 import tailwind, { useAppColorScheme } from "twrnc";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../context/themeContext";
 
 //Screen names
-const adminName = "Admin";
 
-const homeName = "Home";
-const addAqarName = "Add Aqar";
-const requestAqarName = "Request Aqar";
-const profileName = "Profile";
-const favouritesName = "Favorites";
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigator() {
   const userData = useSelector((state: any) => state.auth).user as User;
-  const [colorScheme, toggleColorScheme, setColorScheme] =
-    useAppColorScheme(tailwind);
 
+  const { t } = useTranslation();
   // Update colorScheme state when theme changes
-
+  const { theme } = useTheme();
+  const adminName = "admin";
+  const homeName = "home";
+  const addAqarName = "add aqar";
+  const requestAqarName = "request aqar";
+  const profileName = "profile";
+  const favouritesName = "favorites";
   return (
     <Tab.Navigator
       initialRouteName={homeName}
@@ -73,33 +74,62 @@ export default function TabNavigator() {
           }
 
           return (
-            <Icon name={iconName} type={iconType} size={size} color="#4CBB17" />
+            <Icon
+              name={iconName}
+              type={iconType}
+              size={size}
+              color={theme.iconPrimary}
+            />
           );
         },
         tabBarLabelStyle: {
           paddingBottom: 10,
           fontSize: 10,
           fontWeight: "bold",
-          color: "#808080",
+          color: `${theme.dark ? theme.text : "#808080"}`,
         },
         tabBarStyle: {
           paddingBottom: 5,
           paddingTop: 5,
           height: 65,
-          backgroundColor: "#FFFFFF",
+          backgroundColor: `${theme.navigatorBackground}`,
         },
       })}
     >
+      <Tab.Screen
+        options={{ tabBarLabel: t("home") }}
+        name={homeName}
+        component={HomeScreen}
+      />
+      <Tab.Screen
+        options={{ tabBarLabel: t("favorites") }}
+        name={favouritesName}
+        component={FavouritesScreen}
+      />
+      <Tab.Screen
+        options={{ tabBarLabel: t("add aqar") }}
+        name={addAqarName}
+        component={AddAqarScreen}
+      />
+      <Tab.Screen
+        options={{ tabBarLabel: t("request aqar") }}
+        name={requestAqarName}
+        component={RequestAqarScreen}
+      />
+      <Tab.Screen
+        options={{ tabBarLabel: t("profile") }}
+        name={profileName}
+        component={ProfileScreen}
+      />
       {userData?.isAdmin ? (
-        <Tab.Screen name={adminName} component={AdminScreen} />
+        <Tab.Screen
+          options={{ tabBarLabel: t("admin") }}
+          name={adminName}
+          component={AdminScreen}
+        />
       ) : (
         <></>
       )}
-      <Tab.Screen name={homeName} component={HomeScreen} />
-      <Tab.Screen name={favouritesName} component={FavouritesScreen} />
-      <Tab.Screen name={addAqarName} component={AddAqarScreen} />
-      <Tab.Screen name={requestAqarName} component={RequestAqarScreen} />
-      <Tab.Screen name={profileName} component={ProfileScreen} />
     </Tab.Navigator>
   );
 }

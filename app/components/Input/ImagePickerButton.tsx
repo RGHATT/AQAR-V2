@@ -9,6 +9,7 @@ import {
 } from "react-native-image-picker";
 import * as MediaLibrary from "expo-media-library";
 import * as ImagePicker from "expo-image-picker";
+import { useTheme } from "../../context/themeContext";
 
 interface IImagePickerButtonProps {
   index: number;
@@ -21,6 +22,8 @@ export default function ImagePickerButton({
   selectedImagesSrc,
   setSelectedImagesSrc,
 }: IImagePickerButtonProps) {
+    const { theme } = useTheme();
+
   const selectImage = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
@@ -50,7 +53,7 @@ export default function ImagePickerButton({
           selectImage();
         }}
         activeOpacity={0.9}
-        style={tailwind`rounded-xl flex shadow flex-col items-center justify-center  w-full h-full bg-slate-200`}
+        style={tailwind`rounded-xl flex shadow flex-col items-center justify-center  w-full h-full bg-[${theme.primary}]`}
         accessibilityLabel="Learn more about this purple button"
       >
         {selectedImagesSrc.length > index ? (

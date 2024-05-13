@@ -1,28 +1,18 @@
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  Pressable,
-  Button,
-  Image,
-  ScrollView,
-  ActivityIndicator,
-} from "react-native";
+import { View, Text, Image, ScrollView, ActivityIndicator } from "react-native";
 import React, { useEffect, useState } from "react";
 import CustomInput from "../components/Input/CustomInput";
-import { styled } from "nativewind";
 import tailwind from "twrnc";
 import CustomButton from "../components/Input/CustomButton";
 import { googleSignIn, signIn } from "../context/actions/authActions";
 import { useDispatch, useSelector } from "react-redux";
 import validator from "validator";
+import { useTheme } from "../context/themeContext";
 
 export default function LoginScreen({ navigation }: any) {
+  const { theme, setTheme } = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const dispatch = useDispatch<any>();
-  const authData = useSelector((state: any) => state.auth);
   const [validationStatus, setValidationStatus] = useState({
     email: true,
     password: true,
@@ -53,10 +43,18 @@ export default function LoginScreen({ navigation }: any) {
     setErrorMessage("");
 
     dispatch(
-      signIn({ email, password }, () => {
-        setErrorMessage("Incorrect login information!");
-        setIsLoading(false);
-      })
+      signIn(
+        { email, password },
+        () => {
+          setIsLoading(false);
+
+          navigation.navigate("TabNavigator");
+        },
+        () => {
+          setErrorMessage("Incorrect login information!");
+          setIsLoading(false);
+        }
+      )
     );
   }
 
@@ -72,18 +70,6 @@ export default function LoginScreen({ navigation }: any) {
   }
 
   useEffect(() => {
-    console.log("data changed " + JSON.stringify(authData));
-    if (authData.user != null) {
-      if (authData.user.isAdmin) {
-      } else {
-        setIsLoading(false);
-
-        navigation.navigate("TabNavigator");
-      }
-    }
-  }, [authData]);
-
-  useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
       // Reset input fields when the component is focused
       setEmail("");
@@ -95,55 +81,56 @@ export default function LoginScreen({ navigation }: any) {
   }, [navigation]);
 
   return (
-    <ScrollView contentContainerStyle={tailwind``}>
-      <View
-        style={tailwind`flex-1 flex-col pt-15 pb-25 w-full items-center justify-center bg-white`}
-      >
+    <View style={tailwind`bg-[${theme.background}] h-full w-full`}>
+      <ScrollView contentContainerStyle={tailwind``}>
         <View
-          style={tailwind`flex-col items-center justify-center w-full h-70`}
+          style={tailwind`flex-1 flex-col  w-full items-center justify-center bg-[${theme.background}]`}
         >
-          <Image
-            style={tailwind`aspect-1 h-full`}
-            source={require("../../assets/logo.png")}
-          />
-        </View>
+          <View
+            style={tailwind`flex-col mt-5 items-center justify-center w-full h-80`}
+          >
+            <Image
+              style={tailwind`aspect-1 h-full`}
+              source={require("../../assets/logo.png")}
+            />
+          </View>
+          <View style={tailwind`flex-col items-center w-full`}>
+            <CustomInput
+              secureTextEntry={false}
+              keyboardType="default"
+              isIncorrect={!validationStatus.email}
+              value={email}
+              OnChangeText={(val) => setEmail(val)}
+              placeholder="Enter your email address"
+              label="Email"
+            />
+            <CustomInput
+              secureTextEntry={true}
+              keyboardType="default"
+              isIncorrect={!validationStatus.password}
+              value={password}
+              OnChangeText={(val) => setPassword(val)}
+              placeholder="Enter you Password"
+              label="Password"
+            />
+            <Text
+              style={tailwind`${
+                errorMessage ? "" : "absolute"
+              } font-bold text-lg text-[#FF5733]`}
+            >
+              {errorMessage}
+            </Text>
+            {isLoading && <ActivityIndicator size="large" color="#009E60" />}
 
-        <CustomInput
-          secureTextEntry={false}
-          keyboardType="default"
-          isIncorrect={!validationStatus.email}
-          value={email}
-          OnChangeText={(val) => setEmail(val)}
-          placeholder="Enter your email address"
-          label="Email"
-        />
-        <CustomInput
-          secureTextEntry={true}
-          keyboardType="default"
-          isIncorrect={!validationStatus.password}
-          value={password}
-          OnChangeText={(val) => setPassword(val)}
-          placeholder="Enter you Password"
-          label="Password"
-        />
-        <Text
-          style={tailwind`${
-            errorMessage ? "" : "absolute"
-          } font-bold text-lg text-[#FF5733]`}
-        >
-          {errorMessage}
-        </Text>
-        {isLoading && <ActivityIndicator size="large" color="#009E60" />}
-
-        <CustomButton
-          disabled={isLoading}
-          title="Login"
-          color="#009E60"
-          onPress={() => {
-            handleLogin();
-          }}
-        />
-        {/* <CustomButton
+            <CustomButton
+              disabled={isLoading}
+              title="Login"
+              color="#009E60"
+              onPress={() => {
+                handleLogin();
+              }}
+            />
+            {/* <CustomButton
         disabled={isLoading}
         title="Login with Google"
         color="#3062C8"
@@ -151,15 +138,17 @@ export default function LoginScreen({ navigation }: any) {
           handleLoginWithGoogle();
         }}
       /> */}
-        <CustomButton
-          disabled={isLoading}
-          title="Register"
-          color="#009E60"
-          onPress={() => {
-            navigation.navigate("Register");
-          }}
-        />
-      </View>
-    </ScrollView>
+            <CustomButton
+              disabled={isLoading}
+              title="Register"
+              color="#009E60"
+              onPress={() => {
+                navigation.navigate("Register");
+              }}
+            />
+          </View>
+        </View>
+      </ScrollView>
+    </View>
   );
 }

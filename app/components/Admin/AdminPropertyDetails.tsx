@@ -22,6 +22,7 @@ import {
   adminDeclineAd,
 } from "../../context/actions/adminActions";
 import { adminGetAllPropertyData } from "../../context/actions/adminActions";
+import { useTranslation } from "react-i18next";
 
 interface IAdminPropertyDetailsProps {
   navigationObj: any;
@@ -35,7 +36,7 @@ export default function AdminPropertyDetails({
   const userData = useSelector((state: any) => state.auth).user as User;
   const dispatch = useDispatch<any>();
   const [isLoading, setIsLoading] = useState(false);
-
+  const { t } = useTranslation();
   async function handleApproveAD() {
     setIsLoading(true);
 
@@ -158,7 +159,7 @@ export default function AdminPropertyDetails({
             }}
             style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[#009E60]`}
           >
-            <Text style={tailwind`text-white font-bold`}>Approve</Text>
+            <Text style={tailwind`text-white font-bold`}>{t("approve")}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => {
@@ -166,7 +167,7 @@ export default function AdminPropertyDetails({
             }}
             style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[#009E60]`}
           >
-            <Text style={tailwind`text-white font-bold`}>Decline</Text>
+            <Text style={tailwind`text-white font-bold`}>{t("decline")}</Text>
           </TouchableOpacity>
         </View>
       ) : propertyData.approved ? (
@@ -177,7 +178,7 @@ export default function AdminPropertyDetails({
             }}
             style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[#009E60]`}
           >
-            <Text style={tailwind`text-white font-bold`}>Decline</Text>
+            <Text style={tailwind`text-white font-bold`}>{t("decline")}</Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -188,7 +189,7 @@ export default function AdminPropertyDetails({
             }}
             style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[#009E60]`}
           >
-            <Text style={tailwind`text-white font-bold`}>Approve</Text>
+            <Text style={tailwind`text-white font-bold`}>{t("approve")}</Text>
           </TouchableOpacity>
         </View>
       )}

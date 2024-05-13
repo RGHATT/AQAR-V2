@@ -4,7 +4,7 @@
     "slug": "Aqarat",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo.png",
     "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash.png",
@@ -12,6 +12,7 @@
       "backgroundColor": "#ffffff"
     },
     "plugins": [
+      ["expo-localization"],
       [
         "expo-image-picker",
         {
@@ -30,7 +31,6 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "userInterfaceStyle": "automatic",
-
       "supportsTablet": true,
       "bundleIdentifier": "com.immobilier.aqarat",
       "infoPlist": {
@@ -40,9 +40,8 @@
     },
     "android": {
       "userInterfaceStyle": "automatic",
-
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/logo.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.immobilier.aqarat",

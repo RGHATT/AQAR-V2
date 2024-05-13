@@ -1,12 +1,11 @@
 import { Icon } from "@rneui/base";
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, StyleSheet, PanResponder } from "react-native";
+import { View, Text, StyleSheet, PanResponder, TextInput } from "react-native";
 import RangeSlider from "rn-range-slider";
 import tailwind from "twrnc";
+import { useTheme } from "../../context/themeContext";
 
 interface ICustomRangeSliderProps {
-  step: number;
-  minRange: number;
   start: number;
   end: number;
   lowValue: number;
@@ -19,104 +18,56 @@ interface ICustomRangeSliderProps {
 const CustomRangeSlider = ({
   start,
   end,
-  step,
-  minRange,
   lowValue,
   highValue,
   setLowValue,
   setHighValue,
   label,
 }: ICustomRangeSliderProps) => {
-  const [isPressed, setIsPressed] = useState(false);
-
-  const handleValueChange = (low: number, high: number, byUser: boolean) => {
-    if (!byUser) return;
-    if (low !== lowValue) setLowValue(low);
-    if (high !== highValue) setHighValue(high);
-  };
-
-  const renderThumb = (left: string) => {
-    return (
-      <View style={tailwind`flex-col items-center`}>
-        {left === "low" ? (
-          isPressed ? (
-            <View
-              style={tailwind`flex justify-center rounded absolute w-15 h-6 bg-[#4CBB17] bottom-6.3 `}
-            >
-              <Text style={tailwind`text-white font-bold text-center `}>
-                {left === "low" ? lowValue : highValue}
-              </Text>
-            </View>
-          ) : (
-            <></>
-          )
-        ) : (
-          <View
-            style={tailwind`flex justify-center rounded absolute w-15 h-6 bg-[#4CBB17] bottom-6.3 `}
-          >
-            <Text style={tailwind`text-white font-bold text-center `}>
-              {left === "low" ? lowValue : highValue}
-            </Text>
-          </View>
-        )}
-
-        <View
-          style={[
-            tailwind`w-6 h-6 rounded-full border-4 border-[#4CBB17] bg-white`,
-          ]}
-        />
-      </View>
-    );
-  };
-
-  const renderRail = () => {
-    return (
-      <View
-        style={{
-          flex: 1,
-          height: 5,
-          borderRadius: 5,
-          backgroundColor: "#90EE90",
-        }}
-      />
-    );
-  };
-
-  const renderRailSelected = () => {
-    return (
-      <View
-        style={{
-          height: 5,
-          borderRadius: 5,
-          backgroundColor: "#90EE90",
-        }}
-      />
-    );
-  };
-
+  const { theme } = useTheme();
   return (
-    <View style={tailwind`flex-col h-24`}>
-      <View style={tailwind`flex-col w-6/12 items-center`}>
-        <Text style={tailwind`font-bold text-base pl-4`}>{label} </Text>
+    <View style={tailwind`flex-col pt-2`}>
+      <View style={tailwind`flex-col items-center`}>
+        <Text style={tailwind`text-[${theme.text}] font-bold text-base pl-4`}>
+          {label}
+        </Text>
       </View>
-      <View style={tailwind`pt-6`}>
-        <RangeSlider
-          onSliderTouchStart={() => {
-            setIsPressed(true);
+      <View style={tailwind`flex-row items-center justify-center my-3`}>
+        <TextInput
+          secureTextEntry={false}
+          keyboardType="numeric"
+          value={lowValue !== undefined ? String(lowValue) : ""}
+          onChangeText={(val) => {
+            setLowValue(Number(val));
           }}
-          onSliderTouchEnd={() => setIsPressed(false)}
-          style={{ width: 300, height: 80 }}
-          disableRange={false}
-          min={start}
-          max={end}
-          step={step}
-          minRange={minRange}
-          onValueChanged={(low, high, byUser) =>
-            handleValueChange(low, high, byUser)
-          }
-          renderThumb={renderThumb}
-          renderRail={renderRail}
-          renderRailSelected={renderRailSelected}
+          onEndEditing={() => {
+            if (Number(lowValue) < start) {
+              setLowValue(start);
+            }
+            if (Number(lowValue) >= highValue) {
+              setLowValue(highValue - 1);
+            }
+          }}
+          style={tailwind` border-slate-400 mx-2 w-5/12 h-12 rounded-lg border	 pl-3 text-base text-[${theme.text}] bg-[${theme.primary}]`}
+          placeholder={"min"}
+        />
+        <TextInput
+          secureTextEntry={false}
+          keyboardType="numeric"
+          value={highValue !== undefined ? String(highValue) : ""}
+          onChangeText={(val) => {
+            setHighValue(Number(val));
+          }}
+          onEndEditing={() => {
+            if (Number(highValue) <= lowValue) {
+              setHighValue(lowValue + 1);
+            }
+            if (Number(highValue) >= end) {
+              setHighValue(end);
+            }
+          }}
+          style={tailwind`border-slate-400 mx-2 w-5/12 h-12 rounded-lg border pl-3 text-base text-[${theme.text}] bg-[${theme.primary}]`}
+          placeholder={"max"}
         />
       </View>
     </View>

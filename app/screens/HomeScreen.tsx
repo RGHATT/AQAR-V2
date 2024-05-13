@@ -15,11 +15,13 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 import FiltersTab from "../components/Display/FilterTab";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllApprovedPropertyData } from "../context/actions/propertiesActions";
-import { FiltersData, MarkerData, PropertyData } from "../context/types";
+import { FiltersData, MarkerData, PropertyData, User } from "../context/types";
 import MainMap from "../components/Map/MainMap";
 import { propertyCategories } from "../components/constants";
 import { Icon } from "@rneui/base";
 import * as Location from "expo-location";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../context/themeContext";
 
 export default function HomeScreen({ navigation }: any) {
   const animation = useRef(new Animated.Value(-200)).current;
@@ -27,8 +29,8 @@ export default function HomeScreen({ navigation }: any) {
   const [filtersIsOpen, setfiltersIsOpen] = useState(false);
   const [isSatalite, setIsSatalite] = useState(false);
   const [layoutVisible, setLayoutVisible] = useState(false);
-  const [colorScheme, toggleColorScheme, setColorScheme] =
-    useAppColorScheme(tailwind);
+
+  const { t, i18n } = useTranslation();
 
   const dispatch = useDispatch<any>();
   const propertiesData = useSelector(
@@ -48,12 +50,13 @@ export default function HomeScreen({ navigation }: any) {
     piecesLow: 1,
     piecesHigh: 50,
     garage: false,
-    isNew: false,
+    furnished: false,
   });
 
   const [filteredData, setFilteredData] = useState<PropertyData[]>([]);
   const [isVisible, setIsVisible] = useState(false);
   const allData = useSelector((state: any) => state.admin).data;
+  const userData = useSelector((state: any) => state.auth).user as User;
 
   const [selectedProperty, setSelectedProperty] = useState<PropertyData>({
     id: "",
@@ -70,13 +73,13 @@ export default function HomeScreen({ navigation }: any) {
     pieces: 0,
     floors: 0,
     garage: false,
-    isNew: false,
+    furnished: false,
     approved: false,
     pending: false,
     ownerID: "",
   });
   const [markersData, setMarkersData] = useState<MarkerData[]>();
-
+  const { theme, toggleThemeSave } = useTheme();
   React.useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
       // The screen is focused
@@ -88,6 +91,10 @@ export default function HomeScreen({ navigation }: any) {
     // Return the function to unsubscribe from the event so it gets removed on unmount
     return unsubscribe;
   }, [navigation]);
+
+  useEffect(() => {
+    applySettings();
+  }, [userData]);
 
   useEffect(() => {
     // Dispatch the action only if data has not been loaded yet
@@ -127,7 +134,7 @@ export default function HomeScreen({ navigation }: any) {
         // Check garage
         (!filters.garage || property.garage) &&
         // Check isNew
-        (!filters.isNew || property.isNew)
+        (!filters.furnished || property.furnished)
       );
     });
     setFilteredData(filteredProperties);
@@ -149,6 +156,15 @@ export default function HomeScreen({ navigation }: any) {
     openPropertyDetails();
     // alert(marker.latitude);
   };
+  function applySettings() {
+    if (userData == null) return;
+    if (userData.darkMode && !theme.dark) {
+      toggleThemeSave();
+    }
+    if (userData.language !== i18n.language) {
+      i18n.changeLanguage(userData.language);
+    }
+  }
 
   const onMapPress = (event: PanDragEvent) => {
     closePropertyDetails();
@@ -257,7 +273,7 @@ export default function HomeScreen({ navigation }: any) {
           }
         }}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.3 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.3 bg-[${theme.background}] rounded-lg w-10 h-10`}
       >
         <FontAwesome name="sliders" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
@@ -266,7 +282,7 @@ export default function HomeScreen({ navigation }: any) {
           setLayoutVisible(true);
         }}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-64 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-64 bg-[${theme.background}]  rounded-lg w-10 h-10`}
       >
         <Icon type="ionicon" name="menu" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
@@ -275,7 +291,7 @@ export default function HomeScreen({ navigation }: any) {
           setIsSatalite(!isSatalite);
         }}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-50 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-50 bg-[${theme.background}]  rounded-lg w-10 h-10`}
       >
         <Icon name="layers" type="ionicon" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
@@ -284,17 +300,17 @@ export default function HomeScreen({ navigation }: any) {
           await animateToCurrentLocation();
         }}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-36 bg-white dark:bg-[#181A1F] rounded-lg w-10 h-10`}
+        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-36 bg-[${theme.background}]  rounded-lg w-10 h-10`}
       >
         <FontAwesome name="location-arrow" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
 
       <Modal
-        style={tailwind`flex-col w-full h-full bg-white`}
+        style={tailwind`flex-col w-full h-full bg-[${theme.background}]`}
         visible={layoutVisible}
       >
-        <View style={tailwind`h-1/12`}>
-          <View style={tailwind`ml-6 mt-4 flex-row items-center`}>
+        <View style={tailwind`h-1/12 bg-[${theme.background}]`}>
+          <View style={tailwind`ml-6 mt-4 flex-row items-center `}>
             <TouchableOpacity
               onPress={() => {
                 setLayoutVisible(false);
@@ -308,7 +324,9 @@ export default function HomeScreen({ navigation }: any) {
                 color="#4CBB17"
               />
             </TouchableOpacity>
-            <Text style={tailwind`ml-5 font-bold text-xl`}>Property List</Text>
+            <Text style={tailwind`text-[${theme.text}] ml-5 font-bold text-xl`}>
+              {t("property list")}
+            </Text>
           </View>
           <TouchableOpacity
             onPress={() => {
@@ -318,12 +336,12 @@ export default function HomeScreen({ navigation }: any) {
               }
             }}
             activeOpacity={0.9}
-            style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.7 bg-slate-200 rounded-lg w-10 h-10`}
+            style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.7 bg-[${theme.primary}] rounded-lg w-10 h-10`}
           >
-            <FontAwesome name="sliders" size={25} color={"#4882FE"} />
+            <FontAwesome name="sliders" size={25} color={theme.iconPrimary} />
           </TouchableOpacity>
         </View>
-        <View style={tailwind`h-11/12`}>
+        <View style={tailwind`h-11/12 bg-[${theme.background}]`}>
           <ScrollView>
             {filteredData !== null &&
               filteredData.map((data, index) => (
@@ -346,6 +364,8 @@ export default function HomeScreen({ navigation }: any) {
           translateY={translateY}
         />
       </Modal>
+
+      
       <FiltersTab
         filtersData={filters}
         setFiltersData={(data: FiltersData) => applyFilters(data)}

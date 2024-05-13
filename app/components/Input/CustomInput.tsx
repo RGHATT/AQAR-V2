@@ -8,9 +8,10 @@ import {
 } from "react-native";
 import React from "react";
 import tailwind from "twrnc";
+import { useTheme } from "../../context/themeContext";
 
 interface ICustomInputProps {
-  secureTextEntry:boolean;
+  secureTextEntry: boolean;
   keyboardType: KeyboardTypeOptions | undefined;
   placeholder: string;
   label: string;
@@ -28,9 +29,14 @@ export default function CustomInput({
   label,
   isIncorrect = true,
 }: ICustomInputProps) {
+  const { theme } = useTheme();
   return (
     <View style={tailwind`m-2 w-10/12 items-center justify-center `}>
-      <Text style={tailwind`self-start pb-1 text-lg font-bold	`}>{label}</Text>
+      <Text
+        style={tailwind`text-[${theme.text}] self-start pb-1 text-lg font-bold	`}
+      >
+        {label}
+      </Text>
       <TextInput
         secureTextEntry={secureTextEntry}
         keyboardType={keyboardType}
@@ -38,8 +44,10 @@ export default function CustomInput({
         onChangeText={OnChangeText}
         style={tailwind`${
           isIncorrect ? "border-[#FF5733]" : "border-slate-400"
-        }  rounded border	h-12 w-full pl-3 text-base bg-white`}
+        }  rounded border	h-12 w-full pl-3 text-base text-[${theme.text}] bg-[${theme.primary}]`}
         placeholder={placeholder}
+        placeholderTextColor={theme.text}
+        
       />
     </View>
   );

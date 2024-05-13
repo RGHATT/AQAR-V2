@@ -15,6 +15,8 @@ import { Colors } from "react-native/Libraries/NewAppScreen";
 import { Icon } from "@rneui/themed";
 import { styled } from "nativewind";
 import tailwind from "twrnc";
+import { useTheme } from "../../context/themeContext";
+import { darkMapStyle, lightMapStyle } from "./mapStyles";
 
 interface IMapProps {
   isSatellite: boolean;
@@ -33,15 +35,16 @@ export default function MainMap({
 }: IMapProps) {
   const navigation = useNavigation();
   // State to store the map type
-
+  const { theme } = useTheme();
   // Effect to update map type when isSatellite prop changes
 
   return (
     <MapView
+      customMapStyle={theme.dark ? darkMapStyle : lightMapStyle}
       ref={mapRef}
       mapType={isSatellite ? "satellite" : "standard"}
       onPanDrag={onMapPress}
-      style={tailwind`w-full h-full `}
+      style={[tailwind`w-full h-full `]}
       provider={PROVIDER_GOOGLE}
       initialRegion={INITIAL_REGION}
       showsUserLocation={true}

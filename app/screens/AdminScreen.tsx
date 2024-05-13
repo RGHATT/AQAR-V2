@@ -12,13 +12,15 @@ import DeclinedPosts from "../components/Admin/DeclinedPosts";
 import { adminGetAllPropertyData } from "../context/actions/adminActions";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 export default function AdminScreen() {
   const TopTab = createMaterialTopTabNavigator();
   const [isLoading, setIsLoading] = useState(false);
-  const pendingName = "Pending Posts";
-  const approvedName = "Approved Posts";
-  const declinedName = "Declined Posts";
+  const { t } = useTranslation();
+  const pendingName = t("pending posts");
+  const approvedName = t("approved posts");
+  const declinedName = t("declined posts");
 
   const allPropertiesData = useSelector((state: any) => state.admin).data;
 

@@ -11,6 +11,8 @@ import {
 import React from "react";
 import tailwind from "twrnc";
 import CustomInput from "./CustomInput";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../../context/themeContext";
 
 interface IChangeInfoProps {
   onlyNumbersInput: boolean;
@@ -37,15 +39,19 @@ export default function ChangeInfo({
   modalVisible,
   setModalVisible,
 }: IChangeInfoProps) {
+  const { t } = useTranslation();
+  const {theme} = useTheme();
   return (
     <Modal animationType="fade" transparent={true} visible={modalVisible}>
       <View
         style={tailwind`flex-1  justify-center items-center bg-opacity-50 bg-gray-900`}
       >
         <View
-          style={tailwind`bg-white flex-col justify-center items-center w-85 h-55 p-4 rounded-2xl`}
+          style={tailwind`bg-[${theme.background}] flex-col justify-center items-center w-85 h-55 p-4 rounded-2xl`}
         >
-          <Text style={tailwind`text-lg  font-bold text-xl mb-4 mt-3`}>
+          <Text
+            style={tailwind`text-lg text-[${theme.text}] font-bold text-xl mb-4 mt-3`}
+          >
             {titleText}
           </Text>
           <TextInput
@@ -78,7 +84,9 @@ export default function ChangeInfo({
                 OnSubmit();
               }}
             >
-              <Text style={tailwind`text-white font-semibold`}>Submit</Text>
+              <Text style={tailwind` text-[${theme.text}] font-semibold`}>
+                {t("submit")}
+              </Text>
             </TouchableOpacity>
             <TouchableOpacity
               disabled={isLoading}
@@ -86,7 +94,9 @@ export default function ChangeInfo({
               style={tailwind`flex items-center justify-center bg-[#4CBB17] w-5/12 h-6/12 mx-1  rounded-lg`}
               onPress={() => setModalVisible(false)}
             >
-              <Text style={tailwind`text-white font-semibold`}>Cancel</Text>
+              <Text style={tailwind`text-[${theme.text}] font-semibold`}>
+                {t("cancel")}
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

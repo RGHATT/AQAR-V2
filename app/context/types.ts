@@ -20,6 +20,8 @@ export interface User {
   isAdmin: boolean;
   phoneNumber: string;
   favorites: string[];
+  darkMode: boolean;
+  language:string;
 }
 
 export interface PropertyData {
@@ -37,7 +39,7 @@ export interface PropertyData {
   pieces: number;
   floors: number;
   garage: boolean;
-  isNew: boolean;
+  furnished: boolean;
   approved: boolean;
   pending: boolean;
   ownerID: string;
@@ -56,7 +58,7 @@ export interface FiltersData {
   piecesLow: number;
   piecesHigh: number;
   garage: boolean;
-  isNew: boolean;
+  furnished: boolean;
 }
 
 export type MarkerData = {

@@ -17,9 +17,11 @@ import { useDispatch } from "react-redux";
 import { signup } from "../context/actions/authActions";
 import { useSelector } from "react-redux";
 import validator from "validator";
+import { useTheme } from "../context/themeContext";
 
 export default function RegisterScreen({ navigation }: any) {
   const [displayName, setDisplayName] = useState("");
+  const { theme } = useTheme();
 
   const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -49,7 +51,7 @@ export default function RegisterScreen({ navigation }: any) {
     };
     setValidationStatus(newValidationStatus);
 
-    if (displayName.length < 6) {
+    if (displayName.length < 4) {
       setErrorMessage("Your name is too short!");
       newValidationStatus.displayName = false;
       setValidationStatus(newValidationStatus);
@@ -66,14 +68,14 @@ export default function RegisterScreen({ navigation }: any) {
       setValidationStatus(newValidationStatus);
 
       return;
-    } else if (password !== passwordConfirmation) {
-      setErrorMessage("Passwords don't match!");
+    } else if (password.length < 6) {
+      setErrorMessage("Password is too short!");
       newValidationStatus.password = false;
       setValidationStatus(newValidationStatus);
 
       return;
-    } else if (password.length < 6) {
-      setErrorMessage("Password is too short!");
+    } else if (password !== passwordConfirmation) {
+      setErrorMessage("Passwords don't match!");
       newValidationStatus.password = false;
       setValidationStatus(newValidationStatus);
 
@@ -101,9 +103,11 @@ export default function RegisterScreen({ navigation }: any) {
   }, [authData]);
 
   return (
-    <View style={tailwind`flex-1 justify-center w-full h-full`}>
+    <View
+      style={tailwind`flex-1 bg-[${theme.background}] justify-center w-full h-full`}
+    >
       <ScrollView
-        contentContainerStyle={tailwind`flex-col pt-20 pb-20 w-full items-center justify-center bg-white`}
+        contentContainerStyle={tailwind`flex-col pt-20 pb-20 w-full items-center justify-center bg-[${theme.background}]`}
       >
         <CustomInput
           secureTextEntry={false}

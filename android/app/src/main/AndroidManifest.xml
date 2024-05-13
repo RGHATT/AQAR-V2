@@ -17,7 +17,7 @@
 
   <meta-data
       android:name="com.google.android.geo.API_KEY"
-      android:value="AIzaSyCyfOvRjAZC-t3C8w8YlRcVOHB-oCOKOBQ"/>
+      android:value="AIzaSyB68EuWK2HXJ1D5wQOJiipcpj9SOf7NUys"/>
     <meta-data android:name="expo.modules.updates.ENABLED" android:value="false"/>
     <meta-data android:name="expo.modules.updates.EXPO_SDK_VERSION" android:value="50.0.0"/>
     <meta-data android:name="expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH" android:value="ALWAYS"/>

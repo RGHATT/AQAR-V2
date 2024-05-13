@@ -55,6 +55,8 @@ export const signup = (
           isAdmin: false,
           phoneNumber: data.phoneNumber,
           favorites: [],
+          darkMode: false,
+          language: "en",
         };
         await setDoc(doc(FIRESTORE_DB, "users", userData.id), userData);
         dispatch({
@@ -74,6 +76,7 @@ export const signup = (
 
 export const signIn = (
   data: SignInData,
+  onSuccess: () => void,
   onError: () => void
 ): ThunkAction<void, RootState, null, AuthAction> => {
   return async (dispatch) => {
@@ -95,11 +98,14 @@ export const signIn = (
             isAdmin: docData.isAdmin,
             phoneNumber: docData.phoneNumber,
             favorites: docData.favorites,
+            darkMode: docData.darkMode,
+            language: docData.language,
           };
           dispatch({
             type: SET_USER,
             payload: userData,
           });
+          onSuccess();
         } else {
           throw console.error("User document is not found!");
         }
@@ -138,7 +144,9 @@ export const googleSignIn = (
             id: res.user.uid,
             isAdmin: docData.isAdmin,
             phoneNumber: docData.phoneNumber,
-            favorites:docData.favorites
+            favorites: docData.favorites,
+            language: docData.language,
+            darkMode: docData.darkMode,
           };
           dispatch({
             type: SET_USER,

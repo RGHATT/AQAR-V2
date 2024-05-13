@@ -4,6 +4,8 @@ import tailwind from "twrnc";
 import { Icon } from "@rneui/base";
 import { useSelector } from "react-redux";
 import { User } from "../../context/types";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../../context/themeContext";
 
 interface IposterProfileProps {
   userData: User | undefined;
@@ -14,6 +16,7 @@ export default function PosterProfile({
   navigation,
   userData,
 }: IposterProfileProps) {
+  const { theme } = useTheme();
   function handleCallOwner() {
     if (userData == undefined) return;
     const phoneUrl = `tel:${userData.phoneNumber}`;
@@ -25,12 +28,12 @@ export default function PosterProfile({
     const whatsappUrl = `whatsapp://send?phone=+216${userData.phoneNumber}`;
     Linking.openURL(whatsappUrl);
   }
-
+  const { t } = useTranslation();
   if (userData == undefined) return;
 
   return (
     <View
-      style={tailwind`flex flex-row justify-start items-center w-10/12 h-18 bg-[#EEF4FF] rounded-full `}
+      style={tailwind`flex flex-row justify-start items-center w-10/12 h-18 bg-[${theme.primary}] rounded-full `}
     >
       <TouchableOpacity
         onPress={() => {
@@ -46,13 +49,15 @@ export default function PosterProfile({
             }}
           />
           <View style={tailwind`ml-4 h-full`}>
-            <Text style={tailwind`font-bold text-lg h-6 p-0 mt-4`}>
+            <Text
+              style={tailwind`text-[${theme.text}] font-bold text-lg h-6 p-0 mt-4`}
+            >
               {userData.displayName}
             </Text>
             <Text
-              style={tailwind`font-400 text-slate-500 text-base h-5 p-0  mb-5`}
+              style={tailwind`text-[${theme.text}] font-400 text-slate-500 text-base h-5 p-0  mb-5`}
             >
-              Owner
+              {t("owner")}
             </Text>
           </View>
         </View>

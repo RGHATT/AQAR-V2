@@ -16,6 +16,7 @@ import { useSelector } from "react-redux";
 import { User } from "../context/types";
 import ChangeInfo from "../components/Input/ChangeInfo";
 import {
+  editLanguageSavedValue,
   updatePhoneNumber,
   updateUserImage,
   updateUserName,
@@ -26,10 +27,11 @@ import { sendPasswordResetEmail } from "firebase/auth";
 import { FIREBASE_AUTH } from "../firebase/config";
 import AlertModal from "../components/Display/AlertModal";
 import * as ImagePicker from "expo-image-picker";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../context/themeContext";
 
 const ProfileScreen = ({ navigation }: any) => {
   const dispatch = useDispatch<any>();
-  const userData = useSelector((state: any) => state.auth).user as User;
   const [changeNumberVisible, setChangeNumberVisible] = useState(false);
   const [changeNameVisible, setChangeNameVisible] = useState(false);
   const [changePasswordVisible, setChangePasswordVisible] = useState(false);
@@ -41,8 +43,11 @@ const ProfileScreen = ({ navigation }: any) => {
   const [updateInfoLoading, setUpdateInfoLoading] = useState(false);
   const [updateInfoError, setUpdateInfoError] = useState("");
   const [alertVisible, setAlertVisible] = useState(false);
-  const [colorScheme, toggleColorScheme, setColorScheme] =
-    useAppColorScheme(tailwind);
+  const { t, i18n } = useTranslation();
+  const userData = useSelector((state: any) => state.auth).user as User;
+  const { theme, toggleThemeSave } = useTheme();
+
+  const [lang, changeLang] = useState("en");
 
   function handleLogout() {
     dispatch(logout());
@@ -134,13 +139,37 @@ const ProfileScreen = ({ navigation }: any) => {
     return splitStr.join(" ");
   }
 
+  function toggleLanguage() {
+    if (i18n.language == "en") {
+      i18n.changeLanguage("ar", () => {
+        changeLang("ar");
+        dispatch(
+          editLanguageSavedValue(userData.id, "ar", (err) => {
+            console.error(err);
+          })
+        );
+      });
+    } else {
+      i18n.changeLanguage("en", () => {
+        changeLang("en");
+        dispatch(
+          editLanguageSavedValue(userData.id, "en", (err) => {
+            console.error(err);
+          })
+        );
+      });
+    }
+  }
+
   return (
     <View
-      style={tailwind`flex-col items-center w-full h-full bg-white dark:bg-[#181A1F]`}
+      style={tailwind`flex-col items-center w-full h-full bg-[${theme.background}]`}
     >
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
-        titleText="An email with the password reset details was sent to your account"
+        titleText={t(
+          "an email with the password reset details was sent to your account"
+        )}
         modalVisible={alertVisible}
       />
 
@@ -149,10 +178,10 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage={updateInfoError}
         isLoading={updateInfoLoading}
         OnSubmit={handleChangePhone}
-        titleText={"Enter your new phone number"}
+        titleText={t("enter your new phone number")}
         onChangeText={(val: string) => setNewPhoneNumber(val)}
         textValue={newPhoneNumber}
-        inputPlaceholder={"phone number"}
+        inputPlaceholder={t("phone number")}
         setModalVisible={setChangeNumberVisible}
         modalVisible={changeNumberVisible}
       />
@@ -161,10 +190,10 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage={updateInfoError}
         isLoading={updateInfoLoading}
         OnSubmit={handleChangeUserName}
-        titleText={"Enter your new name"}
+        titleText={t("enter your new name")}
         onChangeText={(val: string) => setNewName(val)}
         textValue={newName}
-        inputPlaceholder={"New name"}
+        inputPlaceholder={t("new name")}
         setModalVisible={setChangeNameVisible}
         modalVisible={changeNameVisible}
       />
@@ -172,7 +201,7 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage={updateInfoError}
         isLoading={updateInfoLoading}
         OnSubmit={handlePasswordReset}
-        titleText={"Are you sure you want to reset your password?"}
+        titleText={t("are you sure you want to reset your password?")}
         setModalVisible={setChangePasswordVisible}
         modalVisible={changePasswordVisible}
       />
@@ -182,12 +211,12 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage=""
         isLoading={false}
         OnSubmit={handleLogout}
-        titleText="Are you sure you want to logout?"
+        titleText={t("are you sure you want to logout?")}
       />
 
       <View style={tailwind`flex-row self-start items-center p-5`}>
-        <Text style={tailwind`font-bold text-2xl text-black dark:text-white`}>
-          Profile
+        <Text style={tailwind`font-bold text-2xl text-[${theme.text}]`}>
+          {t("profile")}
         </Text>
       </View>
       <View style={tailwind`flex-col items-center w-full`}>
@@ -206,9 +235,7 @@ const ProfileScreen = ({ navigation }: any) => {
           />
         </TouchableOpacity>
 
-        <Text
-          style={tailwind`my-2 font-bold text-2xl text-black dark:text-white`}
-        >
+        <Text style={tailwind`my-2 font-bold text-2xl text-[${theme.text}]`}>
           {userData !== null ? titleCase(userData.displayName) : ""}
         </Text>
       </View>
@@ -222,21 +249,17 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-7 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <FontAwesome
-              size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
-              name="history"
-            />
+            <FontAwesome size={30} color={theme.text} name="history" />
           </View>
           <Text
-            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+            style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            View post history
+            {t("view post history")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
               size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={theme.text}
               name="chevron-forward"
               type="ionicon"
             />
@@ -252,23 +275,18 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon
-              size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
-              name="phone"
-              type="enttypo"
-            />
+            <Icon size={30} color={theme.text} name="phone" type="enttypo" />
           </View>
 
           <Text
-            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+            style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            Change phone number
+            {t("change phone number")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
               size={32}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={theme.text}
               name="chevron-forward"
               type="ionicon"
             />
@@ -284,22 +302,18 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <FontAwesome
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
-              size={30}
-              name="user"
-            />
+            <FontAwesome color={theme.text} size={30} name="user" />
           </View>
 
           <Text
-            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+            style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            Change user name
+            {t("change username")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
               size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={theme.text}
               name="chevron-forward"
               type="ionicon"
             />
@@ -313,21 +327,21 @@ const ProfileScreen = ({ navigation }: any) => {
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
             <Icon
               size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={theme.text}
               name="password"
               type="materialicon"
             />
           </View>
 
           <Text
-            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+            style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            Reset password
+            {t("reset password")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
               size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={theme.text}
               name="chevron-forward"
               type="ionicon"
             />
@@ -337,64 +351,86 @@ const ProfileScreen = ({ navigation }: any) => {
           //  activeOpacity={0.9}
           onPress={() => {
             console.log(userData.pfp);
-            // toggleColorScheme();
+            toggleThemeSave();
           }}
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
             <Icon
               size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={theme.text}
               name="light-down"
               type="entypo"
             />
           </View>
           <Text
-            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
+            style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            Dark Mode
+            {t("dark mode")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Switch
               style={{ transform: [{ scaleX: 1.5 }, { scaleY: 1.5 }] }}
               trackColor={{ false: "#EEEEEE", true: "#FFFFFF" }}
-              thumbColor={colorScheme == "dark" ? "#4CBB17" : "#808080"}
+              thumbColor={theme.dark ? "#4CBB17" : "#808080"}
               ios_backgroundColor="#3e3e3e"
-              //    onValueChange={(val) => toggleColorScheme()}
-              value={colorScheme == "dark"}
+              onValueChange={(val) => toggleThemeSave()}
+              value={theme.dark}
             />
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          //  activeOpacity={0.9}
+          onPress={() => {
+            // toggleColorScheme();
+            toggleLanguage();
+          }}
+          style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
+        >
+          <View style={tailwind` flex items-center justify-center w-15 h-10`}>
+            <Icon size={30} color={theme.text} name="language" type="ionicon" />
+          </View>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
+          >
+            {t("change language")}
+          </Text>
+          <View style={tailwind`ml-auto`}>
+            <Text
+              style={tailwind`font-semibold text-base  text-[${theme.text}]`}
+            >
+              {i18n.language === "en" ? "English" : "العربيه"}
+            </Text>
           </View>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => setLogoutConfVisible(true)}
           //  activeOpacity={0.9}
-          style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
+          style={tailwind`flex-row  w-full pb-8 px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
             <Icon
               size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={theme.text}
               style={tailwind`pl-2`}
               name="logout"
               type="MaterialIcons"
             />
           </View>
 
-          <Text
-            style={tailwind`ml-5 font-semibold text-base text-black dark:text-white`}
-          >
-            Logout
+          <Text style={tailwind`ml-5 font-semibold text-base  text-[#FA706F]`}>
+            {t("logout")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
               size={30}
-              color={colorScheme == "dark" ? "#FFFFFF" : "#000000"}
+              color={"#FA706F"}
               name="chevron-forward"
               type="ionicon"
             />
           </View>
         </TouchableOpacity>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           //  activeOpacity={0.9}
           style={tailwind`flex-row  w-full pb-8 px-8 pt-8 items-center`}
         >
@@ -409,7 +445,7 @@ const ProfileScreen = ({ navigation }: any) => {
           </View>
 
           <Text style={tailwind`ml-5 font-semibold text-base text-[#FA706F] `}>
-            Delete Account
+            {t("delete account")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
@@ -419,7 +455,7 @@ const ProfileScreen = ({ navigation }: any) => {
               type="ionicon"
             />
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </ScrollView>
     </View>
   );

@@ -20,6 +20,9 @@ import { useNavigation } from "expo-router";
 import { INITIAL_REGION } from "../constants";
 
 import tailwind from "twrnc";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../../context/themeContext";
+import { darkMapStyle, lightMapStyle } from "./mapStyles";
 
 interface IMapChooseLocationProps {
   modalVisible: boolean;
@@ -32,9 +35,10 @@ export default function MapChooseLocation({
   setModalVisible,
   setSelectedCoordinate,
 }: IMapChooseLocationProps) {
+  const { theme } = useTheme();
   const navigation = useNavigation();
   const [markerPosition, setMarkerPosition] = useState<LatLng>();
-
+  const { t } = useTranslation();
   const handleMapPress = (event: { nativeEvent: { coordinate: any } }) => {
     const { coordinate } = event.nativeEvent;
     setMarkerPosition(coordinate);
@@ -50,6 +54,7 @@ export default function MapChooseLocation({
         style={tailwind`flex-1  justify-center items-center bg-opacity-50 bg-gray-900`}
       >
         <MapView
+          customMapStyle={theme.dark ? darkMapStyle : lightMapStyle}
           onPress={handleMapPress}
           style={tailwind`w-full h-full `}
           provider={PROVIDER_GOOGLE}
@@ -66,7 +71,7 @@ export default function MapChooseLocation({
           style={tailwind`absolute flex-row items-center justify-center left-1/12  top-2 w-10/12 h-1/12 rounded-full bg-white`}
         >
           <Text style={tailwind`font-bold text-lg`}>
-            Please pick a location on the map
+            {t("please pick a location on the map")}
           </Text>
         </View>
       ) : (
@@ -83,7 +88,7 @@ export default function MapChooseLocation({
             setModalVisible(false);
           }}
         >
-          <Text style={tailwind`text-white font-semibold`}>Cancel</Text>
+          <Text style={tailwind`text-white font-semibold`}>{t("cancel")}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           disabled={markerPosition == null}
@@ -93,7 +98,7 @@ export default function MapChooseLocation({
             handleSubmit();
           }}
         >
-          <Text style={tailwind`text-white font-semibold`}>Select</Text>
+          <Text style={tailwind`text-white font-semibold`}>{t("select")}</Text>
         </TouchableOpacity>
       </View>
     </Modal>

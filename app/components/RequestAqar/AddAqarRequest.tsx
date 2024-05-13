@@ -12,7 +12,6 @@ import {
   municipalityData,
   propertyCategories,
 } from "../constants";
-import CustomDropDown from "../Input/CustomDropDown";
 import CustomRangeSlider from "../Input/CustomRangeSlider";
 import FiltersToggle from "../Input/FiltersToggle";
 import { FiltersData, User } from "../../context/types";
@@ -20,10 +19,14 @@ import { useDispatch } from "react-redux";
 import { addRequestToAdmin } from "../../context/actions/requestsActions";
 import { useSelector } from "react-redux";
 import AlertModal from "../Display/AlertModal";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../../context/themeContext";
 
 export default function AddRequest() {
+  const { t, i18n } = useTranslation();
   const [isLoading, setIsloading] = React.useState(false);
   const [alertVisible, setAlertVisible] = React.useState(false);
+  const { theme } = useTheme();
 
   const [errorMessage, setErrorMessage] = React.useState("");
 
@@ -43,25 +46,25 @@ export default function AddRequest() {
     areaHigh: 2500,
     piecesLow: 1,
     piecesHigh: 50,
+    furnished: false,
     garage: false,
-    isNew: false,
   });
 
   function validateData(data: FiltersData) {
     if (data.category == "") {
-      setErrorMessage("please choose a category");
+      setErrorMessage(t("please choose a category"));
       return false;
     }
     if (data.governorate == "") {
-      setErrorMessage("please choose a governorate");
+      setErrorMessage(t("please choose a governorate"));
       return false;
     }
     if (data.municipality == "") {
-      setErrorMessage("please choose a municipality");
+      setErrorMessage(t("please choose a municipality"));
       return false;
     }
     if (data.district == "") {
-      setErrorMessage("please choose a district");
+      setErrorMessage(t("please choose a district"));
       return false;
     }
     return true;
@@ -89,13 +92,17 @@ export default function AddRequest() {
     <View>
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
-        titleText="Your request was submited for admin review"
+        titleText={t("your request was submited for admin review")}
         modalVisible={alertVisible}
       />
       <ScrollView>
-        <View style={tailwind`flex-1 flex-col w-full items-center  bg-white `}>
+        <View
+          style={tailwind`flex-1 flex-col w-full items-center  bg-[${theme.background}] `}
+        >
           <View style={tailwind`px-3 my-2 w-full`}>
-            <Text style={tailwind`font-bold text-xl`}>Select Category: </Text>
+            <Text style={tailwind`font-bold text-[${theme.text}] text-xl`}>
+              {t("select category") + ":"}
+            </Text>
           </View>
           <RadioButton
             setSelected={(value) => {
@@ -106,37 +113,115 @@ export default function AddRequest() {
             options={propertyCategories}
             color={"#4CBB17"}
           />
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-start font-bold text-base`}
+              >
+                {t("governorate")}
+              </Text>
+            ) : (
+              ""
+            )}
+            <View style={tailwind` w-35`}>
+              <SelectList
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind` border-white`}
+                maxHeight={130}
+                setSelected={(val: string) => {
+                  const { governorate, ...restData } = data;
+                  setData({ governorate: val, ...restData });
+                }}
+                data={governorateData}
+                save="value"
+              />
+            </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-start font-bold text-base`}
+              >
+                {t("governorate")}
+              </Text>
+            ) : (
+              ""
+            )}
+          </View>
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-start font-bold text-base`}
+              >
+                {t("municipality")}
+              </Text>
+            ) : (
+              ""
+            )}
 
-          <CustomDropDown
-            label="Governorate:"
-            data={governorateData}
-            setSelected={(value: string) => {
-              const { governorate, ...restData } = data;
-              setData({ governorate: value, ...restData });
-            }}
-          />
-          <CustomDropDown
-            label="Municipality:"
-            data={municipalityData}
-            setSelected={(value: string) => {
-              const { municipality, ...restData } = data;
-              setData({ municipality: value, ...restData });
-            }}
-          />
-          <CustomDropDown
-            label="District:"
-            data={districtData}
-            setSelected={(value: string) => {
-              const { district, ...restData } = data;
-              setData({ district: value, ...restData });
-            }}
-          />
+            <View style={tailwind` w-35`}>
+              <SelectList
+                disabled={data.governorate == ""}
+                maxHeight={130}
+                setSelected={(val: string) => {
+                  const { municipality, ...restData } = data;
+                  setData({ municipality: val, ...restData });
+                }}
+                data={municipalityData[data.governorate]}
+                save="value"
+              />
+            </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-start font-bold text-base`}
+              >
+                {t("municipality")}
+              </Text>
+            ) : (
+              ""
+            )}
+          </View>
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-start font-bold text-base`}
+              >
+                {t("district")}
+              </Text>
+            ) : (
+              ""
+            )}
+            <View style={tailwind` w-35`}>
+              <SelectList
+                disabled={data.municipality == ""}
+                maxHeight={130}
+                setSelected={(val: string) => {
+                  const { district, ...restData } = data;
+                  setData({ district: val, ...restData });
+                }}
+                data={districtData[data.municipality]}
+                save="value"
+              />
+            </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-start font-bold text-base`}
+              >
+                {t("district")}
+              </Text>
+            ) : (
+              ""
+            )}
+          </View>
           <View style={tailwind`flex-1 items-center w-full`}>
             <CustomRangeSlider
               start={20000}
               end={500000}
-              minRange={50000}
-              step={1000}
               lowValue={data.priceLow}
               highValue={data.priceHigh}
               setLowValue={(value) => {
@@ -147,13 +232,11 @@ export default function AddRequest() {
                 const { priceHigh, ...restData } = data;
                 setData({ priceHigh: value, ...restData });
               }}
-              label={"Price range"}
+              label={t("price range")}
             />
             <CustomRangeSlider
               start={10}
               end={2500}
-              minRange={30}
-              step={10}
               lowValue={data.areaLow}
               highValue={data.areaHigh}
               setLowValue={(value) => {
@@ -164,13 +247,11 @@ export default function AddRequest() {
                 const { areaHigh, ...restData } = data;
                 setData({ areaHigh: value, ...restData });
               }}
-              label={"Area range"}
+              label={t("area range")}
             />
             <CustomRangeSlider
               start={1}
-              end={50}
-              minRange={5}
-              step={1}
+              end={10}
               lowValue={data.piecesLow}
               highValue={data.piecesHigh}
               setLowValue={(value) => {
@@ -181,29 +262,32 @@ export default function AddRequest() {
                 const { piecesHigh, ...restData } = data;
                 setData({ piecesHigh: value, ...restData });
               }}
-              label={"Number of pieces"}
+              label={t("number of pieces")}
             />
-            <View style={tailwind`flex-col items-center mb-6 w-full`}>
+            <View
+              style={tailwind`flex-row justify-center w-full items-center  mb-3 w-full`}
+            >
               <FiltersToggle
-                title="Garage"
-                optionOne="Yes"
-                optionTwo="No"
+                title={t("furnished")}
+                optionOne={t("yes")}
+                optionTwo={t("no")}
+                currentValue={data.furnished}
+                setValue={(value) => {
+                  const { furnished, ...restData } = data;
+                  setData({ furnished: value, ...restData });
+                }}
+              />
+              <FiltersToggle
+                title={t("garage")}
+                optionOne={t("yes")}
+                optionTwo={t("no")}
                 currentValue={data.garage}
                 setValue={(value) => {
                   const { garage, ...restData } = data;
                   setData({ garage: value, ...restData });
                 }}
               />
-              <FiltersToggle
-                title="Condition"
-                optionOne="New"
-                optionTwo="Used"
-                currentValue={data.isNew}
-                setValue={(value) => {
-                  const { isNew, ...restData } = data;
-                  setData({ isNew: value, ...restData });
-                }}
-              />
+
               {errorMessage == "" ? (
                 ""
               ) : (
@@ -211,9 +295,11 @@ export default function AddRequest() {
                   {errorMessage}
                 </Text>
               )}
+            </View>
+            <View style={tailwind`flex items-center w-full mb-5`}>
               <CustomButton
                 disabled={isLoading}
-                title="Add Request"
+                title={t("add request")}
                 color="#4CBB17"
                 onPress={() => {
                   handleAddRequest();

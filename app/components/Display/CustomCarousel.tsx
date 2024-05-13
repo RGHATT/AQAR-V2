@@ -1,5 +1,5 @@
 import * as React from "react";
-import { View, Dimensions, Image } from "react-native";
+import { View, Dimensions, Image, TouchableOpacity } from "react-native";
 import Animated, {
   Extrapolate,
   interpolate,
@@ -20,9 +20,15 @@ const colors = [
 ];
 interface ICustomCarouselProps {
   imageUris: string[];
+  heightMultiplier: number;
+  setIsVisible: (val: boolean) => void;
 }
 
-function CustomCarousel({ imageUris }: ICustomCarouselProps) {
+function CustomCarousel({
+  heightMultiplier,
+  setIsVisible,
+  imageUris,
+}: ICustomCarouselProps) {
   const [isVertical, setIsVertical] = React.useState(false);
   const [autoPlay, setAutoPlay] = React.useState(false);
   const [pagingEnabled, setPagingEnabled] = React.useState<boolean>(true);
@@ -32,12 +38,12 @@ function CustomCarousel({ imageUris }: ICustomCarouselProps) {
     ? ({
         vertical: true,
         width: PAGE_WIDTH * 0.86,
-        height: PAGE_WIDTH * 0.6,
+        height: PAGE_WIDTH * heightMultiplier,
       } as const)
     : ({
         vertical: false,
         width: PAGE_WIDTH,
-        height: PAGE_WIDTH * 0.6,
+        height: PAGE_WIDTH * heightMultiplier,
       } as const);
 
   return (
@@ -61,12 +67,17 @@ function CustomCarousel({ imageUris }: ICustomCarouselProps) {
         }
         data={imageUris}
         renderItem={({ index }) => (
-          <Image
-            style={tailwind`aspect-1 w-full bg-slate-500 rounded-lg`}
-            source={{
-              uri: imageUris[index],
-            }}
-          />
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => setIsVisible(true)}
+          >
+            <Image
+              style={tailwind`aspect-1 h-full w-full bg-slate-500 rounded-lg`}
+              source={{
+                uri: imageUris[index],
+              }}
+            />
+          </TouchableOpacity>
         )}
       />
       {!!progressValue && (

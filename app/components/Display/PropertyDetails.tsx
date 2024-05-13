@@ -17,6 +17,7 @@ import {
   addPropertyToUserFavorites,
   removePropertyFromUserFavorites,
 } from "../../context/actions/userProfileActions";
+import { useTheme } from "../../context/themeContext";
 
 interface IPropertyDetailsProps {
   navigationObj: any;
@@ -30,6 +31,7 @@ export default function PropertyDetails({
   const userData = useSelector((state: any) => state.auth).user as User;
   const dispatch = useDispatch<any>();
   const [isFavorited, setIsFavorited] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
     if (propertyData.id == null || userData == null) return;
@@ -67,11 +69,9 @@ export default function PropertyDetails({
   }
 
   return (
-    <View
-      style={tailwind`flex flex-col justify-center items-center w-full h-32`}
-    >
+    <View style={tailwind`flex justify-center items-center w-full h-32`}>
       <TouchableOpacity
-        style={tailwind`flex flex-row justify-center items-center pl-1 bg-white w-full h-full`}
+        style={tailwind`flex flex-row justify-center items-center pl-1 bg-[${theme.primary}] w-full h-full`}
         activeOpacity={0.9}
         onPress={() => {
           navigationObj.navigate("PropertyDetails", {
@@ -81,65 +81,94 @@ export default function PropertyDetails({
         // This allows TouchableOpacity to respond to touch events
       >
         <View
-          style={tailwind`flex items-center mx-2  justify-center  w-3.5/12 h-full `}
+          style={tailwind`flex w-3.5/12 h-full items-center justify-center ml-2  `}
         >
           <Image
-            style={tailwind`aspect-1 w-full bg-slate-500 rounded-lg`}
+            style={tailwind`aspect-1 w-3.5/12 h-10/12 bg-slate-500 rounded-lg`}
             source={{
               uri: propertyData.images[0],
             }}
           />
         </View>
         <View
-          style={tailwind`flex flex-col w-5/12 mt-5 ml-1 h-full justify-start items-start`}
+          style={tailwind`flex-col w-9/12 h-full mt-6 justify-start items-start `}
         >
-          <Text style={tailwind`font-bold text-sm mb-1`}>
-            {propertyData.title}
-          </Text>
-          <View style={tailwind`flex flex-row`}>
-            <View style={tailwind` flex-row items-center justify-center`}>
-              <Icon
-                name="resize-sharp"
-                size={20}
-                color={"#4CBB17"}
-                type="ionicon"
-              />
+          <View style={tailwind`flex flex-row mx-2 justify-start items-start`}>
+            <View style={tailwind`flex flex-col justify-start items-start`}>
               <Text
-                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+                style={tailwind`font-bold w-45 text-sm mb-1 text-[${theme.text}]`}
               >
-                {propertyData.area}
+                {propertyData.title}
               </Text>
-            </View>
+              <View style={tailwind`flex flex-row`}>
+                <View style={tailwind` flex-row items-center justify-center`}>
+                  <Icon
+                    name="resize-sharp"
+                    size={20}
+                    color={"#4CBB17"}
+                    type="ionicon"
+                  />
+                  <Text
+                    style={tailwind`text-center text-[${theme.text}] text-base mr-1.5 ml-0.3  font-semibold`}
+                  >
+                    {propertyData.area}
+                  </Text>
+                </View>
 
-            <View style={tailwind` flex-row items-center justify-center`}>
-              <Icon
-                name="door-front"
-                size={20}
-                color={"#4CBB17"}
-                type="MaterialIcons"
-              />
-              <Text
-                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
-              >
-                {propertyData.pieces}
-              </Text>
-            </View>
+                <View style={tailwind` flex-row items-center justify-center`}>
+                  <Icon
+                    name="door-front"
+                    size={20}
+                    color={"#4CBB17"}
+                    type="MaterialIcons"
+                  />
+                  <Text
+                    style={tailwind`text-center text-[${theme.text}] text-base mr-1.5 ml-0.3  font-semibold`}
+                  >
+                    {propertyData.pieces}
+                  </Text>
+                </View>
 
-            <View style={tailwind`flex-row items-center justify-center`}>
-              <Icon
-                name="stairs"
-                size={20}
-                color={"#4CBB17"}
-                type="MaterialIcons"
-              />
-              <Text
-                style={tailwind`text-center text-base mr-1.5 ml-0.3  font-semibold`}
+                <View style={tailwind`flex-row items-center justify-center`}>
+                  <Icon
+                    name="stairs"
+                    size={20}
+                    color={"#4CBB17"}
+                    type="MaterialIcons"
+                  />
+                  <Text
+                    style={tailwind`text-center text-[${theme.text}] text-base mr-1.5 ml-0.3  font-semibold`}
+                  >
+                    {propertyData.floors}
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View
+              style={tailwind` flex flex-col   h-full justify-start items-center`}
+            >
+              <TouchableOpacity
+                onPress={() => handleFavoritesClick()}
+                activeOpacity={0.8}
+                style={tailwind`flex justify-center  bg-[${theme.background}] rounded-full w-10 h-10 `}
               >
-                {propertyData.floors}
+                <Icon
+                  size={30}
+                  name={isFavorited ? "heart" : "heart-outline"}
+                  type="ionicon"
+                  color="#4CBB17"
+                />
+              </TouchableOpacity>
+              <Text
+                style={tailwind`font-bold text-[${theme.text}] mt-1 text-xl`}
+              >
+                {"$" + propertyData.price}
               </Text>
             </View>
           </View>
-          <View style={tailwind`flex flex-row items-center mt-auto mb-4`}>
+          <View
+            style={tailwind`flex-row ml-1 h-4/12 max-w-9/12 items-center  `}
+          >
             <Icon
               name="location-pin"
               size={20}
@@ -147,32 +176,24 @@ export default function PropertyDetails({
               type="MaterialIcons"
             />
             <Text
-              style={tailwind`text-center text-sm mr-1.5 ml-0.3  font-semibold`}
+              style={tailwind` text-xs text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
             >
               {propertyData.address}
             </Text>
           </View>
         </View>
-        <View
-          style={tailwind`w-3.5/12 h-full flex flex-col justify-center items-center`}
-        >
-          <TouchableOpacity
-            onPress={() => handleFavoritesClick()}
-            activeOpacity={0.8}
-            style={tailwind`flex justify-center ml-auto bg-[#EEF4FF] rounded-full w-12 h-12 mr-9`}
-          >
-            <Icon
-              size={30}
-              name={isFavorited ? "heart" : "heart-outline"}
-              type="ionicon"
-              color="#4CBB17"
-            />
-          </TouchableOpacity>
-          <Text style={tailwind`font-bold mt-3 mr-3 text-xl`}>
-            {"$" + propertyData.price}
-          </Text>
-        </View>
       </TouchableOpacity>
     </View>
   );
 }
+
+/*
+        
+          
+          
+          </View>
+          <View style={tailwind`flex-col  justify-center items-start `}>
+           
+          </View>
+        </View>
+ */

@@ -6,12 +6,15 @@ import { Icon } from "@rneui/base";
 import AllRequests from "../components/RequestAqar/AllAqarRequests";
 import AddRequest from "../components/RequestAqar/AddAqarRequest";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../context/themeContext";
 
 export default function RequestAqarScreen() {
   const TopTab = createMaterialTopTabNavigator();
-
-  const requestsName = "My Requests";
-  const addRequestName = "Add Request";
+  const { t } = useTranslation();
+  const requestsName = t("my requests");
+  const addRequestName = t("add request");
+  const { theme } = useTheme();
 
   return (
     <TopTab.Navigator
@@ -35,7 +38,9 @@ export default function RequestAqarScreen() {
               break;
           }
 
-          return <Icon name={iconName} type={iconType} color="#4CBB17" />;
+          return (
+            <Icon name={iconName} type={iconType} color={theme.iconPrimary} />
+          );
         },
         indicatorStyle: {
           backgroundColor: "#4CBB17",
@@ -44,11 +49,13 @@ export default function RequestAqarScreen() {
           paddingBottom: 12,
           fontSize: 10,
           fontWeight: "bold",
+          color: `${theme.dark ? theme.text : "#808080"}`,
         },
         tabBarStyle: {
           paddingBottom: 5,
           paddingTop: 5,
           height: 65,
+          backgroundColor: `${theme.navigatorBackground}`,
         },
       })}
     >

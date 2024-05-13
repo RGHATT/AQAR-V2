@@ -2,7 +2,6 @@ import { View, Text, Animated, PanResponder, ScrollView } from "react-native";
 import React, { useRef } from "react";
 import tailwind from "twrnc";
 import RadioButton from "../Input/RadioButton";
-import { SelectList } from "react-native-dropdown-select-list";
 import {
   districtData,
   governorateData,
@@ -10,11 +9,13 @@ import {
   propertyCategories,
 } from "../constants";
 import CustomInput from "../Input/CustomInput";
-import CustomDropDown from "../Input/CustomDropDown";
 import CustomRangeSlider from "../Input/CustomRangeSlider";
 import CustomToggle from "../Input/CustomToggle";
 import FiltersToggle from "../Input/FiltersToggle";
 import { FiltersData } from "../../context/types";
+import { useTranslation } from "react-i18next";
+import { SelectList } from "react-native-dropdown-select-list";
+import { useTheme } from "../../context/themeContext";
 
 interface IFiltersTabProps {
   filtersData: FiltersData;
@@ -30,6 +31,8 @@ export default function FiltersTab({
   translateY,
   setIsOpen,
 }: IFiltersTabProps) {
+  const { theme } = useTheme();
+  const { t, i18n } = useTranslation();
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
@@ -67,7 +70,7 @@ export default function FiltersTab({
       ]}
     >
       <View
-        style={tailwind`flex-col items-center w-90 h-150 rounded-3xl bg-white`}
+        style={tailwind`flex-col items-center w-90 h-150 rounded-3xl bg-[${theme.background}]`}
       >
         <View
           style={tailwind`w-1.5/12 my-2 h-0.5 rounded-full bg-slate-300`}
@@ -77,7 +80,9 @@ export default function FiltersTab({
           {...panResponder.panHandlers}
         ></View>
         <ScrollView contentContainerStyle={tailwind`flex-col items-center `}>
-          <Text style={tailwind`mt-1 font-bold text-2xl`}>Filters</Text>
+          <Text style={tailwind`text-[${theme.text}] mt-1 font-bold text-xl`}>
+            {t("filters")}
+          </Text>
           <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
           <View style={tailwind`h-15`}>
             <RadioButton
@@ -90,35 +95,110 @@ export default function FiltersTab({
               color={"#4CBB17"}
             />
           </View>
-          <CustomDropDown
-            label="Governorate:"
-            data={governorateData}
-            setSelected={(value: string) => {
-              const { governorate, ...restData } = filtersData;
-              setFiltersData({ governorate: value, ...restData });
-            }}
-          />
-          <CustomDropDown
-            label="Municipality:"
-            data={municipalityData}
-            setSelected={(value: string) => {
-              const { municipality, ...restData } = filtersData;
-              setFiltersData({ municipality: value, ...restData });
-            }}
-          />
-          <CustomDropDown
-            label="District:"
-            data={districtData}
-            setSelected={(value: string) => {
-              const { district, ...restData } = filtersData;
-              setFiltersData({ district: value, ...restData });
-            }}
-          />
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`text-[${theme.text}] w-28 justify-self-start  font-bold text-base`}
+              >
+                {t("governorate")}
+              </Text>
+            ) : (
+              ""
+            )}
+            <View style={tailwind` w-35`}>
+              <SelectList
+                maxHeight={130}
+                setSelected={(val: string) => {
+                  const { governorate, ...restData } = filtersData;
+                  setFiltersData({ governorate: val, ...restData });
+                }}
+                data={governorateData}
+                save="value"
+              />
+            </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`text-[${theme.text}] w-25 justify-self-start  font-bold text-base`}
+              >
+                {t("governorate")}
+              </Text>
+            ) : (
+              ""
+            )}
+          </View>
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`text-[${theme.text}] w-28 justify-self-start  font-bold text-base`}
+              >
+                {t("municipality")}
+              </Text>
+            ) : (
+              ""
+            )}
+            <View style={tailwind` w-35`}>
+              <SelectList
+                disabled={filtersData.governorate == ""}
+                maxHeight={130}
+                setSelected={(val: string) => {
+                  const { municipality, ...restData } = filtersData;
+                  setFiltersData({ municipality: val, ...restData });
+                }}
+                data={municipalityData[filtersData.governorate]}
+                save="value"
+              />
+            </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`w-25 text-[${theme.text}] justify-self-start  font-bold text-base`}
+              >
+                {t("municipality")}
+              </Text>
+            ) : (
+              ""
+            )}
+          </View>
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.language == "en" ? (
+              <Text
+                style={tailwind`text-[${theme.text}] w-28 justify-self-start  font-bold text-base`}
+              >
+                {t("district")}
+              </Text>
+            ) : (
+              ""
+            )}
+            <View style={tailwind` w-35`}>
+              <SelectList
+                disabled={filtersData.municipality == ""}
+                maxHeight={130}
+                setSelected={(val: string) => {
+                  const { district, ...restData } = filtersData;
+                  setFiltersData({ district: val, ...restData });
+                }}
+                data={districtData[filtersData.municipality]}
+                save="value"
+              />
+            </View>
+            {i18n.language == "ar" ? (
+              <Text
+                style={tailwind`text-[${theme.text}] w-25 justify-self-start  font-bold text-base`}
+              >
+                {t("district")}
+              </Text>
+            ) : (
+              ""
+            )}
+          </View>
           <CustomRangeSlider
             start={20000}
             end={500000}
-            minRange={50000}
-            step={1000}
             lowValue={filtersData.priceLow}
             highValue={filtersData.priceHigh}
             setLowValue={(value) => {
@@ -129,13 +209,11 @@ export default function FiltersTab({
               const { priceHigh, ...restData } = filtersData;
               setFiltersData({ priceHigh: value, ...restData });
             }}
-            label={"Price range"}
+            label={t("price range")}
           />
           <CustomRangeSlider
             start={10}
             end={2500}
-            minRange={30}
-            step={10}
             lowValue={filtersData.areaLow}
             highValue={filtersData.areaHigh}
             setLowValue={(value) => {
@@ -146,13 +224,11 @@ export default function FiltersTab({
               const { areaHigh, ...restData } = filtersData;
               setFiltersData({ areaHigh: value, ...restData });
             }}
-            label={"Area range"}
+            label={t("area range")}
           />
           <CustomRangeSlider
             start={1}
             end={50}
-            minRange={5}
-            step={1}
             lowValue={filtersData.piecesLow}
             highValue={filtersData.piecesHigh}
             setLowValue={(value) => {
@@ -163,13 +239,13 @@ export default function FiltersTab({
               const { piecesHigh, ...restData } = filtersData;
               setFiltersData({ piecesHigh: value, ...restData });
             }}
-            label={"Number of pieces"}
+            label={t("number of pieces")}
           />
           <View style={tailwind`flex-row mb-6`}>
             <FiltersToggle
-              title="Garage"
-              optionOne="Yes"
-              optionTwo="No"
+              title={t("garage")}
+              optionOne={t("yes")}
+              optionTwo={t("no")}
               currentValue={filtersData.garage}
               setValue={(value) => {
                 const { garage, ...restData } = filtersData;
@@ -177,13 +253,13 @@ export default function FiltersTab({
               }}
             />
             <FiltersToggle
-              title="Condition"
-              optionOne="New"
-              optionTwo="Used"
-              currentValue={filtersData.isNew}
+              title={t("furnished")}
+              optionOne={t("yes")}
+              optionTwo={t("no")}
+              currentValue={filtersData.furnished}
               setValue={(value) => {
-                const { isNew, ...restData } = filtersData;
-                setFiltersData({ isNew: value, ...restData });
+                const { furnished, ...restData } = filtersData;
+                setFiltersData({ furnished: value, ...restData });
               }}
             />
           </View>
