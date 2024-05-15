@@ -26,8 +26,8 @@ import { PropertyData, User } from "../context/types";
 import { useSelector } from "react-redux";
 import { addPropertyData } from "../context/actions/propertiesActions";
 import AlertModal from "../components/Display/AlertModal";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/themeContext";
+import i18n from "../i18n/I18n";
 
 const AddAqarScreen = () => {
   const userData = useSelector((state: any) => state.auth).user as User;
@@ -59,62 +59,61 @@ const AddAqarScreen = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const [chooseLocationVisible, setChooseLocationVisible] =
     React.useState(false);
-  const { t, i18n } = useTranslation();
   React.useEffect(() => {
     console.log(data);
   }, [data]);
 
   function validateData(data: PropertyData) {
     if (data.images.length < 2) {
-      setErrorMessage(t("you need to select two or more images!"));
+      setErrorMessage(i18n.t("you need to select two or more images!"));
       return false;
     }
     if (data.category.length < 2) {
-      setErrorMessage(t("you need to select a category for your AD"));
+      setErrorMessage(i18n.t("you need to select a category for your AD"));
       return false;
     }
     if (data.governorate.length < 2) {
-      setErrorMessage(t("you need to select a governorate for your AD"));
+      setErrorMessage(i18n.t("you need to select a governorate for your AD"));
       return false;
     }
     if (data.municipality.length < 2) {
-      setErrorMessage(t("you need to select a municipality for your AD"));
+      setErrorMessage(i18n.t("you need to select a municipality for your AD"));
       return false;
     }
     if (data.district.length < 2) {
-      setErrorMessage(t("you need to select a district for your AD"));
+      setErrorMessage(i18n.t("you need to select a district for your AD"));
       return false;
     }
     if (data.coordinates.latitude == 0) {
-      setErrorMessage(t("you need to select a location for your AD"));
+      setErrorMessage(i18n.t("you need to select a location for your AD"));
       return false;
     }
     if (data.title.length < 2) {
-      setErrorMessage(t("you need to enter a title for your AD"));
+      setErrorMessage(i18n.t("you need to enter a title for your AD"));
       return false;
     }
     if (data.address.length < 2) {
-      setErrorMessage(t("you need to enter an address for your AD"));
+      setErrorMessage(i18n.t("you need to enter an address for your AD"));
       return false;
     }
     if (data.address.length > 40) {
-      setErrorMessage(t("this address is too long"));
+      setErrorMessage(i18n.t("this address is too long"));
       return false;
     }
     if (data.price == 0) {
-      setErrorMessage(t("you need to enter a price for your AD"));
+      setErrorMessage(i18n.t("you need to enter a price for your AD"));
       return false;
     }
     if (data.area == 0) {
-      setErrorMessage(t("you need to enter the area of your AD"));
+      setErrorMessage(i18n.t("you need to enter the area of your AD"));
       return false;
     }
     if (data.pieces == 0) {
-      setErrorMessage(t("you need to enter the pieces for your AD"));
+      setErrorMessage(i18n.t("you need to enter the pieces for your AD"));
       return false;
     }
     if (data.floors == 0) {
-      setErrorMessage(t("you need to enter the floors for your AD"));
+      setErrorMessage(i18n.t("you need to enter the floors for your AD"));
       return false;
     }
 
@@ -138,8 +137,10 @@ const AddAqarScreen = () => {
 
   if (isLoading) {
     return (
-      <View style={tailwind`flex-1 flex-col items-center justify-center`}>
-        <ActivityIndicator size={45} />
+      <View
+        style={tailwind`flex-1 flex-col w-full h-full justify-center items-center bg-[${theme.background}] `}
+      >
+        <ActivityIndicator size={50} />
       </View>
     );
   }
@@ -148,7 +149,7 @@ const AddAqarScreen = () => {
     <View>
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
-        titleText={t("property post was submited for admin review")}
+        titleText={i18n.t("property post was submited for admin review")}
         modalVisible={alertVisible}
       />
       <MapChooseLocation
@@ -217,7 +218,7 @@ const AddAqarScreen = () => {
           </View>
           <View style={tailwind`px-3 my-2 w-full`}>
             <Text style={tailwind`text-[${theme.text}] font-bold text-xl`}>
-              {t("select category") + ":"}
+              {i18n.t("select category") + ":"}
             </Text>
           </View>
           <RadioButton
@@ -232,17 +233,23 @@ const AddAqarScreen = () => {
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
-            {i18n.language == "en" ? (
+            {i18n.locale == "en" ? (
               <Text
                 style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
               >
-                {t("governorate")}
+                {i18n.t("governorate")}
               </Text>
             ) : (
               ""
             )}
             <View style={tailwind` w-40`}>
               <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
                 setSelected={(val: string) => {
                   const { governorate, ...restData } = data;
                   setData({ governorate: val, ...restData });
@@ -253,11 +260,11 @@ const AddAqarScreen = () => {
                 dropdownShown={false}
               />
             </View>
-            {i18n.language == "ar" ? (
+            {i18n.locale == "ar" ? (
               <Text
                 style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
               >
-                {t("governorate")}
+                {i18n.t("governorate")}
               </Text>
             ) : (
               ""
@@ -266,17 +273,23 @@ const AddAqarScreen = () => {
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
-            {i18n.language == "en" ? (
+            {i18n.locale == "en" ? (
               <Text
                 style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
               >
-                {t("municipality")}
+                {i18n.t("municipality")}
               </Text>
             ) : (
               ""
             )}
             <View style={tailwind` w-40`}>
               <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
                 disabled={data.governorate == ""}
                 maxHeight={150}
                 setSelected={(val: string) => {
@@ -289,11 +302,11 @@ const AddAqarScreen = () => {
                 dropdownShown={false}
               />
             </View>
-            {i18n.language == "ar" ? (
+            {i18n.locale == "ar" ? (
               <Text
                 style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
               >
-                {t("municipality")}
+                {i18n.t("municipality")}
               </Text>
             ) : (
               ""
@@ -302,17 +315,23 @@ const AddAqarScreen = () => {
           <View
             style={tailwind`flex flex-row my-2  justify-center w-10/12 items-center`}
           >
-            {i18n.language == "en" ? (
+            {i18n.locale == "en" ? (
               <Text
                 style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
               >
-                {t("district")}
+                {i18n.t("district")}
               </Text>
             ) : (
               ""
             )}
             <View style={tailwind` w-40`}>
               <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
                 disabled={data.municipality == ""}
                 setSelected={(val: string) => {
                   const { district, ...restData } = data;
@@ -322,11 +341,11 @@ const AddAqarScreen = () => {
                 save="value"
               />
             </View>
-            {i18n.language == "ar" ? (
+            {i18n.locale == "ar" ? (
               <Text
                 style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
               >
-                {t("district")}
+                {i18n.t("district")}
               </Text>
             ) : (
               ""
@@ -334,7 +353,7 @@ const AddAqarScreen = () => {
           </View>
           {data.coordinates.latitude === 0 ? (
             <CustomButton
-              title={t("choose location on map")}
+              title={i18n.t("choose location on map")}
               color="#4CBB17"
               onPress={() => {
                 setChooseLocationVisible(true);
@@ -355,7 +374,7 @@ const AddAqarScreen = () => {
                 <Text
                   style={tailwind`text-center p-1 text-sm text-white font-bold`}
                 >
-                  {t("choose another location on map")}
+                  {i18n.t("choose another location on map")}
                 </Text>
               </TouchableOpacity>
               <View
@@ -391,8 +410,8 @@ const AddAqarScreen = () => {
                 const { title, ...restData } = data;
                 setData({ title: text, ...restData });
               }}
-              placeholder={t("title")}
-              label={t("title")}
+              placeholder={i18n.t("title")}
+              label={i18n.t("title")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -403,8 +422,8 @@ const AddAqarScreen = () => {
                 const { address, ...restData } = data;
                 setData({ address: text, ...restData });
               }}
-              placeholder={t("location")}
-              label={t("aqar location")}
+              placeholder={i18n.t("location")}
+              label={i18n.t("aqar location")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -417,8 +436,8 @@ const AddAqarScreen = () => {
                 const { price, ...restData } = data;
                 setData({ price: parseInt(text), ...restData });
               }}
-              placeholder={t("price")}
-              label={t("price")}
+              placeholder={i18n.t("price")}
+              label={i18n.t("price")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -431,8 +450,8 @@ const AddAqarScreen = () => {
                 const { area, ...restData } = data;
                 setData({ area: parseInt(text), ...restData });
               }}
-              placeholder={t("area")}
-              label={t("area")}
+              placeholder={i18n.t("area")}
+              label={i18n.t("area")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -445,8 +464,8 @@ const AddAqarScreen = () => {
                 const { pieces, ...restData } = data;
                 setData({ pieces: parseInt(text), ...restData });
               }}
-              placeholder={t("pieces")}
-              label={t("pieces")}
+              placeholder={i18n.t("pieces")}
+              label={i18n.t("pieces")}
             />
             <CustomInput
               secureTextEntry={false}
@@ -458,17 +477,17 @@ const AddAqarScreen = () => {
                 const { floors, ...restData } = data;
                 setData({ floors: parseInt(text), ...restData });
               }}
-              placeholder={t("floors")}
-              label={t("floors")}
+              placeholder={i18n.t("floors")}
+              label={i18n.t("floors")}
             />
 
             <View
               style={tailwind`flex flex-row justify-center items-center w-10/12`}
             >
               <CustomToggle
-                title={t("garage")}
-                optionOne={t("yes")}
-                optionTwo={t("no")}
+                title={i18n.t("garage")}
+                optionOne={i18n.t("yes")}
+                optionTwo={i18n.t("no")}
                 currentValue={data.garage}
                 setValue={(val) => {
                   const { garage, ...restData } = data;
@@ -476,9 +495,9 @@ const AddAqarScreen = () => {
                 }}
               />
               <CustomToggle
-                title={t("furnished")}
-                optionOne={t("yes")}
-                optionTwo={t("no")}
+                title={i18n.t("furnished")}
+                optionOne={i18n.t("yes")}
+                optionTwo={i18n.t("no")}
                 currentValue={data.furnished}
                 setValue={(val) => {
                   const { furnished, ...restData } = data;
@@ -496,7 +515,7 @@ const AddAqarScreen = () => {
             )}
             <CustomButton
               disabled={isLoading}
-              title={t("add property")}
+              title={i18n.t("add property")}
               color="#4CBB17"
               onPress={() => {
                 handleAddProperty();

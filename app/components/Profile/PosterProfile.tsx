@@ -4,8 +4,8 @@ import tailwind from "twrnc";
 import { Icon } from "@rneui/base";
 import { useSelector } from "react-redux";
 import { User } from "../../context/types";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 interface IposterProfileProps {
   userData: User | undefined;
@@ -28,7 +28,6 @@ export default function PosterProfile({
     const whatsappUrl = `whatsapp://send?phone=+216${userData.phoneNumber}`;
     Linking.openURL(whatsappUrl);
   }
-  const { t } = useTranslation();
   if (userData == undefined) return;
 
   return (
@@ -57,7 +56,7 @@ export default function PosterProfile({
             <Text
               style={tailwind`text-[${theme.text}] font-400 text-slate-500 text-base h-5 p-0  mb-5`}
             >
-              {t("owner")}
+              {i18n.t("owner")}
             </Text>
           </View>
         </View>

@@ -27,8 +27,8 @@ import { sendPasswordResetEmail } from "firebase/auth";
 import { FIREBASE_AUTH } from "../firebase/config";
 import AlertModal from "../components/Display/AlertModal";
 import * as ImagePicker from "expo-image-picker";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/themeContext";
+import i18n from "../i18n/I18n";
 
 const ProfileScreen = ({ navigation }: any) => {
   const dispatch = useDispatch<any>();
@@ -43,7 +43,6 @@ const ProfileScreen = ({ navigation }: any) => {
   const [updateInfoLoading, setUpdateInfoLoading] = useState(false);
   const [updateInfoError, setUpdateInfoError] = useState("");
   const [alertVisible, setAlertVisible] = useState(false);
-  const { t, i18n } = useTranslation();
   const userData = useSelector((state: any) => state.auth).user as User;
   const { theme, toggleThemeSave } = useTheme();
 
@@ -140,24 +139,23 @@ const ProfileScreen = ({ navigation }: any) => {
   }
 
   function toggleLanguage() {
-    if (i18n.language == "en") {
-      i18n.changeLanguage("ar", () => {
-        changeLang("ar");
-        dispatch(
-          editLanguageSavedValue(userData.id, "ar", (err) => {
-            console.error(err);
-          })
-        );
-      });
+    if (i18n.locale == "en") {
+      i18n.locale = "ar";
+
+      changeLang("ar");
+      dispatch(
+        editLanguageSavedValue(userData.id, "ar", (err) => {
+          console.error(err);
+        })
+      );
     } else {
-      i18n.changeLanguage("en", () => {
-        changeLang("en");
-        dispatch(
-          editLanguageSavedValue(userData.id, "en", (err) => {
-            console.error(err);
-          })
-        );
-      });
+      i18n.locale = "en";
+      changeLang("en");
+      dispatch(
+        editLanguageSavedValue(userData.id, "en", (err) => {
+          console.error(err);
+        })
+      );
     }
   }
 
@@ -167,7 +165,7 @@ const ProfileScreen = ({ navigation }: any) => {
     >
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
-        titleText={t(
+        titleText={i18n.t(
           "an email with the password reset details was sent to your account"
         )}
         modalVisible={alertVisible}
@@ -178,10 +176,10 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage={updateInfoError}
         isLoading={updateInfoLoading}
         OnSubmit={handleChangePhone}
-        titleText={t("enter your new phone number")}
+        titleText={i18n.t("enter your new phone number")}
         onChangeText={(val: string) => setNewPhoneNumber(val)}
         textValue={newPhoneNumber}
-        inputPlaceholder={t("phone number")}
+        inputPlaceholder={i18n.t("phone number")}
         setModalVisible={setChangeNumberVisible}
         modalVisible={changeNumberVisible}
       />
@@ -190,10 +188,10 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage={updateInfoError}
         isLoading={updateInfoLoading}
         OnSubmit={handleChangeUserName}
-        titleText={t("enter your new name")}
+        titleText={i18n.t("enter your new name")}
         onChangeText={(val: string) => setNewName(val)}
         textValue={newName}
-        inputPlaceholder={t("new name")}
+        inputPlaceholder={i18n.t("new name")}
         setModalVisible={setChangeNameVisible}
         modalVisible={changeNameVisible}
       />
@@ -201,7 +199,7 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage={updateInfoError}
         isLoading={updateInfoLoading}
         OnSubmit={handlePasswordReset}
-        titleText={t("are you sure you want to reset your password?")}
+        titleText={i18n.t("are you sure you want to reset your password?")}
         setModalVisible={setChangePasswordVisible}
         modalVisible={changePasswordVisible}
       />
@@ -211,12 +209,12 @@ const ProfileScreen = ({ navigation }: any) => {
         errorMessage=""
         isLoading={false}
         OnSubmit={handleLogout}
-        titleText={t("are you sure you want to logout?")}
+        titleText={i18n.t("are you sure you want to logout?")}
       />
 
       <View style={tailwind`flex-row self-start items-center p-5`}>
         <Text style={tailwind`font-bold text-2xl text-[${theme.text}]`}>
-          {t("profile")}
+          {i18n.t("profile")}
         </Text>
       </View>
       <View style={tailwind`flex-col items-center w-full`}>
@@ -254,7 +252,7 @@ const ProfileScreen = ({ navigation }: any) => {
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            {t("view post history")}
+            {i18n.t("view post history")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
@@ -281,7 +279,7 @@ const ProfileScreen = ({ navigation }: any) => {
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            {t("change phone number")}
+            {i18n.t("change phone number")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
@@ -308,7 +306,7 @@ const ProfileScreen = ({ navigation }: any) => {
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            {t("change username")}
+            {i18n.t("change username")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
@@ -336,7 +334,7 @@ const ProfileScreen = ({ navigation }: any) => {
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            {t("reset password")}
+            {i18n.t("reset password")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon
@@ -366,7 +364,7 @@ const ProfileScreen = ({ navigation }: any) => {
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            {t("dark mode")}
+            {i18n.t("dark mode")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Switch
@@ -393,13 +391,13 @@ const ProfileScreen = ({ navigation }: any) => {
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
           >
-            {t("change language")}
+            {i18n.t("change language")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Text
               style={tailwind`font-semibold text-base  text-[${theme.text}]`}
             >
-              {i18n.language === "en" ? "English" : "العربيه"}
+              {i18n.locale === "en" ? "English" : "العربيه"}
             </Text>
           </View>
         </TouchableOpacity>
@@ -419,7 +417,7 @@ const ProfileScreen = ({ navigation }: any) => {
           </View>
 
           <Text style={tailwind`ml-5 font-semibold text-base  text-[#FA706F]`}>
-            {t("logout")}
+            {i18n.t("logout")}
           </Text>
           <View style={tailwind`ml-auto`}>
             <Icon

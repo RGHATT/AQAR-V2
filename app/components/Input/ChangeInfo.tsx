@@ -11,8 +11,8 @@ import {
 import React from "react";
 import tailwind from "twrnc";
 import CustomInput from "./CustomInput";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 interface IChangeInfoProps {
   onlyNumbersInput: boolean;
@@ -39,7 +39,6 @@ export default function ChangeInfo({
   modalVisible,
   setModalVisible,
 }: IChangeInfoProps) {
-  const { t } = useTranslation();
   const {theme} = useTheme();
   return (
     <Modal animationType="fade" transparent={true} visible={modalVisible}>
@@ -85,7 +84,7 @@ export default function ChangeInfo({
               }}
             >
               <Text style={tailwind` text-[${theme.text}] font-semibold`}>
-                {t("submit")}
+                {i18n.t("submit")}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -95,7 +94,7 @@ export default function ChangeInfo({
               onPress={() => setModalVisible(false)}
             >
               <Text style={tailwind`text-[${theme.text}] font-semibold`}>
-                {t("cancel")}
+                {i18n.t("cancel")}
               </Text>
             </TouchableOpacity>
           </View>

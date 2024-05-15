@@ -4,8 +4,8 @@ import tailwind, { useAppColorScheme } from "twrnc";
 import ImagePickerButton from "../Input/ImagePickerButton";
 import { Icon } from "@rneui/themed";
 import { FiltersData } from "../../context/types";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 interface IRequestDetailsProps {
   data: FiltersData;
@@ -19,7 +19,6 @@ export default function RequestDetails({
 
   const { theme } = useTheme();
 
-  const { t ,i18n} = useTranslation();
   return (
     <View
       style={tailwind`flex flex-col justify-center items-center w-full h-32`}
@@ -45,17 +44,17 @@ export default function RequestDetails({
         <View
           style={tailwind`flex flex-col w-5/12 mt-5 h-full justify-start items-start`}
         >
-          {i18n.language == "en" ? (
+          {i18n.locale == "en"  ? (
             <Text
               style={tailwind`font-bold text-[${theme.text}] text-base mb-1`}
             >
-              {`${t(data.category)} ${t("request")}`}
+              {`${i18n.t(data.category)} ${i18n.t("request")}`}
             </Text>
           ) : (
             <Text
               style={tailwind`font-bold text-[${theme.text}] text-base mb-1`}
             >
-              {`${t("request")} ${t(data.category)}`}
+              {`${i18n.t("request")} ${i18n.t(data.category)}`}
             </Text>
           )}
           <View style={tailwind`flex flex-col`}>

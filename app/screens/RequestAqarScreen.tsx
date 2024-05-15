@@ -6,14 +6,13 @@ import { Icon } from "@rneui/base";
 import AllRequests from "../components/RequestAqar/AllAqarRequests";
 import AddRequest from "../components/RequestAqar/AddAqarRequest";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/themeContext";
+import i18n from "../i18n/I18n";
 
 export default function RequestAqarScreen() {
   const TopTab = createMaterialTopTabNavigator();
-  const { t } = useTranslation();
-  const requestsName = t("my requests");
-  const addRequestName = t("add request");
+  const requestsName = i18n.t("my requests");
+  const addRequestName = i18n.t("add request");
   const { theme } = useTheme();
 
   return (

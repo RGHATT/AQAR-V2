@@ -4,12 +4,13 @@ import tw from "twrnc";
 import { PropertyData } from "../../context/types";
 import AdminPropertyDetails from "./AdminPropertyDetails";
 import { useSelector } from "react-redux";
+import { useTheme } from "../../context/themeContext";
 
 export default function PendingPosts({ navigation }: any) {
   const allData = useSelector((state: any) => state.admin).data;
   const [pendingData, setPendingData] = useState<PropertyData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-
+  const { theme } = useTheme();
   useEffect(() => {
     if (allData == null) return;
     setIsLoading(true);
@@ -21,7 +22,7 @@ export default function PendingPosts({ navigation }: any) {
   if (isLoading) {
     return (
       <View
-        style={tw`flex-1 flex-col justify-center items-center w-full h-full bg-[#F9F9F9]`}
+        style={tw`flex-1 flex-col justify-center items-center w-full h-full bg-[${theme.background}]`}
       >
         <ActivityIndicator size={40} />
       </View>
@@ -29,7 +30,7 @@ export default function PendingPosts({ navigation }: any) {
   }
 
   return (
-    <View style={tw`flex-col w-full h-full bg-[#F9F9F9]`}>
+    <View style={tw`flex-col w-full h-full bg-[${theme.background}]`}>
       <ScrollView>
         <View style={tw`flex-col`}>
           {pendingData.map((val, index) => (

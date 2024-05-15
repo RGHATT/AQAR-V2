@@ -11,8 +11,8 @@ import {
 import React from "react";
 import tailwind from "twrnc";
 import CustomInput from "./CustomInput";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 interface IConfirmationModalProps {
   errorMessage: string;
@@ -31,9 +31,8 @@ export default function ConfirmationModal({
   modalVisible,
   setModalVisible,
 }: IConfirmationModalProps) {
-    const { theme } = useTheme();
+  const { theme } = useTheme();
 
-  const { t } = useTranslation();
   return (
     <Modal animationType="fade" transparent={true} visible={modalVisible}>
       <View
@@ -45,7 +44,7 @@ export default function ConfirmationModal({
           <Text
             style={tailwind`text-lg text-[${theme.text}] text-center font-bold text-xl mb-4 mt-3`}
           >
-            {titleText}
+            {i18n.t(titleText)}
           </Text>
 
           {isLoading && <ActivityIndicator />}
@@ -67,7 +66,9 @@ export default function ConfirmationModal({
                 OnSubmit();
               }}
             >
-              <Text style={tailwind`text-white font-semibold`}>{t("yes")}</Text>
+              <Text style={tailwind`text-white font-semibold`}>
+                {i18n.t("yes")}
+              </Text>
             </TouchableOpacity>
             <TouchableOpacity
               disabled={isLoading}
@@ -76,7 +77,7 @@ export default function ConfirmationModal({
               onPress={() => setModalVisible(false)}
             >
               <Text style={tailwind`text-white font-semibold`}>
-                {t("cancel")}
+                {i18n.t("cancel")}
               </Text>
             </TouchableOpacity>
           </View>

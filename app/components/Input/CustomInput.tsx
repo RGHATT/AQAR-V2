@@ -44,10 +44,11 @@ export default function CustomInput({
         onChangeText={OnChangeText}
         style={tailwind`${
           isIncorrect ? "border-[#FF5733]" : "border-slate-400"
-        }  rounded border	h-12 w-full pl-3 text-base text-[${theme.text}] bg-[${theme.primary}]`}
+        }  rounded border p-3	h-12 w-full pl-3 text-base text-[${
+          theme.text
+        }] bg-[${theme.primary}]`}
         placeholder={placeholder}
         placeholderTextColor={theme.text}
-        
       />
     </View>
   );

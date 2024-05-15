@@ -1,34 +1,13 @@
 import * as Localization from "expo-localization";
-import i18n from "i18next";
-import ar from "./locales/ar.json";
+import { I18n } from "i18n-js";
 import en from "./locales/en.json";
-import { useState } from "react";
+import ar from "./locales/ar.json";
 
-import { initReactI18next } from "react-i18next";
-
-const resources = {
-  // list of languages
+const i18n = new I18n({
   en: en,
   ar: ar,
-};
-
-i18n
-  .use(initReactI18next) // passes i18n down to react-i18next
-  .init({
-    compatibilityJSON: "v3", //To make it work for Android devices, add this line.
-    resources: {
-      en: {
-        translation: en,
-      },
-      ar: {
-        translation: ar,
-      },
-    },
-    lng: "en", // default language to use.
-    // if you're using a language detector, do not define the lng option
-    interpolation: {
-      escapeValue: false,
-    },
-  });
-
+});
+i18n.defaultLocale = "en";
+i18n.locale = "en";
+i18n.enableFallback = true;
 export default i18n;

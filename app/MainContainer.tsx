@@ -16,6 +16,7 @@ import { SET_USER, User } from "./context/types";
 import { doc, getDoc } from "firebase/firestore";
 import PostHistoryScreen from "./screens/PostHistoryScreen";
 import { ThemeProvider } from "./context/themeContext";
+import i18n from "./i18n/I18n";
 
 export default function MainContainer() {
   const Stack = createNativeStackNavigator();

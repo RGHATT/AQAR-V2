@@ -13,9 +13,9 @@ import CustomRangeSlider from "../Input/CustomRangeSlider";
 import CustomToggle from "../Input/CustomToggle";
 import FiltersToggle from "../Input/FiltersToggle";
 import { FiltersData } from "../../context/types";
-import { useTranslation } from "react-i18next";
 import { SelectList } from "react-native-dropdown-select-list";
 import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 interface IFiltersTabProps {
   filtersData: FiltersData;
@@ -32,7 +32,6 @@ export default function FiltersTab({
   setIsOpen,
 }: IFiltersTabProps) {
   const { theme } = useTheme();
-  const { t, i18n } = useTranslation();
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
@@ -81,7 +80,7 @@ export default function FiltersTab({
         ></View>
         <ScrollView contentContainerStyle={tailwind`flex-col items-center `}>
           <Text style={tailwind`text-[${theme.text}] mt-1 font-bold text-xl`}>
-            {t("filters")}
+            {i18n.t("filters")}
           </Text>
           <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
           <View style={tailwind`h-15`}>
@@ -98,11 +97,11 @@ export default function FiltersTab({
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
-            {i18n.language == "en" ? (
+            {i18n.locale == "en" ? (
               <Text
                 style={tailwind`text-[${theme.text}] w-28 justify-self-start  font-bold text-base`}
               >
-                {t("governorate")}
+                {i18n.t("governorate")}
               </Text>
             ) : (
               ""
@@ -118,11 +117,11 @@ export default function FiltersTab({
                 save="value"
               />
             </View>
-            {i18n.language == "ar" ? (
+            {i18n.locale == "ar" ? (
               <Text
                 style={tailwind`text-[${theme.text}] w-25 justify-self-start  font-bold text-base`}
               >
-                {t("governorate")}
+                {i18n.t("governorate")}
               </Text>
             ) : (
               ""
@@ -131,11 +130,11 @@ export default function FiltersTab({
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
-            {i18n.language == "en" ? (
+            {i18n.locale == "en" ? (
               <Text
                 style={tailwind`text-[${theme.text}] w-28 justify-self-start  font-bold text-base`}
               >
-                {t("municipality")}
+                {i18n.t("municipality")}
               </Text>
             ) : (
               ""
@@ -152,11 +151,11 @@ export default function FiltersTab({
                 save="value"
               />
             </View>
-            {i18n.language == "ar" ? (
+            {i18n.locale == "ar" ? (
               <Text
                 style={tailwind`w-25 text-[${theme.text}] justify-self-start  font-bold text-base`}
               >
-                {t("municipality")}
+                {i18n.t("municipality")}
               </Text>
             ) : (
               ""
@@ -165,11 +164,11 @@ export default function FiltersTab({
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
-            {i18n.language == "en" ? (
+            {i18n.locale == "en" ? (
               <Text
                 style={tailwind`text-[${theme.text}] w-28 justify-self-start  font-bold text-base`}
               >
-                {t("district")}
+                {i18n.t("district")}
               </Text>
             ) : (
               ""
@@ -186,11 +185,11 @@ export default function FiltersTab({
                 save="value"
               />
             </View>
-            {i18n.language == "ar" ? (
+            {i18n.locale == "ar" ? (
               <Text
                 style={tailwind`text-[${theme.text}] w-25 justify-self-start  font-bold text-base`}
               >
-                {t("district")}
+                {i18n.t("district")}
               </Text>
             ) : (
               ""
@@ -209,7 +208,7 @@ export default function FiltersTab({
               const { priceHigh, ...restData } = filtersData;
               setFiltersData({ priceHigh: value, ...restData });
             }}
-            label={t("price range")}
+            label={i18n.t("price range")}
           />
           <CustomRangeSlider
             start={10}
@@ -224,7 +223,7 @@ export default function FiltersTab({
               const { areaHigh, ...restData } = filtersData;
               setFiltersData({ areaHigh: value, ...restData });
             }}
-            label={t("area range")}
+            label={i18n.t("area range")}
           />
           <CustomRangeSlider
             start={1}
@@ -239,13 +238,13 @@ export default function FiltersTab({
               const { piecesHigh, ...restData } = filtersData;
               setFiltersData({ piecesHigh: value, ...restData });
             }}
-            label={t("number of pieces")}
+            label={i18n.t("number of pieces")}
           />
           <View style={tailwind`flex-row mb-6`}>
             <FiltersToggle
-              title={t("garage")}
-              optionOne={t("yes")}
-              optionTwo={t("no")}
+              title={i18n.t("garage")}
+              optionOne={i18n.t("yes")}
+              optionTwo={i18n.t("no")}
               currentValue={filtersData.garage}
               setValue={(value) => {
                 const { garage, ...restData } = filtersData;
@@ -253,9 +252,9 @@ export default function FiltersTab({
               }}
             />
             <FiltersToggle
-              title={t("furnished")}
-              optionOne={t("yes")}
-              optionTwo={t("no")}
+              title={i18n.t("furnished")}
+              optionOne={i18n.t("yes")}
+              optionTwo={i18n.t("no")}
               currentValue={filtersData.furnished}
               setValue={(value) => {
                 const { furnished, ...restData } = filtersData;

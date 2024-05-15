@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import React from "react";
 import tailwind from "twrnc";
-import { useTranslation } from "react-i18next";
+import i18n from "../../i18n/I18n";
 
 interface IAlertModalProps {
   OnSubmit: () => void;
@@ -20,7 +20,6 @@ export default function AlertModal({
   titleText,
   modalVisible,
 }: IAlertModalProps) {
-  const { t } = useTranslation();
   return (
     <Modal animationType="fade" transparent={true} visible={modalVisible}>
       <View
@@ -45,7 +44,7 @@ export default function AlertModal({
                 OnSubmit();
               }}
             >
-              <Text style={tailwind`text-white font-semibold`}>{t("ok")}</Text>
+              <Text style={tailwind`text-white font-semibold`}>{i18n.t("ok")}</Text>
             </TouchableOpacity>
           </View>
         </View>

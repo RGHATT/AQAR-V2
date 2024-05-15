@@ -4,7 +4,7 @@
     "slug": "Aqarat",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/logo.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash.png",
@@ -12,7 +12,7 @@
       "backgroundColor": "#ffffff"
     },
     "plugins": [
-      ["expo-localization"],
+      "expo-localization",
       [
         "expo-image-picker",
         {
@@ -26,7 +26,8 @@
           "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos.",
           "isAccessMediaLocationEnabled": true
         }
-      ]
+      ],
+      "expo-router"
     ],
     "assetBundlePatterns": ["**/*"],
     "ios": {
@@ -41,7 +42,7 @@
     "android": {
       "userInterfaceStyle": "automatic",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logo.png",
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.immobilier.aqarat",
@@ -55,7 +56,7 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "Aqarat",
+    "scheme": "aqarat",
     "extra": {
       "eas": {
         "projectId": "a7a248db-2f91-4313-9a87-3dd75cd006f0"

@@ -12,8 +12,8 @@ import AdminScreen from "../screens/AdminScreen";
 import { useSelector } from "react-redux";
 import { User } from "../context/types";
 import tailwind, { useAppColorScheme } from "twrnc";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/themeContext";
+import i18n from "../i18n/I18n";
 
 //Screen names
 
@@ -22,7 +22,6 @@ const Tab = createBottomTabNavigator();
 export default function TabNavigator() {
   const userData = useSelector((state: any) => state.auth).user as User;
 
-  const { t } = useTranslation();
   // Update colorScheme state when theme changes
   const { theme } = useTheme();
   const adminName = "admin";
@@ -97,33 +96,33 @@ export default function TabNavigator() {
       })}
     >
       <Tab.Screen
-        options={{ tabBarLabel: t("home") }}
+        options={{ tabBarLabel: i18n.t("home") }}
         name={homeName}
         component={HomeScreen}
       />
       <Tab.Screen
-        options={{ tabBarLabel: t("favorites") }}
+        options={{ tabBarLabel: i18n.t("favorites") }}
         name={favouritesName}
         component={FavouritesScreen}
       />
       <Tab.Screen
-        options={{ tabBarLabel: t("add aqar") }}
+        options={{ tabBarLabel: i18n.t("add aqar") }}
         name={addAqarName}
         component={AddAqarScreen}
       />
       <Tab.Screen
-        options={{ tabBarLabel: t("request aqar") }}
+        options={{ tabBarLabel: i18n.t("request aqar") }}
         name={requestAqarName}
         component={RequestAqarScreen}
       />
       <Tab.Screen
-        options={{ tabBarLabel: t("profile") }}
+        options={{ tabBarLabel: i18n.t("profile") }}
         name={profileName}
         component={ProfileScreen}
       />
       {userData?.isAdmin ? (
         <Tab.Screen
-          options={{ tabBarLabel: t("admin") }}
+          options={{ tabBarLabel: i18n.t("admin") }}
           name={adminName}
           component={AdminScreen}
         />

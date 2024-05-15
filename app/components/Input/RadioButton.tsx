@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useTranslation } from "react-i18next";
 import {
   View,
   Text,
@@ -8,6 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 import tailwind from "twrnc";
+import i18n from "../../i18n/I18n";
 
 interface IRadioButtonProps {
   selectedOption: string;
@@ -22,8 +22,8 @@ const RadioButton = ({
   options,
   color,
 }: IRadioButtonProps) => {
-  const { t, i18n } = useTranslation();
 
+  
   return (
     <View style={tailwind`flex-1 my-2 items-center justify-center`}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -51,7 +51,7 @@ const RadioButton = ({
               <Text
                 style={tailwind` text-sm text-white font-bold text-center `}
               >
-                {t(option.label.trim())}
+                {i18n.t(option.label.trim())}
               </Text>
             </View>
           </TouchableOpacity>

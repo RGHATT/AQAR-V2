@@ -91,7 +91,7 @@ export default function LoginScreen({ navigation }: any) {
           >
             <Image
               style={tailwind`aspect-1 h-full`}
-              source={require("../../assets/logo.png")}
+              source={require("../../assets/loginLogo.png")}
             />
           </View>
           <View style={tailwind`flex-col items-center w-full`}>

@@ -12,18 +12,18 @@ import DeclinedPosts from "../components/Admin/DeclinedPosts";
 import { adminGetAllPropertyData } from "../context/actions/adminActions";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
-import { useTranslation } from "react-i18next";
+import i18n from "../i18n/I18n";
+import { useTheme } from "../context/themeContext";
 
 export default function AdminScreen() {
   const TopTab = createMaterialTopTabNavigator();
   const [isLoading, setIsLoading] = useState(false);
-  const { t } = useTranslation();
-  const pendingName = t("pending posts");
-  const approvedName = t("approved posts");
-  const declinedName = t("declined posts");
+  const pendingName = i18n.t("pending posts");
+  const approvedName = i18n.t("approved posts");
+  const declinedName = i18n.t("declined posts");
 
   const allPropertiesData = useSelector((state: any) => state.admin).data;
-
+  const { theme } = useTheme();
   const dispatch = useDispatch<any>();
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function AdminScreen() {
   if (isLoading) {
     return (
       <View
-        style={tw`flex-1 flex-col justify-center items-center w-full h-full bg-[#F9F9F9]`}
+        style={tw`flex-1 flex-col justify-center items-center w-full h-full bg-[${theme.background}]`}
       >
         <ActivityIndicator size={40} />
       </View>
@@ -67,17 +67,23 @@ export default function AdminScreen() {
               break;
           }
 
-          return <Icon name={iconName} type={iconType} color="#4CBB17" />;
+          return (
+            <Icon name={iconName} type={iconType} color={theme.iconPrimary} />
+          );
         },
         indicatorStyle: {
-          backgroundColor: "#4CBB17",
+          backgroundColor: `${theme.navigatorBackground}`,
         },
         tabBarLabelStyle: {
+          color: `${theme.dark ? theme.text : "#808080"}`,
+
           paddingBottom: 12,
           fontSize: 10,
           fontWeight: "bold",
         },
         tabBarStyle: {
+          backgroundColor: `${theme.navigatorBackground}`,
+
           paddingBottom: 5,
           paddingTop: 5,
           height: 65,

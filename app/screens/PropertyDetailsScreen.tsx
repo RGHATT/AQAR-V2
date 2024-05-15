@@ -1,7 +1,16 @@
-import { View, Text, ScrollView, TouchableOpacity, Modal } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  Dimensions,
+  TouchableOpacity,
+  Modal,
+  Image,
+} from "react-native";
+import Carousel from "react-native-reanimated-carousel";
+
 import React, { useEffect, useState } from "react";
 import tailwind from "twrnc";
-import CustomCarousel from "../components/Display/CustomCarousel";
 import { Icon } from "@rneui/base";
 import DetailsIcon from "../components/Display/DetailsIcon";
 import PosterProfile from "../components/Profile/PosterProfile";
@@ -14,19 +23,20 @@ import {
 } from "../context/actions/userProfileActions";
 import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import { useDispatch, useSelector } from "react-redux";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/themeContext";
 import { darkMapStyle, lightMapStyle } from "../components/Map/mapStyles";
+import i18n from "../i18n/I18n";
 
 export default function PropertyDetailsScreen({ route, navigation }: any) {
   const [imageViewVisible, setImageViewVisible] = useState(false);
+  const PAGE_WIDTH = Dimensions.get("window").width;
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const { propertyData }: { propertyData: PropertyData } = route.params;
   const [ownerProfile, setOwnerProfile] = useState<User>();
   const dispatch = useDispatch<any>();
   const [isFavorited, setIsFavorited] = useState(false);
   const userData = useSelector((state: any) => state.auth).user as User;
-  const { t } = useTranslation();
   const { theme } = useTheme();
   useEffect(() => {
     const fetchOwnerData = async () => {
@@ -67,13 +77,13 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
   return (
     <ScrollView>
       <Modal
-        style={tailwind`w-full h-full  bg-[${theme.background}]`}
+        style={tailwind`bg-[${theme.background}]`}
         visible={imageViewVisible}
       >
         <View
           style={tailwind`flex-col   w-full h-full  bg-[${theme.background}]`}
         >
-          <View style={tailwind`flex-row justify-start  w-full h-1/12`}>
+          <View style={tailwind`flex-row my-4 w-full h-1/12`}>
             <TouchableOpacity
               onPress={() => {
                 setImageViewVisible(false);
@@ -88,11 +98,30 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               />
             </TouchableOpacity>
           </View>
-          <View style={tailwind`flex-col  justify-center w-full h-11/12`}>
-            <CustomCarousel
-              heightMultiplier={1}
-              setIsVisible={(val) => setImageViewVisible(val)}
-              imageUris={propertyData.images}
+          <View style={tailwind`pt-15 h-full w-full`}>
+            <Carousel
+              loop
+              defaultIndex={currentImageIndex}
+              width={PAGE_WIDTH}
+              height={PAGE_WIDTH / 1}
+              data={propertyData.images}
+              onSnapToItem={(index) => setCurrentImageIndex(index)} // Optional: Track the index during scroll
+              renderItem={({ index }) => (
+                <TouchableOpacity
+                  activeOpacity={1}
+                  key={index}
+                  style={{
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flex: 1,
+                  }}
+                >
+                  <Image
+                    style={tailwind` w-full h-full`}
+                    source={{ uri: `${propertyData.images[index]}` }}
+                  />
+                </TouchableOpacity>
+              )}
             />
           </View>
         </View>
@@ -116,13 +145,34 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
           <Text
             style={tailwind`text-[${theme.text}] font-bold text-xl ml-5	my-3`}
           >
-            {t("property details")}
+            {i18n.t("property details")}
           </Text>
         </View>
-        <CustomCarousel
-          heightMultiplier={1}
-          setIsVisible={(val) => setImageViewVisible(val)}
-          imageUris={propertyData.images}
+
+        <Carousel
+          loop
+          defaultIndex={currentImageIndex}
+          width={PAGE_WIDTH}
+          height={PAGE_WIDTH / 1.4}
+          data={propertyData.images}
+          onSnapToItem={(index) => setCurrentImageIndex(index)} // Optional: Track the index during scroll
+          renderItem={({ index }) => (
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={() => setImageViewVisible(true)}
+              key={index}
+              style={{
+                alignItems: "center",
+                justifyContent: "center",
+                flex: 1,
+              }}
+            >
+              <Image
+                style={tailwind`w-full h-full`}
+                source={{ uri: `${propertyData.images[index]}` }}
+              />
+            </TouchableOpacity>
+          )}
         />
         <View style={tailwind`w-full`}>
           <Text
@@ -138,7 +188,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             <Text
               style={tailwind`text-[${theme.text}] font-bold text-sm text-center text-[#4CBB17]`}
             >
-              {t(propertyData.category)}
+              {i18n.t(propertyData.category)}
             </Text>
           </View>
           <View
@@ -170,19 +220,19 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             amount={propertyData.pieces.toString()}
             iconName="door-front"
             iconType="MaterialIcons"
-            label={t("pieces")}
+            label={i18n.t("pieces")}
           />
           <DetailsIcon
             amount={propertyData.floors.toString()}
             iconName="stairs"
             iconType="MaterialIcons"
-            label={t("floors")}
+            label={i18n.t("floors")}
           />
           <DetailsIcon
             amount={propertyData.area.toString() + " m"}
             iconName="resize-full-screen"
             iconType="entypo"
-            label={t("area")}
+            label={i18n.t("area")}
           />
         </View>
         <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
@@ -197,27 +247,27 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
         </View> */}
         <View style={tailwind`flex flex-col my-2 w-full px-6`}>
           <Text style={tailwind` text-[${theme.text}] font-bold mb-2 text-xl`}>
-            {t("facilities") + ":"}
+            {i18n.t("facilities") + ":"}
           </Text>
           <View
             style={tailwind`flex flex-row  items-center justify-start w-full`}
           >
             {propertyData.furnished ? (
               <PropertyFacility
-                name={t("furnished")}
+                name={i18n.t("furnished")}
                 iconName="bed"
                 iconType="ionicon"
               />
             ) : (
               <PropertyFacility
-                name={t("unfurnished")}
+                name={i18n.t("unfurnished")}
                 iconName="ban"
                 iconType="ionicon"
               />
             )}
             {propertyData.garage ? (
               <PropertyFacility
-                name={t("garage")}
+                name={i18n.t("garage")}
                 iconName="car"
                 iconType="ionicon"
               />
@@ -246,14 +296,14 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               style={tailwind`bg-[${theme.primary}] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
             >
               <Text style={tailwind`text-[${theme.text}] font-bold text-base`}>
-                {t("governorate")}
+                {i18n.t("governorate")}
               </Text>
             </View>
             <View
               style={tailwind`bg-[${theme.primary}] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
             >
               <Text style={tailwind`text-[${theme.text}] font-bold text-sm`}>
-                {t(propertyData.governorate)}
+                {i18n.t(propertyData.governorate)}
               </Text>
             </View>
           </View>
@@ -264,14 +314,14 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               style={tailwind`bg-[${theme.primary}] mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
             >
               <Text style={tailwind`text-[${theme.text}] font-bold text-base`}>
-                {t("municipality")}
+                {i18n.t("municipality")}
               </Text>
             </View>
             <View
               style={tailwind`bg-[${theme.primary}]  mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
             >
               <Text style={tailwind`text-[${theme.text}] font-bold text-sm`}>
-                {t(propertyData.municipality)}
+                {i18n.t(propertyData.municipality)}
               </Text>
             </View>
           </View>
@@ -282,14 +332,14 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               style={tailwind`bg-[${theme.primary}]  mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
             >
               <Text style={tailwind`text-[${theme.text}] font-bold text-base`}>
-                {t("district")}
+                {i18n.t("district")}
               </Text>
             </View>
             <View
               style={tailwind`bg-[${theme.primary}]  mx-4 rounded-full w-4/12 h-10 flex-row items-center justify-center`}
             >
               <Text style={tailwind`text-[${theme.text}] font-bold text-sm`}>
-                {t(propertyData.district)}
+                {i18n.t(propertyData.district)}
               </Text>
             </View>
           </View>

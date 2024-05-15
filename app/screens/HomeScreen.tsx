@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import RadioButton from "../components/Input/RadioButton";
-import tailwind, { useAppColorScheme } from "twrnc";
+import tailwind from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
 import MapView, { MarkerPressEvent, PanDragEvent } from "react-native-maps";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
@@ -20,8 +20,8 @@ import MainMap from "../components/Map/MainMap";
 import { propertyCategories } from "../components/constants";
 import { Icon } from "@rneui/base";
 import * as Location from "expo-location";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/themeContext";
+import i18n from "../i18n/I18n";
 
 export default function HomeScreen({ navigation }: any) {
   const animation = useRef(new Animated.Value(-200)).current;
@@ -29,8 +29,6 @@ export default function HomeScreen({ navigation }: any) {
   const [filtersIsOpen, setfiltersIsOpen] = useState(false);
   const [isSatalite, setIsSatalite] = useState(false);
   const [layoutVisible, setLayoutVisible] = useState(false);
-
-  const { t, i18n } = useTranslation();
 
   const dispatch = useDispatch<any>();
   const propertiesData = useSelector(
@@ -93,7 +91,13 @@ export default function HomeScreen({ navigation }: any) {
   }, [navigation]);
 
   useEffect(() => {
-    // applySettings();
+    if (userData == null) return;
+    if (userData.darkMode && !theme.dark) {
+      toggleThemeSave();
+    }
+    if (userData.language !== i18n.locale) {
+      i18n.locale = userData.language;
+    }
   }, [userData]);
 
   useEffect(() => {
@@ -156,15 +160,6 @@ export default function HomeScreen({ navigation }: any) {
     openPropertyDetails();
     // alert(marker.latitude);
   };
-  function applySettings() {
-    if (userData == null) return;
-    if (userData.darkMode && !theme.dark) {
-      toggleThemeSave();
-    }
-    if (userData.language !== i18n.language) {
-      i18n.changeLanguage(userData.language);
-    }
-  }
 
   const onMapPress = (event: PanDragEvent) => {
     closePropertyDetails();
@@ -325,7 +320,7 @@ export default function HomeScreen({ navigation }: any) {
               />
             </TouchableOpacity>
             <Text style={tailwind`text-[${theme.text}] ml-5 font-bold text-xl`}>
-              {t("property list")}
+              {i18n.t("property list")}
             </Text>
           </View>
           <TouchableOpacity

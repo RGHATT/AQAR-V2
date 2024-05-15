@@ -65,10 +65,13 @@
   "you need to enter the floors for your AD": "الرجاء إدخال الطوابق لإعلانك",
   "property post was submitted for admin review": "تم تقديم منشور العقار لمراجعة المشرف",
   "please pick a location on the map": "رجاء إختيار موقع على الخريطة",
+  "please choose a category": "الرجاء تحديد فئة لطلبك",
+
   "choose location on map": "حدد الموقع على الخريطة",
   "choose another location on map": "حدد موقع أخر على الخريطة",
   "this address is too long": "هذا العنوان طويل جدا",
   "select option": "اختار",
+  "": "",
   "search": "بحث",
   "furnished": "بها الأثاث",
   "location": "الموقع",

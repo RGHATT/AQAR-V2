@@ -11,14 +11,13 @@ import { getOwnerProperties } from "../context/actions/propertiesActions";
 import tailwind from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
 import { Icon } from "@rneui/base";
-import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/themeContext";
+import i18n from "../i18n/I18n";
 
 export default function PostHistoryScreen({ route, navigation }: any) {
   const { uid }: { uid: string } = route.params;
   const [propertyData, setPropertyData] = useState<PropertyData[]>();
-  const { t } = useTranslation();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
 
   useEffect(() => {
     async function fetchData() {
@@ -55,7 +54,7 @@ export default function PostHistoryScreen({ route, navigation }: any) {
           />
         </TouchableOpacity>
         <Text style={tailwind`font-bold text-[${theme.text}] text-2xl`}>
-          {t("post history")}
+          {i18n.t("post history")}
         </Text>
       </View>
       <ScrollView style={tailwind``}>
