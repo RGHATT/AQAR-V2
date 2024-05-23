@@ -2,11 +2,10 @@ import {
   View,
   Text,
   Image,
-  Animated,
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import tailwind from "twrnc";
 import { Icon } from "@rneui/themed";
 import { PropertyData, User } from "../../context/types";
@@ -54,7 +53,7 @@ export default function AdminPropertyDetails({
   }
 
   return (
-    <View style={tailwind`flex justify-center items-center w-full h-40`}>
+    <View style={tailwind`flex justify-center items-center w-full h-42`}>
       <TouchableOpacity
         style={tailwind`flex flex-row justify-center items-center pl-1 bg-[${theme.primary}] w-full h-full`}
         activeOpacity={0.9}
@@ -66,10 +65,10 @@ export default function AdminPropertyDetails({
         // This allows TouchableOpacity to respond to touch events
       >
         <View
-          style={tailwind`flex w-3.5/12 h-10/12 items-center justify-center ml-2 mr-1 `}
+          style={tailwind`flex w-3.5/12 h-10/12 items-center justify-start ml-2 mr-1 `}
         >
           <Image
-            style={tailwind` w-full  h-10/12 bg-slate-500 rounded-lg`}
+            style={tailwind`aspect-1 w-full   bg-slate-500 rounded-lg`}
             source={{
               uri: propertyData.images[0],
             }}
@@ -81,7 +80,7 @@ export default function AdminPropertyDetails({
           <View style={tailwind`flex flex-row  justify-start items-start`}>
             <View style={tailwind`flex flex-col justify-start items-start`}>
               <Text
-                style={tailwind`font-bold ml-1 w-45 text-sm mb-1 text-[${theme.text}]`}
+                style={tailwind`font-bold ml-1 w-45 h-10 text-sm mb-1 text-[${theme.text}]`}
               >
                 {propertyData.title}
               </Text>
@@ -138,7 +137,7 @@ export default function AdminPropertyDetails({
             </View>
           </View>
           <View
-            style={tailwind`flex-row ml-1 h-4/12 max-w-9/12 items-center  `}
+            style={tailwind`flex-row ml-1 h-3.4/12 max-w-9/12 items-center  `}
           >
             <Icon
               name="location-pin"
@@ -154,13 +153,13 @@ export default function AdminPropertyDetails({
           </View>
           {propertyData.pending ? (
             <View
-              style={tailwind`flex-row justify-center pb-2 w-full bg-white`}
+              style={tailwind`flex-row justify-center h-8  w-full bg-[${theme.primary}]`}
             >
               <TouchableOpacity
                 onPress={() => {
                   handleApproveAD();
                 }}
-                style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[${theme.iconPrimary}]`}
+                style={tailwind`flex items-center justify-center mx-2 w-25 h-full rounded-full bg-[${theme.iconPrimary}]`}
               >
                 <Text style={tailwind`text-white font-bold`}>
                   {i18n.t("approve")}
@@ -170,7 +169,7 @@ export default function AdminPropertyDetails({
                 onPress={() => {
                   handleDeclineAD();
                 }}
-                style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[${theme.iconPrimary}]`}
+                style={tailwind`flex items-center justify-center mx-2 w-25 h-full rounded-full bg-[${theme.iconPrimary}]`}
               >
                 <Text style={tailwind`text-white font-bold`}>
                   {i18n.t("decline")}
@@ -179,13 +178,13 @@ export default function AdminPropertyDetails({
             </View>
           ) : propertyData.approved ? (
             <View
-              style={tailwind`flex-row justify-center pb-2 w-full bg-[${theme.background}]`}
+              style={tailwind`flex-row justify-center h-8 w-full bg-[${theme.primary}]`}
             >
               <TouchableOpacity
                 onPress={() => {
                   handleDeclineAD();
                 }}
-                style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[${theme.iconPrimary}]`}
+                style={tailwind`flex items-center justify-center mx-2 w-25 h-full rounded-full bg-[${theme.iconPrimary}]`}
               >
                 <Text style={tailwind`text-white font-bold`}>
                   {i18n.t("decline")}
@@ -194,13 +193,13 @@ export default function AdminPropertyDetails({
             </View>
           ) : (
             <View
-              style={tailwind`flex-row justify-center pb-2 w-full bg-[${theme.background}]`}
+              style={tailwind`flex-row justify-center w-full h-8 bg-[${theme.primary}]`}
             >
               <TouchableOpacity
                 onPress={() => {
                   handleApproveAD();
                 }}
-                style={tailwind`flex items-center justify-center mx-2 w-25 h-10 rounded-full bg-[#009E60]`}
+                style={tailwind`flex items-center justify-center mx-2 w-25 h-full rounded-full bg-[${theme.iconPrimary}]`}
               >
                 <Text style={tailwind`text-white font-bold`}>
                   {i18n.t("approve")}

@@ -13,7 +13,7 @@ import CustomRangeSlider from "../Input/CustomRangeSlider";
 import CustomToggle from "../Input/CustomToggle";
 import FiltersToggle from "../Input/FiltersToggle";
 import { FiltersData } from "../../context/types";
-import { SelectList } from "react-native-dropdown-select-list";
+import  SelectList  from "../react-native-dropdown-select-list/components/SelectList";
 import { useTheme } from "../../context/themeContext";
 import i18n from "../../i18n/I18n";
 
@@ -108,6 +108,12 @@ export default function FiltersTab({
             )}
             <View style={tailwind` w-35`}>
               <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
                 maxHeight={130}
                 setSelected={(val: string) => {
                   const { governorate, ...restData } = filtersData;
@@ -141,6 +147,12 @@ export default function FiltersTab({
             )}
             <View style={tailwind` w-35`}>
               <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
                 disabled={filtersData.governorate == ""}
                 maxHeight={130}
                 setSelected={(val: string) => {
@@ -175,6 +187,12 @@ export default function FiltersTab({
             )}
             <View style={tailwind` w-35`}>
               <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
                 disabled={filtersData.municipality == ""}
                 maxHeight={130}
                 setSelected={(val: string) => {

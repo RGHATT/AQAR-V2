@@ -12,6 +12,8 @@
       "backgroundColor": "#ffffff"
     },
     "plugins": [
+      ["@react-native-google-signin/google-signin"],
+
       "expo-localization",
       [
         "expo-image-picker",
@@ -31,6 +33,7 @@
     ],
     "assetBundlePatterns": ["**/*"],
     "ios": {
+      "googleServicesFile": "./GoogleService-Info.plist",
       "userInterfaceStyle": "automatic",
       "supportsTablet": true,
       "bundleIdentifier": "com.immobilier.aqarat",
@@ -40,6 +43,7 @@
       }
     },
     "android": {
+      "googleServicesFile": "./google-services.json",
       "userInterfaceStyle": "automatic",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",

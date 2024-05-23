@@ -72,27 +72,21 @@ export default function MainContainer() {
     return <ActivityIndicator style={tailwind`w-full h-full`} size={60} />;
   }
   return (
-    <ThemeProvider>
-      <Stack.Navigator
-        initialRouteName={isSignedIn ? "TabNavigator" : "Login"}
-        screenOptions={{ headerShown: false }}
-      >
-        <Stack.Screen name="Login" component={LoginScreen}></Stack.Screen>
-        <Stack.Screen name="Register" component={RegisterScreen}></Stack.Screen>
-        <Stack.Screen
-          name="PropertyDetails"
-          component={PropertyDetailsScreen}
-        ></Stack.Screen>
-        <Stack.Screen
-          name="PostHistory"
-          component={PostHistoryScreen}
-        ></Stack.Screen>
+      <ThemeProvider>
+        <Stack.Navigator
+          initialRouteName={isSignedIn ? "TabNavigator" : "Login"}
+          screenOptions={{ headerShown: false }}
+        >
+          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="Register" component={RegisterScreen} />
+          <Stack.Screen
+            name="PropertyDetails"
+            component={PropertyDetailsScreen}
+          />
+          <Stack.Screen name="PostHistory" component={PostHistoryScreen} />
 
-        <Stack.Screen
-          name="TabNavigator"
-          component={TabNavigator}
-        ></Stack.Screen>
-      </Stack.Navigator>
-    </ThemeProvider>
+          <Stack.Screen name="TabNavigator" component={TabNavigator} />
+        </Stack.Navigator>
+      </ThemeProvider>
   );
 }

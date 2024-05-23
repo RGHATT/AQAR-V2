@@ -44,7 +44,7 @@ export default function ConfirmationModal({
           <Text
             style={tailwind`text-lg text-[${theme.text}] text-center font-bold text-xl mb-4 mt-3`}
           >
-            {i18n.t(titleText)}
+            {titleText}
           </Text>
 
           {isLoading && <ActivityIndicator />}

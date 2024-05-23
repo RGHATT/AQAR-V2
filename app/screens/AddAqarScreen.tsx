@@ -11,7 +11,7 @@ import tailwind from "twrnc";
 import ImagePickerButton from "../components/Input/ImagePickerButton";
 import CustomInput from "../components/Input/CustomInput";
 import CustomButton from "../components/Input/CustomButton";
-import { SelectList } from "react-native-dropdown-select-list";
+import SelectList from "../components/react-native-dropdown-select-list/components/SelectList";
 import CustomToggle from "../components/Input/CustomToggle";
 import {
   districtData,

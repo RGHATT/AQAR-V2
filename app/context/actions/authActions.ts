@@ -28,6 +28,7 @@ import {
 } from "../types";
 import { RootState } from "../reducers";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { AuthError, AuthSessionResult, TokenResponse } from "expo-auth-session";
 /*
 import {
   GoogleSignin,
@@ -35,6 +36,7 @@ import {
   statusCodes,
 } from "@react-native-google-signin/google-signin";
 */
+
 export const signup = (
   data: SignUpData,
   onError: () => void
@@ -107,7 +109,7 @@ export const signIn = (
           });
           onSuccess();
         } else {
-          throw console.error("User document is not found!");
+          console.error("User document is not found!");
         }
       }
     } catch (error: any) {
@@ -121,43 +123,60 @@ export const signIn = (
 };
 
 export const googleSignIn = (
-  onError: () => void
+  idToken: string | null,
+  onSuccess: () => void,
+
+  onError: (error: any) => void
 ): ThunkAction<void, RootState, null, AuthAction> => {
   return async (dispatch) => {
     try {
-      const idToken = ""; // await GoogleSignin.signIn();
-      const googleCredential = GoogleAuthProvider.credential(idToken);
+      const credential = GoogleAuthProvider.credential(idToken);
 
-      const res = await signInWithCredential(FIREBASE_AUTH, googleCredential);
+      const res = await signInWithCredential(FIREBASE_AUTH, credential);
 
-      if (res.user) {
-        const docSnap = await getDoc(doc(FIRESTORE_DB, "users", res.user.uid));
-        if (docSnap.exists()) {
-          console.log("Document data:", docSnap.data());
+      const docSnap = await getDoc(doc(FIRESTORE_DB, "users", res.user.uid));
+      if (docSnap.exists()) {
+        console.log("Document data:", docSnap.data());
 
-          const docData = docSnap.data() as User;
-          const userData: User = {
-            pfp: docData.pfp,
+        const docData = docSnap.data() as User;
+        const userData: User = {
+          pfp: docData.pfp,
 
-            email: docData.email,
-            displayName: docData.displayName,
-            id: res.user.uid,
-            isAdmin: docData.isAdmin,
-            phoneNumber: docData.phoneNumber,
-            favorites: docData.favorites,
-            language: docData.language,
-            darkMode: docData.darkMode,
-          };
-          dispatch({
-            type: SET_USER,
-            payload: userData,
-          });
-        } else {
-          throw console.error("User document is not found!");
-        }
+          email: docData.email,
+          displayName: docData.displayName,
+          id: res.user.uid,
+          isAdmin: docData.isAdmin,
+          phoneNumber: docData.phoneNumber,
+          favorites: docData.favorites,
+          language: docData.language,
+          darkMode: docData.darkMode,
+        };
+        dispatch({
+          type: SET_USER,
+          payload: userData,
+        });
+        onSuccess();
+      } else {
+        const userData: User = {
+          pfp: res.user.photoURL!,
+          email: res.user.email!,
+          displayName: res.user.displayName!,
+          id: res.user.uid,
+          isAdmin: false,
+          phoneNumber: res.user.phoneNumber!,
+          favorites: [],
+          darkMode: false,
+          language: "en",
+        };
+        await setDoc(doc(FIRESTORE_DB, "users", userData.id), userData);
+        dispatch({
+          type: SET_USER,
+          payload: userData,
+        });
+        onSuccess();
       }
     } catch (error: any) {
-      onError();
+      onError(error);
       dispatch({
         type: SET_ERROR,
         payload: error.message,

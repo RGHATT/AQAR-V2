@@ -29,6 +29,7 @@ import AlertModal from "../components/Display/AlertModal";
 import * as ImagePicker from "expo-image-picker";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
+import { CommonActions } from "@react-navigation/native";
 
 const ProfileScreen = ({ navigation }: any) => {
   const dispatch = useDispatch<any>();
@@ -44,12 +45,21 @@ const ProfileScreen = ({ navigation }: any) => {
   const [updateInfoError, setUpdateInfoError] = useState("");
   const [alertVisible, setAlertVisible] = useState(false);
   const userData = useSelector((state: any) => state.auth).user as User;
-  const { theme, toggleThemeSave } = useTheme();
+  const { theme, setTheme, toggleThemeSave } = useTheme();
 
   const [lang, changeLang] = useState("en");
 
   function handleLogout() {
+  
+    setLogoutConfVisible(false);
     dispatch(logout());
+
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: "home" }],
+      })
+    );
     navigation.navigate("Login");
   }
 

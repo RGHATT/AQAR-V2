@@ -3,7 +3,7 @@ import React from "react";
 import CustomToggle from "../Input/CustomToggle";
 import tailwind from "twrnc";
 import RadioButton from "../Input/RadioButton";
-import { SelectList } from "react-native-dropdown-select-list";
+import SelectList from "../../components/react-native-dropdown-select-list/components/SelectList";
 import CustomInput from "../Input/CustomInput";
 import CustomButton from "../Input/CustomButton";
 import {

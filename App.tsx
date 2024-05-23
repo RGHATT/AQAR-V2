@@ -1,12 +1,18 @@
 import { NavigationContainer } from "@react-navigation/native";
+import * as Linking from "expo-linking";
+
+const prefix = Linking.createURL("/");
 
 import MainContainer from "./app/index";
 import * as React from "react";
 import i18n from "./app/i18n/I18n";
 export default function App() {
+  const linking = {
+    prefixes: [prefix],
+  };
   return (
-      <NavigationContainer>
-        <MainContainer />
-      </NavigationContainer>
+    <NavigationContainer linking={linking}>
+      <MainContainer />
+    </NavigationContainer>
   );
 }
