@@ -1,18 +1,12 @@
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  UserCredential,
   signOut,
   GoogleAuthProvider,
   signInWithCredential,
 } from "firebase/auth";
-import {
-  FIREBASE_APP,
-  FIREBASE_AUTH,
-  FIRESTORE_DB,
-} from "../../firebase/config";
-import store from "../store";
-import { Dispatch, UnknownAction } from "redux";
+import { FIREBASE_AUTH, FIRESTORE_DB } from "../../firebase/config";
+
 import { ThunkAction } from "redux-thunk";
 import {
   SignUpData,
@@ -28,14 +22,6 @@ import {
 } from "../types";
 import { RootState } from "../reducers";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
-import { AuthError, AuthSessionResult, TokenResponse } from "expo-auth-session";
-/*
-import {
-  GoogleSignin,
-  GoogleSigninButton,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
-*/
 
 export const signup = (
   data: SignUpData,

@@ -1,29 +1,18 @@
-import {
-  View,
-  Text,
-  Image,
-  ScrollView,
-  ActivityIndicator,
-  Platform,
-} from "react-native";
+import { View, Text, Image, ScrollView, ActivityIndicator } from "react-native";
 import React, { useEffect, useState } from "react";
 import CustomInput from "../components/Input/CustomInput";
 import tailwind from "twrnc";
 import CustomButton from "../components/Input/CustomButton";
 import { googleSignIn, signIn } from "../context/actions/authActions";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import validator from "validator";
-import { useTheme } from "../context/themeContext";
 import * as WebBrowser from "expo-web-browser";
-import { makeRedirectUri } from "expo-auth-session";
-import * as Application from "expo-application";
-import {
-  GoogleSignin,
-  GoogleSigninButton,
-} from "@react-native-google-signin/google-signin";
+import { useIdTokenAuthRequest as useGoogleIdTokenAuthRequest } from "expo-auth-session/providers/google";
+import { useTheme } from "../context/themeContext";
+//android
+
 WebBrowser.maybeCompleteAuthSession();
 
-//android
 export default function LoginScreen({ navigation }: any) {
   const { theme, setTheme } = useTheme();
   const [email, setEmail] = useState("");
@@ -36,15 +25,16 @@ export default function LoginScreen({ navigation }: any) {
 
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [request, googleResponse, promptAsyncGoogle] =
+    useGoogleIdTokenAuthRequest({
+      webClientId:
+        "204853505855-an0s9621l5p61rmu217g99n9goni079s.apps.googleusercontent.com",
+    });
 
   useEffect(() => {
     if (theme.dark) {
       setTheme(false);
     }
-    GoogleSignin.configure({
-      webClientId:
-        "204853505855-an0s9621l5p61rmu217g99n9goni079s.apps.googleusercontent.com",
-    });
   }, []);
   function handleLogin() {
     const newValidationStatus = {
@@ -87,30 +77,34 @@ export default function LoginScreen({ navigation }: any) {
   async function handleLoginWithGoogle() {
     setIsLoading(true);
     setErrorMessage("");
-    try {
-      await GoogleSignin.hasPlayServices();
-
-      const { idToken } = await GoogleSignin.signIn();
-
-      // Create a Google credential with the token
-      dispatch(
-        googleSignIn(
-          idToken,
-          () => {
-            navigation.navigate("TabNavigator");
-          },
-          (error) => {
-            setErrorMessage("Error logging in using google!");
-            setIsLoading(false);
-            console.log(error);
-          }
-        )
-      );
-    } catch (e) {
-      setIsLoading(false);
-      console.log(e);
-    }
+    promptAsyncGoogle();
   }
+
+  useEffect(() => {
+    console.log(googleResponse);
+    if (googleResponse?.type === "success") {
+      const { id_token } = googleResponse.params;
+      try {
+        // Create a Google credential with the token
+        dispatch(
+          googleSignIn(
+            id_token,
+            () => {
+              navigation.navigate("TabNavigator");
+            },
+            (error) => {
+              setErrorMessage("Error logging in using google!");
+              setIsLoading(false);
+              console.log(error);
+            }
+          )
+        );
+      } catch (e) {
+        setIsLoading(false);
+        console.log(e);
+      }
+    }
+  }, [googleResponse]);
 
   useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
@@ -129,11 +123,9 @@ export default function LoginScreen({ navigation }: any) {
         <View
           style={tailwind`flex-1 flex-col  w-full items-center justify-center bg-[${theme.background}]`}
         >
-          <View
-            style={tailwind`flex-col mt-5 items-center justify-center w-full h-80`}
-          >
+          <View style={tailwind`flex-col mt-5 items-center justify-center `}>
             <Image
-              style={tailwind`aspect-1 h-full`}
+              style={tailwind`aspect-1 w-100 h-full`}
               source={require("../../assets/loginLogo.png")}
             />
           </View>

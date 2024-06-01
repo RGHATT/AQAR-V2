@@ -15,7 +15,7 @@ export default function PropertyFacility({
   iconName,
   iconType,
 }: IPropertyFacilityProps) {
-    const { theme } = useTheme();
+  const { theme } = useTheme();
 
   return (
     <View
@@ -27,7 +27,7 @@ export default function PropertyFacility({
         <Icon size={32} color="#4CBB17" name={iconName} type={iconType} />
       </View>
       <Text
-        style={tailwind`text-[${theme.text}] w-20 my-1 text-center font-medium`}
+        style={tailwind`text-[${theme.text}] w-25 my-1 text-center font-medium`}
       >
         {name}
       </Text>

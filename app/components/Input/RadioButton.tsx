@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   View,
   Text,
   TouchableOpacity,
-  StyleSheet,
   ScrollView,
+  Dimensions,
 } from "react-native";
 import tailwind from "twrnc";
 import i18n from "../../i18n/I18n";
@@ -22,75 +22,37 @@ const RadioButton = ({
   options,
   color,
 }: IRadioButtonProps) => {
+  // Get screen width
 
-  
   return (
-    <View style={tailwind`flex-1 my-2 items-center justify-center`}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        {options.map((option) => (
-          <TouchableOpacity
-            activeOpacity={0.9}
-            key={option.value}
-            style={tailwind` flex justify-center items-center `}
-            onPress={() => setSelected(option.value)}
+    <View style={tailwind` flex-row items-center justify-center my-2`}>
+      {options.map((option) => (
+        <TouchableOpacity
+          key={option.value}
+          style={tailwind`mx-2`}
+          onPress={() => setSelected(option.value)}
+          activeOpacity={0.9}
+        >
+          <View
+            style={tailwind`
+            shadow
+            shadow-black
+            rounded-xl
+            h-8 w-22
+            justify-center items-center
+            ${
+              option.value === selectedOption ? `bg-[${color}]` : `bg-slate-400`
+            }
+          `}
           >
-            <View
-              style={tailwind`
-               mx-2 
-               shadow
-               shadow-black	
-              rounded-xl
-              aspect-4/1.5 w-20
-              justify-center items-center
-              ${
-                option.value === selectedOption
-                  ? `bg-[${color}]`
-                  : `bg-slate-400`
-              }`}
-            >
-              <Text
-                style={tailwind` text-sm text-white font-bold text-center `}
-              >
-                {i18n.t(option.label.trim())}
-              </Text>
-            </View>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+            <Text style={tailwind`text-sm text-white font-bold text-center`}>
+              {i18n.t(option.label.trim())}
+            </Text>
+          </View>
+        </TouchableOpacity>
+      ))}
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  radioButton: {
-    marginHorizontal: 5,
-    marginVertical: 10,
-  },
-  radioCircle: {
-    height: 24,
-    width: 24,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: "#000",
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 10,
-  },
-  selectedRb: {
-    width: 14,
-    height: 14,
-    borderRadius: 7,
-    backgroundColor: "#000",
-  },
-  radioText: {
-    fontSize: 16,
-    color: "#000",
-  },
-});
 
 export default RadioButton;

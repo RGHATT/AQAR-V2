@@ -28,7 +28,9 @@ export default function AllRequests({ navigation }: any) {
   }
 
   return (
-    <ScrollView>
+    <ScrollView
+      contentContainerStyle={tailwind`h-full w-full bg-[${theme.background}]`}
+    >
       <View style={tailwind`bg-[${theme.background}] flex-col w-full h-full`}>
         {requestsData.map((data, index) => (
           <View key={index} style={tailwind`my-3`}>

@@ -8,6 +8,7 @@ import {
   Image,
 } from "react-native";
 import Carousel from "react-native-reanimated-carousel";
+import { GoogleMap, OverlayView, useJsApiLoader } from "@react-google-maps/api";
 
 import React, { useEffect, useState } from "react";
 import tailwind from "twrnc";
@@ -21,11 +22,11 @@ import {
   getUserProfile,
   removePropertyFromUserFavorites,
 } from "../context/actions/userProfileActions";
-import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import { useDispatch, useSelector } from "react-redux";
 import { useTheme } from "../context/themeContext";
 import { darkMapStyle, lightMapStyle } from "../components/Map/mapStyles";
 import i18n from "../i18n/I18n";
+import { INITIAL_REGION } from "../components/constants";
 
 export default function PropertyDetailsScreen({ route, navigation }: any) {
   const [imageViewVisible, setImageViewVisible] = useState(false);
@@ -38,6 +39,8 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
   const [isFavorited, setIsFavorited] = useState(false);
   const userData = useSelector((state: any) => state.auth).user as User;
   const { theme } = useTheme();
+  const mapStyle = theme.dark ? darkMapStyle : lightMapStyle;
+
   useEffect(() => {
     const fetchOwnerData = async () => {
       const data = await getUserProfile(propertyData.ownerID);
@@ -46,7 +49,10 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
     };
     fetchOwnerData();
   }, []);
-
+  const INITIAL_CENTER = {
+    lat: INITIAL_REGION.latitude,
+    lng: INITIAL_REGION.longitude,
+  };
   useEffect(() => {
     setIsFavorited(userData.favorites.some((item) => item === propertyData.id));
   }, [userData, propertyData]);
@@ -98,12 +104,12 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               />
             </TouchableOpacity>
           </View>
-          <View style={tailwind`pt-15 h-full w-full`}>
+          <View style={tailwind`flex items-center pt-15 h-full w-full`}>
             <Carousel
               loop
               defaultIndex={currentImageIndex}
-              width={PAGE_WIDTH}
-              height={PAGE_WIDTH / 1}
+              width={PAGE_WIDTH / 1.1}
+              height={500}
               data={propertyData.images}
               onSnapToItem={(index) => setCurrentImageIndex(index)} // Optional: Track the index during scroll
               renderItem={({ index }) => (
@@ -150,10 +156,13 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
         </View>
 
         <Carousel
+          enabled={false}
+          autoPlay={true}
+          autoPlayInterval={3000}
           loop
           defaultIndex={currentImageIndex}
           width={PAGE_WIDTH}
-          height={PAGE_WIDTH / 1.4}
+          height={500}
           data={propertyData.images}
           onSnapToItem={(index) => setCurrentImageIndex(index)} // Optional: Track the index during scroll
           renderItem={({ index }) => (
@@ -183,7 +192,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
         </View>
         <View style={tailwind`flex flex-row items-center w-full`}>
           <View
-            style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[${theme.primary}] ml-5	`}
+            style={tailwind`flex items-center justify-center w-30 h-10 rounded-lg bg-[${theme.primary}] ml-5	`}
           >
             <Text
               style={tailwind`text-[${theme.text}] font-bold text-sm text-center text-[#4CBB17]`}
@@ -192,7 +201,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             </Text>
           </View>
           <View
-            style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[${theme.primary}] ml-2	`}
+            style={tailwind`flex items-center justify-center  w-30 h-10 rounded-lg bg-[${theme.primary}] ml-2	`}
           >
             <Text
               style={tailwind`text-[${theme.text}] font-bold text-base text-center text-[#4CBB17]`}
@@ -237,21 +246,11 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
         </View>
         <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
 
-        {/* <View style={tailwind`w-full px-6`}>
-          <Text style={tailwind`font-bold text-2xl`}>Description :</Text>
-          <Text style={tailwind`text-slate-600 py-2`}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eget
-            leo in nisl laoreet vestibulum ut in ante. Nulla auctor non sem vel
-            blandit. Curabitur semper felis quis augue maximus condimentum.
-          </Text>
-        </View> */}
         <View style={tailwind`flex flex-col my-2 w-full px-6`}>
           <Text style={tailwind` text-[${theme.text}] font-bold mb-2 text-xl`}>
             {i18n.t("facilities") + ":"}
           </Text>
-          <View
-            style={tailwind`flex flex-row  items-center justify-start w-full`}
-          >
+          <View style={tailwind` flex-row  items-center justify-start w-full`}>
             {propertyData.furnished ? (
               <PropertyFacility
                 name={i18n.t("furnished")}
@@ -272,7 +271,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
                 iconType="ionicon"
               />
             ) : (
-              ""
+              <></>
             )}
           </View>
         </View>
@@ -345,26 +344,51 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
           </View>
 
           <View
-            style={tailwind`w-11/12 bg-black mt-2 h-50 overflow-hidden rounded-2xl `}
+            style={tailwind`w-11/12 bg-black mt-2 h-60 overflow-hidden rounded-2xl `}
           >
             {propertyData !== null ? (
-              <MapView
-                customMapStyle={theme.dark ? darkMapStyle : lightMapStyle}
-                scrollEnabled={false}
-                style={tailwind`w-full h-full `}
-                provider={PROVIDER_GOOGLE}
-                moveOnMarkerPress={false}
-                toolbarEnabled={false}
-                zoomEnabled={false}
-                region={{
-                  latitude: propertyData.coordinates.latitude,
-                  longitude: propertyData.coordinates.longitude,
-                  latitudeDelta: 0.2,
-                  longitudeDelta: 0.2,
+              <GoogleMap
+                mapContainerStyle={{ width: "100%", height: "100%" }}
+                options={{
+                  disableDefaultUI: true, // Disable all default UI
+                  mapTypeControl: false, // Hide map type control (satellite/street view)
+                  zoomControl: false, // Hide zoom controls
+                  fullscreenControl: false, // Hide fullscreen control
+                  streetViewControl: false, // Hide street view control
+                  draggable: true, // Disable map dragging
+                  scrollwheel: true, // Disable scroll to zoom
+                  disableDoubleClickZoom: true, // Disable double click to zoom
+                  styles: mapStyle,
+                  mapTypeId: "roadmap",
+                }}
+                zoom={10}
+                center={{
+                  lat: propertyData.coordinates.lat(),
+                  lng: propertyData.coordinates.lng(),
                 }}
               >
-                <Marker key={0} coordinate={propertyData.coordinates} />
-              </MapView>
+                <OverlayView
+                  key={0}
+                  position={{
+                    lat: propertyData.coordinates.lat(),
+                    lng: propertyData.coordinates.lng(),
+                  }}
+                  mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
+                  getPixelPositionOffset={(width, height) => ({
+                    x: -(width / 2),
+                    y: -height,
+                  })}
+                >
+                  <View
+                    style={tailwind`flex-col justify-start items-center aspect-1 h-8`}
+                  >
+                    <Image
+                      source={require("../../assets/placeholder.png")}
+                      style={tailwind`w-8 h-8`}
+                    />
+                  </View>
+                </OverlayView>
+              </GoogleMap>
             ) : (
               <></>
             )}

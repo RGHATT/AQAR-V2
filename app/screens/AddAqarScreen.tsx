@@ -2,6 +2,7 @@ import {
   View,
   ScrollView,
   Text,
+  Image,
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
@@ -28,6 +29,8 @@ import { addPropertyData } from "../context/actions/propertiesActions";
 import AlertModal from "../components/Display/AlertModal";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
+import { darkMapStyle, lightMapStyle } from "../components/Map/mapStyles";
+import { GoogleMap, OverlayView } from "@react-google-maps/api";
 
 const AddAqarScreen = () => {
   const userData = useSelector((state: any) => state.auth).user as User;
@@ -62,6 +65,7 @@ const AddAqarScreen = () => {
   React.useEffect(() => {
     console.log(data);
   }, [data]);
+  const mapStyle = theme.dark ? darkMapStyle : lightMapStyle;
 
   function validateData(data: PropertyData) {
     if (data.images.length < 2) {
@@ -146,7 +150,7 @@ const AddAqarScreen = () => {
   }
 
   return (
-    <View>
+    <View style={tailwind`w-full h-full bg-[${theme.background}]`}>
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
         titleText={i18n.t("property post was submited for admin review")}
@@ -220,16 +224,24 @@ const AddAqarScreen = () => {
             <Text style={tailwind`text-[${theme.text}] font-bold text-xl`}>
               {i18n.t("select category") + ":"}
             </Text>
+            <ScrollView
+              horizontal
+              contentContainerStyle={tailwind` flex-row justify-center items-center`}
+              showsHorizontalScrollIndicator={false}
+              style={tailwind``}
+            >
+              <RadioButton
+                selectedOption={data.category}
+                setSelected={(val) => {
+                  const { category, ...restData } = data;
+                  setData({ category: val, ...restData });
+                }}
+                options={propertyCategories}
+                color={"#4CBB17"}
+              />
+            </ScrollView>
           </View>
-          <RadioButton
-            selectedOption={data.category}
-            setSelected={(val) => {
-              const { category, ...restData } = data;
-              setData({ category: val, ...restData });
-            }}
-            options={propertyCategories}
-            color={"#4CBB17"}
-          />
+
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
@@ -378,24 +390,50 @@ const AddAqarScreen = () => {
                 </Text>
               </TouchableOpacity>
               <View
-                style={tailwind`w-full bg-black mt-2 h-50 overflow-hidden rounded-2xl `}
+                style={tailwind`w-10/12 bg-black mt-2 h-70 overflow-hidden rounded-2xl `}
               >
-                <MapView
-                  scrollEnabled={false}
-                  style={tailwind`w-full h-full `}
-                  provider={PROVIDER_GOOGLE}
-                  moveOnMarkerPress={false}
-                  toolbarEnabled={false}
-                  zoomEnabled={false}
-                  region={{
-                    latitude: data.coordinates.latitude,
-                    longitude: data.coordinates.longitude,
-                    latitudeDelta: 0.2,
-                    longitudeDelta: 0.2,
+                <GoogleMap
+                  options={{
+                    styles: mapStyle,
+                    mapTypeId: "roadmap",
+                    disableDefaultUI: true, // Disable all default UI
+                    mapTypeControl: false, // Hide map type control (satellite/street view)
+                    zoomControl: false, // Hide zoom controls
+                    fullscreenControl: false, // Hide fullscreen control
+                    streetViewControl: false, // Hide street view control
+                    draggable: false, // Disable map dragging
+                    scrollwheel: false, // Disable scroll to zoom
+                    disableDoubleClickZoom: true, // Disable double click to zoom
+                  }}
+                  mapContainerStyle={{ width: "100%", height: "100%" }}
+                  zoom={12}
+                  center={{
+                    lat: data.coordinates.latitude,
+                    lng: data.coordinates.longitude,
                   }}
                 >
-                  <Marker key={0} coordinate={data.coordinates} />
-                </MapView>
+                  <OverlayView
+                    key={0}
+                    position={{
+                      lat: data.coordinates!.latitude,
+                      lng: data.coordinates!.longitude,
+                    }}
+                    mapPaneName={OverlayView.MAP_PANE}
+                    getPixelPositionOffset={(width, height) => ({
+                      x: -(width / 2),
+                      y: -height / 2, // Adjust the Y offset if needed
+                    })}
+                  >
+                    <View
+                      style={tailwind`flex-col justify-center items-center aspect-1 h-8`}
+                    >
+                      <Image
+                        source={require("../../assets/placeholder.png")}
+                        style={tailwind`w-8 h-8`}
+                      />
+                    </View>
+                  </OverlayView>
+                </GoogleMap>
               </View>
             </View>
           )}
@@ -522,7 +560,7 @@ const AddAqarScreen = () => {
               }}
             />
 
-            <View style={tailwind`h-4`}></View>
+            <View style={tailwind`h-10 w-full`}></View>
           </View>
         </View>
       </ScrollView>

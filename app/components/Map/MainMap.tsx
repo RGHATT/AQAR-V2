@@ -1,29 +1,25 @@
-import { Image, Text, TouchableOpacity, View, StyleSheet } from "react-native";
-import React, { useEffect, useState, Component, useRef } from "react";
-import MapView, {
-  MapPressEvent,
-  Marker,
-  MarkerPressEvent,
-  PROVIDER_GOOGLE,
-  PanDragEvent,
-} from "react-native-maps";
-import * as Location from "expo-location";
+import React, { useState, useCallback, useMemo } from "react";
+import {
+  Image,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  GestureResponderEvent,
+} from "react-native";
+import { GoogleMap, OverlayView, useJsApiLoader } from "@react-google-maps/api";
 import { useNavigation } from "expo-router";
 import { INITIAL_REGION } from "../constants";
 import { MarkerData } from "../../context/types";
-import { Colors } from "react-native/Libraries/NewAppScreen";
-import { Icon } from "@rneui/themed";
-import { styled } from "nativewind";
-import tailwind from "twrnc";
 import { useTheme } from "../../context/themeContext";
 import { darkMapStyle, lightMapStyle } from "./mapStyles";
+import tailwind from "twrnc";
 
 interface IMapProps {
   isSatellite: boolean;
   markers: MarkerData[];
-  onMarkerPress: (event: MarkerPressEvent, marker: MarkerData) => void;
-  onMapPress: (event: PanDragEvent) => void;
-  mapRef: any;
+  onMarkerPress: (event: GestureResponderEvent, marker: MarkerData) => void;
+  onMapPress: () => void;
+  setMap: React.Dispatch<React.SetStateAction<google.maps.Map | undefined>>;
 }
 
 export default function MainMap({
@@ -31,42 +27,86 @@ export default function MainMap({
   markers,
   onMarkerPress,
   onMapPress,
-  mapRef,
+  setMap,
 }: IMapProps) {
   const navigation = useNavigation();
-  // State to store the map type
   const { theme } = useTheme();
-  // Effect to update map type when isSatellite prop changes
+  const [mapRef, setMapRef] = useState<google.maps.Map | null>(null);
 
-  return (
-    <MapView
-      customMapStyle={theme.dark ? darkMapStyle : lightMapStyle}
-      ref={mapRef}
-      mapType={isSatellite ? "satellite" : "standard"}
-      onPanDrag={onMapPress}
-      style={[tailwind`w-full h-full `]}
-      provider={PROVIDER_GOOGLE}
-      initialRegion={INITIAL_REGION}
-      showsUserLocation={true}
-      mapPadding={{ top: 50, right: 0, bottom: 0, left: 0 }}
-    >
-      {markers.map((marker: MarkerData, index) => (
-        <Marker
+  const mapStyle = theme.dark ? darkMapStyle : lightMapStyle;
+
+  const INITIAL_CENTER = {
+    lat: INITIAL_REGION.latitude,
+    lng: INITIAL_REGION.longitude,
+  };
+
+  const { isLoaded } = useJsApiLoader({
+    id: "google-map-script",
+    googleMapsApiKey: "AIzaSyBMoaTD_y9c5WudLW4yoYLhpv4CL3HBDEg",
+  });
+
+  const handleLoad = useCallback(
+    (map: google.maps.Map) => {
+      setMap(map);
+      setMapRef(map);
+    },
+    [setMap]
+  );
+
+  const memoizedMarkers = useMemo(
+    () =>
+      markers.map((marker: MarkerData, index) => (
+        <OverlayView
           key={index}
-          coordinate={marker}
-          onPress={(event) => onMarkerPress(event, marker)}
-          description={"This is a marker in React Natve"}
+          position={{ lat: marker.latitude, lng: marker.longitude }}
+          mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
+          getPixelPositionOffset={(width, height) => ({
+            x: -(width / 2),
+            y: -height,
+          })}
         >
-          <View style={tailwind`flex-col items-center justify-center`}>
-            <Image source={require("../../../assets/marker.png")}></Image>
+          <TouchableOpacity
+            style={tailwind`flex-col justify-center items-center`}
+            onPress={(event) => onMarkerPress(event, marker)}
+          >
+            <Image
+              source={require("../../../assets/marker.png")}
+              style={tailwind`aspect-1 h-8`}
+            />
             <Text
-              style={tailwind`font-bold absolute justify-center pb-3 text-center text-white`}
+              style={tailwind`font-bold bottom-3 absolute text-center text-white`}
             >
               {marker.propertyData.price}
             </Text>
-          </View>
-        </Marker>
-      ))}
-    </MapView>
+          </TouchableOpacity>
+        </OverlayView>
+      )),
+    [markers, onMarkerPress]
+  );
+
+  return isLoaded ? (
+    <GoogleMap
+      mapContainerStyle={{ width: "100%", height: "100%" }}
+      options={{
+        styles: mapStyle,
+        mapTypeId: isSatellite ? "satellite" : "roadmap",
+        disableDefaultUI: true, // Disable all default UI
+        mapTypeControl: false, // Hide map type control (satellite/street view)
+        zoomControl: false, // Hide zoom controls
+        fullscreenControl: false, // Hide fullscreen control
+        streetViewControl: false, // Hide street view control
+        draggable: true, // Disable map dragging
+        scrollwheel: true, // Disable scroll to zoom
+        disableDoubleClickZoom: true, // Disable double click to zoom
+      }}
+      zoom={8}
+      onLoad={handleLoad}
+      onDragEnd={onMapPress}
+      center={INITIAL_CENTER}
+    >
+      {memoizedMarkers}
+    </GoogleMap>
+  ) : (
+    <Text>Loading...</Text>
   );
 }

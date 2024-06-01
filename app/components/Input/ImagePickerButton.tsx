@@ -22,7 +22,7 @@ export default function ImagePickerButton({
   selectedImagesSrc,
   setSelectedImagesSrc,
 }: IImagePickerButtonProps) {
-    const { theme } = useTheme();
+  const { theme } = useTheme();
 
   const selectImage = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -47,7 +47,7 @@ export default function ImagePickerButton({
   };
 
   return (
-    <View style={tailwind`w-3.2/12 m-1.5 aspect-square`}>
+    <View style={tailwind`w-50 h-50`}>
       <TouchableOpacity
         onPress={() => {
           selectImage();

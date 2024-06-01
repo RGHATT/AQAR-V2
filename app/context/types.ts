@@ -21,7 +21,7 @@ export interface User {
   phoneNumber: string;
   favorites: string[];
   darkMode: boolean;
-  language:string;
+  language: string;
 }
 
 export interface PropertyData {
@@ -64,8 +64,6 @@ export interface FiltersData {
 export type MarkerData = {
   latitude: number;
   longitude: number;
-  latitudeDelta: number;
-  longitudeDelta: number;
   propertyData: PropertyData;
 };
 

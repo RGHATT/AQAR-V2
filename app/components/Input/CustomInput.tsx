@@ -31,7 +31,7 @@ export default function CustomInput({
 }: ICustomInputProps) {
   const { theme } = useTheme();
   return (
-    <View style={tailwind`m-2 w-10/12 items-center justify-center `}>
+    <View style={tailwind`m-2 w-100 items-center justify-center `}>
       <Text
         style={tailwind`text-[${theme.text}] self-start pb-1 text-lg font-bold	`}
       >

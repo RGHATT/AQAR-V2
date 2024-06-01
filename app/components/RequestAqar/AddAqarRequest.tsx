@@ -109,7 +109,7 @@ export default function AddRequest() {
   }
 
   return (
-    <View>
+    <View style={tailwind`w-full h-full`}>
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
         titleText={i18n.t("your request was submited for admin review")}

@@ -5,12 +5,12 @@ import {
   TouchableOpacity,
   Modal,
   ScrollView,
+  GestureResponderEvent,
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import RadioButton from "../components/Input/RadioButton";
 import tailwind from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
-import MapView, { MarkerPressEvent, PanDragEvent } from "react-native-maps";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import FiltersTab from "../components/Display/FilterTab";
 import { useDispatch, useSelector } from "react-redux";
@@ -52,33 +52,23 @@ export default function HomeScreen({ navigation }: any) {
   });
 
   const [filteredData, setFilteredData] = useState<PropertyData[]>([]);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const allData = useSelector((state: any) => state.admin).data;
   const userData = useSelector((state: any) => state.auth).user as User;
 
-  const [selectedProperty, setSelectedProperty] = useState<PropertyData>({
-    id: "",
-    images: [],
-    category: "",
-    coordinates: { latitude: 0, longitude: 0 }, // Or a default LatLng object
-    governorate: "",
-    municipality: "",
-    district: "",
-    address: "",
-    title: "",
-    price: 0,
-    area: 0,
-    pieces: 0,
-    floors: 0,
-    garage: false,
-    furnished: false,
-    approved: false,
-    pending: false,
-    ownerID: "",
-  });
+  const [selectedProperty, setSelectedProperty] = useState<PropertyData>();
   const [markersData, setMarkersData] = useState<MarkerData[]>();
   const { theme, toggleThemeSave } = useTheme();
-  React.useEffect(() => {
+
+  useEffect(() => {
+    if (selectedProperty)
+      map!.panTo({
+        lat: selectedProperty!.coordinates.latitude,
+        lng: selectedProperty!.coordinates.longitude,
+      });
+  }, [selectedProperty]);
+
+  useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
       // The screen is focused
       setLayoutVisible(false);
@@ -145,23 +135,21 @@ export default function HomeScreen({ navigation }: any) {
     const markers: MarkerData[] = filteredProperties.map((propertyData) => ({
       latitude: propertyData.coordinates.latitude,
       longitude: propertyData.coordinates.longitude,
-      latitudeDelta: 5,
-      longitudeDelta: 5,
       propertyData: propertyData,
     }));
     setMarkersData(markers);
   }, [propertiesData, filters, allData]); // Include dataLoaded in the dependency array
 
-  const onMarkerPress = (event: MarkerPressEvent, marker: MarkerData) => {
-    event.preventDefault(); // Stop the event from propagating to the map
-    event.stopPropagation();
-    setSelectedProperty(marker.propertyData);
-    //mapRef.current?.animateToRegion(marker);
-    openPropertyDetails();
-    // alert(marker.latitude);
+  const onMarkerPress = (event: GestureResponderEvent, marker: MarkerData) => {
+    try {
+      setSelectedProperty(marker.propertyData);
+      openPropertyDetails();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
-  const onMapPress = (event: PanDragEvent) => {
+  const onMapPress = () => {
     closePropertyDetails();
   };
   const openPropertyDetails = () => {
@@ -170,7 +158,7 @@ export default function HomeScreen({ navigation }: any) {
       duration: 500,
       useNativeDriver: false,
     }).start();
-    setIsVisible(true);
+    //setIsVisible(true);
   };
 
   const closePropertyDetails = () => {
@@ -179,7 +167,7 @@ export default function HomeScreen({ navigation }: any) {
       duration: 300,
       useNativeDriver: false,
     }).start();
-    setIsVisible(false);
+    // setIsVisible(false);
   };
 
   const openTab = () => {
@@ -203,8 +191,7 @@ export default function HomeScreen({ navigation }: any) {
   function applyFilters(data: FiltersData) {
     setFilters(data);
   }
-  const mapRef = useRef<MapView | null>(null);
-
+  const [map, setMap] = useState<google.maps.Map>();
   const animateToCurrentLocation = async () => {
     // Request location permission if needed
     const { status } = await Location.requestForegroundPermissionsAsync();
@@ -217,99 +204,90 @@ export default function HomeScreen({ navigation }: any) {
     const location = await Location.getCurrentPositionAsync({});
 
     // Animate the map to the user's location with a smooth transition
-    mapRef.current?.animateToRegion(
-      {
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
-        latitudeDelta: 0.01, // Adjust for desired zoom level
-        longitudeDelta: 0.01, // Adjust for desired zoom level
-      },
-      1000
-    ); // Adjust animation duration in milliseconds (optional)
+    map!.panTo({
+      lat: location.coords.latitude,
+      lng: location.coords.longitude,
+    }); // Adjust animation duration in milliseconds (optional)
   };
 
-  //Make the API call for fetching all markers data and rendring them
   return (
-    <View style={tailwind`flex-1 `}>
+    <View style={tailwind`flex-1`}>
       <MainMap
-        mapRef={mapRef}
+        setMap={setMap}
         isSatellite={isSatalite}
         onMapPress={onMapPress}
         markers={markersData ? markersData : []}
         onMarkerPress={onMarkerPress}
       />
       <View style={tailwind`absolute w-full top-15`}>
-        <RadioButton
-          setSelected={(value) => {
-            const { category, ...restData } = filters;
-            setFilters({ category: value, ...restData });
-          }}
-          selectedOption={filters.category}
-          options={propertyCategories}
-          color={"#4CBB17"}
-        />
+        <View style={tailwind` flex-row justify-center items-center w-full `}>
+          <ScrollView
+            horizontal
+            contentContainerStyle={tailwind` flex-row justify-center items-center`}
+            showsHorizontalScrollIndicator={false}
+            style={tailwind`w-full`}
+          >
+            <RadioButton
+              setSelected={(value) => {
+                const { category, ...restData } = filters;
+                setFilters({ category: value, ...restData });
+              }}
+              selectedOption={filters.category}
+              options={propertyCategories}
+              color={"#4CBB17"}
+            />
+          </ScrollView>
+        </View>
       </View>
       <Animated.View
         style={[
-          tailwind`flex flex-col justify-center items-center absolute bottom-20 w-full h-32`,
+          tailwind`absolute bottom-20 w-full h-32`,
           { bottom: animation },
         ]}
       >
-        <PropertyDetails
-          propertyData={selectedProperty}
-          navigationObj={navigation}
-        />
+        {selectedProperty ? (
+          <PropertyDetails
+            propertyData={selectedProperty}
+            navigationObj={navigation}
+          />
+        ) : null}
       </Animated.View>
       <TouchableOpacity
-        onPress={() => {
-          if (!filtersIsOpen) openTab();
-          else {
-            closeTab();
-          }
-        }}
+        onPress={() => (filtersIsOpen ? closeTab() : openTab())}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.3 bg-[${theme.background}] rounded-lg w-10 h-10`}
+        style={tailwind`absolute left-10.3/12 top-2.3 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <FontAwesome name="sliders" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
-        onPress={() => {
-          setLayoutVisible(true);
-        }}
+        onPress={() => setLayoutVisible(true)}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-64 bg-[${theme.background}]  rounded-lg w-10 h-10`}
+        style={tailwind`absolute left-10.3/12 bottom-64 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <Icon type="ionicon" name="menu" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
-        onPress={() => {
-          setIsSatalite(!isSatalite);
-        }}
+        onPress={() => setIsSatalite(!isSatalite)}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-50 bg-[${theme.background}]  rounded-lg w-10 h-10`}
+        style={tailwind`absolute left-10.3/12 bottom-50 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <Icon name="layers" type="ionicon" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
-        onPress={async () => {
-          await animateToCurrentLocation();
-        }}
+        onPress={animateToCurrentLocation}
         activeOpacity={0.9}
-        style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-36 bg-[${theme.background}]  rounded-lg w-10 h-10`}
+        style={tailwind`absolute left-10.3/12 bottom-36 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <FontAwesome name="location-arrow" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
-
       <Modal
-        style={tailwind`flex-col w-full h-full bg-[${theme.background}]`}
+        style={tailwind`w-full h-full bg-[${theme.background}]`}
         visible={layoutVisible}
       >
         <View style={tailwind`h-1/12 bg-[${theme.background}]`}>
-          <View style={tailwind`ml-6 mt-4 flex-row items-center `}>
+          <View style={tailwind`ml-6 mt-4 flex-row items-center`}>
             <TouchableOpacity
-              onPress={() => {
-                setLayoutVisible(false);
-              }}
+              onPress={() => setLayoutVisible(false)}
               style={tailwind``}
             >
               <Icon
@@ -324,36 +302,29 @@ export default function HomeScreen({ navigation }: any) {
             </Text>
           </View>
           <TouchableOpacity
-            onPress={() => {
-              if (!filtersIsOpen) openTab();
-              else {
-                closeTab();
-              }
-            }}
+            onPress={() => (filtersIsOpen ? closeTab() : openTab())}
             activeOpacity={0.9}
-            style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.7 bg-[${theme.primary}] rounded-lg w-10 h-10`}
+            style={tailwind`absolute left-10.3/12 top-2.7 bg-[${theme.primary}] rounded-lg w-10 h-10 flex items-center justify-center`}
           >
             <FontAwesome name="sliders" size={25} color={theme.iconPrimary} />
           </TouchableOpacity>
         </View>
         <View style={tailwind`h-11/12 bg-[${theme.background}]`}>
           <ScrollView>
-            {filteredData !== null &&
-              filteredData.map((data, index) => (
-                <View key={index} style={tailwind`flex-1`}>
-                  <View style={tailwind`my-4`}>
-                    <PropertyDetails
-                      propertyData={data}
-                      navigationObj={navigation}
-                    />
-                  </View>
-                </View>
-              ))}
+            {filteredData.map((data, index) => (
+              <View key={index} style={tailwind`flex-1 my-4`}>
+                <PropertyDetails
+                  setIsVisible={setLayoutVisible}
+                  propertyData={data}
+                  navigationObj={navigation}
+                />
+              </View>
+            ))}
           </ScrollView>
         </View>
         <FiltersTab
           filtersData={filters}
-          setFiltersData={(data: FiltersData) => applyFilters(data)}
+          setFiltersData={applyFilters}
           isOpen={filtersIsOpen}
           setIsOpen={setfiltersIsOpen}
           translateY={translateY}
@@ -362,7 +333,7 @@ export default function HomeScreen({ navigation }: any) {
 
       <FiltersTab
         filtersData={filters}
-        setFiltersData={(data: FiltersData) => applyFilters(data)}
+        setFiltersData={applyFilters}
         isOpen={filtersIsOpen}
         setIsOpen={setfiltersIsOpen}
         translateY={translateY}

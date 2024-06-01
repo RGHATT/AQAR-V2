@@ -1,5 +1,5 @@
 import { View, Text, Image, TouchableOpacity, Linking } from "react-native";
-import React from "react";
+import React, { useState } from "react";
 import tailwind from "twrnc";
 import { Icon } from "@rneui/base";
 import { useSelector } from "react-redux";
@@ -16,16 +16,18 @@ export default function PosterProfile({
   navigation,
   userData,
 }: IposterProfileProps) {
+  const [showPhoneNumber, setShowPhoneNumber] = useState(false);
   const { theme } = useTheme();
   function handleCallOwner() {
     if (userData == undefined) return;
-    const phoneUrl = `tel:${userData.phoneNumber}`;
-    Linking.openURL(phoneUrl);
+    setShowPhoneNumber(true);
+    //const phoneUrl = `tel:${userData.phoneNumber}`;
+    //Linking.openURL(phoneUrl);
   }
 
   function handleMessageOwner() {
     if (userData == undefined) return;
-    const whatsappUrl = `whatsapp://send?phone=+216${userData.phoneNumber}`;
+    const whatsappUrl = `https://wa.me/+216${userData.phoneNumber}`;
     Linking.openURL(whatsappUrl);
   }
   if (userData == undefined) return;
@@ -65,15 +67,19 @@ export default function PosterProfile({
         style={tailwind`flex-row items-center ml-auto mr-4 h-full justify-center  w-3/12`}
       >
         <View style={tailwind`flex flex-row items-center justify-center mx-2`}>
-          <TouchableOpacity
-            onPress={() => {
-              handleCallOwner();
-            }}
-            activeOpacity={0.9}
-            style={tailwind`flex justify-center `}
-          >
-            <Icon size={25} name="call" type="ionicon" color="#4CBB17" />
-          </TouchableOpacity>
+          {showPhoneNumber ? (
+            <Text style={tailwind`font-bold`}>{userData.phoneNumber}</Text>
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                handleCallOwner();
+              }}
+              activeOpacity={0.9}
+              style={tailwind`flex justify-center `}
+            >
+              <Icon size={25} name="call" type="ionicon" color="#4CBB17" />
+            </TouchableOpacity>
+          )}
         </View>
         <View style={tailwind`flex flex-row items-center justify-center ml-2`}>
           <TouchableOpacity

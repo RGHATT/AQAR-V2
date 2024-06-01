@@ -22,7 +22,6 @@ const Tab = createBottomTabNavigator();
 export default function TabNavigator() {
   const userData = useSelector((state: any) => state.auth).user as User;
 
-  // Update colorScheme state when theme changes
   const { theme } = useTheme();
   const adminName = "admin";
   const homeName = "home";
@@ -82,7 +81,7 @@ export default function TabNavigator() {
           );
         },
         tabBarLabelStyle: {
-          paddingBottom: 10,
+          paddingBottom: 0,
           fontSize: 10,
           fontWeight: "bold",
           color: `${theme.dark ? theme.text : "#808080"}`,

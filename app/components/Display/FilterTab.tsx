@@ -13,7 +13,7 @@ import CustomRangeSlider from "../Input/CustomRangeSlider";
 import CustomToggle from "../Input/CustomToggle";
 import FiltersToggle from "../Input/FiltersToggle";
 import { FiltersData } from "../../context/types";
-import  SelectList  from "../react-native-dropdown-select-list/components/SelectList";
+import SelectList from "../react-native-dropdown-select-list/components/SelectList";
 import { useTheme } from "../../context/themeContext";
 import i18n from "../../i18n/I18n";
 
@@ -69,30 +69,42 @@ export default function FiltersTab({
       ]}
     >
       <View
-        style={tailwind`flex-col items-center w-90 h-150 rounded-3xl bg-[${theme.background}]`}
+        style={tailwind`flex justify-center w-10/12 h-150 rounded-3xl bg-[${theme.background}]`}
       >
-        <View
-          style={tailwind`w-1.5/12 my-2 h-0.5 rounded-full bg-slate-300`}
-        ></View>
+        <View style={tailwind`flex items-center w-full`}>
+          <View
+            style={tailwind`w-1.5/12 my-2 h-0.5 rounded-full bg-slate-300`}
+          ></View>
+        </View>
+
         <View
           style={tailwind`absolute top--2 w-12/12 my-2 h-14 rounded-full`}
           {...panResponder.panHandlers}
         ></View>
-        <ScrollView contentContainerStyle={tailwind`flex-col items-center `}>
+        <ScrollView
+          contentContainerStyle={tailwind`w-full flex-col items-center justify-center `}
+        >
           <Text style={tailwind`text-[${theme.text}] mt-1 font-bold text-xl`}>
             {i18n.t("filters")}
           </Text>
           <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
-          <View style={tailwind`h-15`}>
-            <RadioButton
-              selectedOption={filtersData.category}
-              setSelected={(value) => {
-                const { category, ...restData } = filtersData;
-                setFiltersData({ category: value, ...restData });
-              }}
-              options={propertyCategories}
-              color={"#4CBB17"}
-            />
+          <View style={tailwind`flex w-full h-15`}>
+            <ScrollView
+              horizontal
+              contentContainerStyle={tailwind` flex-row justify-center items-center`}
+              showsHorizontalScrollIndicator={false}
+              style={tailwind`w-full`}
+            >
+              <RadioButton
+                selectedOption={filtersData.category}
+                setSelected={(value) => {
+                  const { category, ...restData } = filtersData;
+                  setFiltersData({ category: value, ...restData });
+                }}
+                options={propertyCategories}
+                color={"#4CBB17"}
+              />
+            </ScrollView>
           </View>
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
@@ -104,7 +116,7 @@ export default function FiltersTab({
                 {i18n.t("governorate")}
               </Text>
             ) : (
-              ""
+              <></>
             )}
             <View style={tailwind` w-35`}>
               <SelectList
@@ -130,7 +142,7 @@ export default function FiltersTab({
                 {i18n.t("governorate")}
               </Text>
             ) : (
-              ""
+              <></>
             )}
           </View>
           <View
@@ -143,7 +155,7 @@ export default function FiltersTab({
                 {i18n.t("municipality")}
               </Text>
             ) : (
-              ""
+              <></>
             )}
             <View style={tailwind` w-35`}>
               <SelectList
@@ -170,7 +182,7 @@ export default function FiltersTab({
                 {i18n.t("municipality")}
               </Text>
             ) : (
-              ""
+              <></>
             )}
           </View>
           <View
@@ -183,7 +195,7 @@ export default function FiltersTab({
                 {i18n.t("district")}
               </Text>
             ) : (
-              ""
+              <></>
             )}
             <View style={tailwind` w-35`}>
               <SelectList
@@ -210,7 +222,7 @@ export default function FiltersTab({
                 {i18n.t("district")}
               </Text>
             ) : (
-              ""
+              <></>
             )}
           </View>
           <CustomRangeSlider
