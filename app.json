@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Aqarat",
-    "slug": "Aqarat",
+    "name": "Aqar",
+    "slug": "Aqar",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -12,8 +12,9 @@
       "backgroundColor": "#ffffff"
     },
     "plugins": [
-      ["@react-native-google-signin/google-signin"],
-
+      [
+        "@react-native-google-signin/google-signin"
+      ],
       "expo-localization",
       [
         "expo-image-picker",
@@ -31,7 +32,9 @@
       ],
       "expo-router"
     ],
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "googleServicesFile": "./GoogleService-Info.plist",
       "userInterfaceStyle": "automatic",
@@ -60,10 +63,13 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "aqarat",
+    "scheme": "aqar",
     "extra": {
+      "router": {
+        "origin": false
+      },
       "eas": {
-        "projectId": "a7a248db-2f91-4313-9a87-3dd75cd006f0"
+        "projectId": "4f3ef013-fd71-475b-8cd8-158ea307be33"
       }
     }
   }

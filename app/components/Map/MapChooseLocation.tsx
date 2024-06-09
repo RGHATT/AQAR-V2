@@ -108,7 +108,7 @@ export default function MapChooseLocation({
         <View
           style={tailwind`absolute flex-row items-center justify-center left-1/12  top-2 w-10/12 h-1/12 rounded-full bg-[${theme.background}]`}
         >
-          <Text style={tailwind`font-bold text-lg text-[${theme.text}]`}>
+          <Text style={tailwind`font-bold text-lg`}>
             {i18n.t("please pick a location on the map")}
           </Text>
         </View>

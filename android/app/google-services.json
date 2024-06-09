@@ -14,27 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "204853505855-1ee1tpppml1jf2ab2r7fbpdaa5dbfqnv.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.immobilier.aqarat",
-            "certificate_hash": "4ad3ff64c89deac976460f236d0efc1af0bea21b"
-          }
-        },
-        {
-          "client_id": "204853505855-lhebb9rpqr0ocue1iqsre60qm6g5rulm.apps.googleusercontent.com",
+          "client_id": "204853505855-eao9v86ccv8gvq7msash9eflv7r0l3l2.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.immobilier.aqarat",
             "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "204853505855-lv4v6v2ofrn7hnksknelfhus3e5jhj43.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.immobilier.aqarat",
-            "certificate_hash": "8f9d6145a46e8bb1d3c7103e3ff12ddda72673e7"
           }
         },
         {
@@ -53,13 +37,6 @@
             {
               "client_id": "204853505855-an0s9621l5p61rmu217g99n9goni079s.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "204853505855-c163qpj52ad49e43geclt1391809nibb.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.immobilier.aqarat"
-              }
             }
           ]
         }
