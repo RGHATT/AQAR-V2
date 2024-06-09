@@ -2799,10 +2799,12 @@ export const districtData: any = {
 };
 
 export const propertyCategories = [
-  { label: "apartments", value: "Apartment" },
-  { label: "buildings", value: "Building" },
-  { label: "chalets", value: "Chalet" },
-  { label: "villas", value: "Villa" },
-  { label: "shops", value: "Shop" },
-  { label: "workspaces", value: "Workspace" },
+  { label: "apartments for sell", value: "Apartments For Sell" },
+  { label: "apartments for rent", value: "Apartments For Rent" },
+  { label: "lands for sell", value: "Lands For Sell" },
+  { label: "lands for rent", value: "Lands For Rent" },
+  { label: "villas for sell", value: "Villas For Sell" },
+  { label: "villas for rent", value: "Villas For Sell" },
+  { label: "commercial offers", value: "Commercial Offers" },
+  { label: "agro-industrial offers", value: "Agro-Industrial Offers" },
 ];

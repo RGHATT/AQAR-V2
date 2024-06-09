@@ -67,9 +67,9 @@ export default function MapChooseLocation({
       </View>
       {markerPosition == null ? (
         <View
-          style={tailwind`absolute flex-row items-center justify-center left-1/12  top-2 w-10/12 h-1/12 rounded-full bg-white`}
+          style={tailwind`absolute flex-row items-center justify-center left-1/12  top-2 w-10/12 h-1/12 rounded-full bg-[${theme.background}]`}
         >
-          <Text style={tailwind`font-bold text-lg`}>
+          <Text style={tailwind`text-[${theme.text}] font-bold text-lg`}>
             {i18n.t("please pick a location on the map")}
           </Text>
         </View>
@@ -78,7 +78,7 @@ export default function MapChooseLocation({
       )}
 
       <View
-        style={tailwind`absolute flex-row items-center justify-center rounded-full bottom-2 w-full h-1/12 bg-white`}
+        style={tailwind`absolute flex-row items-center justify-center rounded-full bottom-2 w-full h-1/12 bg-[${theme.background}]`}
       >
         <TouchableOpacity
           activeOpacity={0.6}

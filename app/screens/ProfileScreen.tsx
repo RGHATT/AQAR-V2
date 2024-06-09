@@ -44,13 +44,14 @@ const ProfileScreen = ({ navigation }: any) => {
   const [updateInfoLoading, setUpdateInfoLoading] = useState(false);
   const [updateInfoError, setUpdateInfoError] = useState("");
   const [alertVisible, setAlertVisible] = useState(false);
+  const [phoneUpdatedVisible, setPhoneUpdatedVisible] = useState(false);
+
   const userData = useSelector((state: any) => state.auth).user as User;
   const { theme, setTheme, toggleThemeSave } = useTheme();
 
   const [lang, changeLang] = useState("en");
 
   function handleLogout() {
-  
     setLogoutConfVisible(false);
     dispatch(logout());
 
@@ -80,6 +81,7 @@ const ProfileScreen = ({ navigation }: any) => {
     );
     setUpdateInfoLoading(false);
     setChangeNumberVisible(false);
+    setPhoneUpdatedVisible(true);
   }
 
   async function handleChangeUserName() {
@@ -180,6 +182,15 @@ const ProfileScreen = ({ navigation }: any) => {
         )}
         modalVisible={alertVisible}
       />
+      <AlertModal
+        OnSubmit={() => setPhoneUpdatedVisible(false)}
+        titleText={
+          i18n.t("Your phone was updated successfully to") +
+          " " +
+          userData.phoneNumber
+        }
+        modalVisible={phoneUpdatedVisible}
+      />
 
       <ChangeInfo
         onlyNumbersInput={true}
@@ -245,6 +256,13 @@ const ProfileScreen = ({ navigation }: any) => {
 
         <Text style={tailwind`my-2 font-bold text-2xl text-[${theme.text}]`}>
           {userData !== null ? titleCase(userData.displayName) : ""}
+        </Text>
+
+        <Text style={tailwind`my-1 font-bold text-sm text-[${theme.text}]`}>
+          {userData !== null ? userData.email : ""}
+        </Text>
+        <Text style={tailwind`my-1 font-bold text-sm text-[${theme.text}]`}>
+          {userData !== null ? userData.phoneNumber : ""}
         </Text>
       </View>
       <View style={tailwind`w-11/12 h-0.5 rounded-full bg-slate-200`}></View>

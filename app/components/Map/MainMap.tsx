@@ -59,11 +59,20 @@ export default function MainMap({
         >
           <View style={tailwind`flex-col items-center justify-center`}>
             <Image source={require("../../../assets/marker.png")}></Image>
-            <Text
-              style={tailwind`font-bold absolute justify-center pb-3 text-center text-white`}
+            <View
+              style={tailwind`flex-row items-center pb-3 justify-center absolute`}
             >
-              {marker.propertyData.price}
-            </Text>
+              <Text
+                style={tailwind`text-sm font-bold  justify-center  text-center text-white`}
+              >
+                {marker.propertyData.price}
+              </Text>
+              <Text
+                style={tailwind`text-xs font-bold  justify-center  text-center text-white`}
+              >
+                {" TND"}
+              </Text>
+            </View>
           </View>
         </Marker>
       ))}

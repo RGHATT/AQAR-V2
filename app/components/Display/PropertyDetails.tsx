@@ -157,9 +157,9 @@ export default function PropertyDetails({
                 />
               </TouchableOpacity>
               <Text
-                style={tailwind`font-bold text-[${theme.text}] mt-1 text-lg`}
+                style={tailwind`font-bold text-[${theme.text}] mt-1 text-sm`}
               >
-                {"$" + propertyData.price}
+                {propertyData.price + " TND"}
               </Text>
             </View>
           </View>

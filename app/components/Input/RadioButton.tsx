@@ -22,8 +22,6 @@ const RadioButton = ({
   options,
   color,
 }: IRadioButtonProps) => {
-
-  
   return (
     <View style={tailwind`flex-1 my-2 items-center justify-center`}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -40,7 +38,7 @@ const RadioButton = ({
                shadow
                shadow-black	
               rounded-xl
-              aspect-4/1.5 w-20
+              h-8 w-37
               justify-center items-center
               ${
                 option.value === selectedOption
