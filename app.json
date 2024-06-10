@@ -12,9 +12,7 @@
       "backgroundColor": "#ffffff"
     },
     "plugins": [
-      [
-        "@react-native-google-signin/google-signin"
-      ],
+      ["@react-native-google-signin/google-signin"],
       "expo-localization",
       [
         "expo-image-picker",
@@ -30,11 +28,10 @@
           "isAccessMediaLocationEnabled": true
         }
       ],
-      "expo-router"
+      "expo-router",
+      "expo-font"
     ],
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "googleServicesFile": "./GoogleService-Info.plist",
       "userInterfaceStyle": "automatic",
@@ -61,6 +58,11 @@
       ]
     },
     "web": {
+      "build": {
+        "babel": {
+          "include": ["@rneui/themed", "@rneui/base"]
+        }
+      },
       "favicon": "./assets/favicon.png"
     },
     "scheme": "aqar",

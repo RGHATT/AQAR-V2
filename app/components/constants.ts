@@ -2804,7 +2804,7 @@ export const propertyCategories = [
   { label: "lands for sell", value: "Lands For Sell" },
   { label: "lands for rent", value: "Lands For Rent" },
   { label: "villas for sell", value: "Villas For Sell" },
-  { label: "villas for rent", value: "Villas For Sell" },
+  { label: "villas for rent", value: "Villas For Rent" },
   { label: "commercial offers", value: "Commercial Offers" },
   { label: "agro-industrial offers", value: "Agro-Industrial Offers" },
 ];
