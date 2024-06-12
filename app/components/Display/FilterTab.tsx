@@ -89,22 +89,15 @@ export default function FiltersTab({
           </Text>
           <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
           <View style={tailwind`flex w-full h-15`}>
-            <ScrollView
-              horizontal
-              contentContainerStyle={tailwind` flex-row justify-center items-center`}
-              showsHorizontalScrollIndicator={false}
-              style={tailwind`w-full`}
-            >
-              <RadioButton
-                selectedOption={filtersData.category}
-                setSelected={(value) => {
-                  const { category, ...restData } = filtersData;
-                  setFiltersData({ category: value, ...restData });
-                }}
-                options={propertyCategories}
-                color={"#4CBB17"}
-              />
-            </ScrollView>
+            <RadioButton
+              selectedOption={filtersData.category}
+              setSelected={(value) => {
+                const { category, ...restData } = filtersData;
+                setFiltersData({ category: value, ...restData });
+              }}
+              options={propertyCategories}
+              color={"#4CBB17"}
+            />
           </View>
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}

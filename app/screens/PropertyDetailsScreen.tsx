@@ -363,15 +363,15 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
                 }}
                 zoom={10}
                 center={{
-                  lat: propertyData.coordinates.lat(),
-                  lng: propertyData.coordinates.lng(),
+                  lat: propertyData.coordinates.latitude,
+                  lng: propertyData.coordinates.longitude,
                 }}
               >
                 <OverlayView
                   key={0}
                   position={{
-                    lat: propertyData.coordinates.lat(),
-                    lng: propertyData.coordinates.lng(),
+                    lat: propertyData.coordinates.latitude,
+                    lng: propertyData.coordinates.longitude,
                   }}
                   mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
                   getPixelPositionOffset={(width, height) => ({

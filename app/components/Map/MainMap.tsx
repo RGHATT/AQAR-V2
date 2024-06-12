@@ -66,6 +66,7 @@ export default function MainMap({
           })}
         >
           <TouchableOpacity
+            activeOpacity={0.9}
             style={tailwind`flex-col justify-center items-center`}
             onPress={(event) => onMarkerPress(event, marker)}
           >
@@ -74,9 +75,9 @@ export default function MainMap({
               style={tailwind`aspect-1 h-8`}
             />
             <Text
-              style={tailwind`font-bold bottom-3 absolute text-center text-white`}
+              style={tailwind`text-[11px] text-nowrap w-22 font-bold bottom-3.5 absolute text-center text-white`}
             >
-              {marker.propertyData.price}
+              {marker.propertyData.price + " TND"}
             </Text>
           </TouchableOpacity>
         </OverlayView>

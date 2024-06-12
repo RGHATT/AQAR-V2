@@ -224,22 +224,16 @@ const AddAqarScreen = () => {
             <Text style={tailwind`text-[${theme.text}] font-bold text-xl`}>
               {i18n.t("select category") + ":"}
             </Text>
-            <ScrollView
-              horizontal
-              contentContainerStyle={tailwind` flex-row justify-center items-center`}
-              showsHorizontalScrollIndicator={false}
-              style={tailwind``}
-            >
-              <RadioButton
-                selectedOption={data.category}
-                setSelected={(val) => {
-                  const { category, ...restData } = data;
-                  setData({ category: val, ...restData });
-                }}
-                options={propertyCategories}
-                color={"#4CBB17"}
-              />
-            </ScrollView>
+
+            <RadioButton
+              selectedOption={data.category}
+              setSelected={(val) => {
+                const { category, ...restData } = data;
+                setData({ category: val, ...restData });
+              }}
+              options={propertyCategories}
+              color={"#4CBB17"}
+            />
           </View>
 
           <View

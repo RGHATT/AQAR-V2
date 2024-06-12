@@ -1,7 +1,5 @@
 import * as React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Icon } from "@rneui/themed";
-
 // Screens
 import HomeScreen from "../screens/HomeScreen";
 import AddAqarScreen from "../screens/AddAqarScreen";
@@ -14,6 +12,7 @@ import { User } from "../context/types";
 import tailwind, { useAppColorScheme } from "twrnc";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
+import Icon from "react-native-vector-icons/Ionicons";
 
 //Screen names
 
@@ -74,7 +73,6 @@ export default function TabNavigator() {
           return (
             <Icon
               name={iconName}
-              type={iconType}
               size={size}
               color={theme.iconPrimary}
             />

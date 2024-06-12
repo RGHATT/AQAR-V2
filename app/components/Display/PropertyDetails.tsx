@@ -95,7 +95,7 @@ export default function PropertyDetails({
           }}
         />
       </View>
-      <View style={tailwind`flex-col w-8.5/12 h-full mt-6 justify-center `}>
+      <View style={tailwind`flex-col w-8.5/12 h-full mt-2 justify-center `}>
         <View style={tailwind`flex flex-row  justify-start items-start`}>
           <View
             style={tailwind`flex flex-col w-8/12 justify-start items-start`}
@@ -148,27 +148,8 @@ export default function PropertyDetails({
                 </Text>
               </View>
             </View>
-            <View style={tailwind` flex flex-col  justify-start items-center`}>
-              <TouchableOpacity
-                onPress={() => handleFavoritesClick()}
-                activeOpacity={0.8}
-                style={tailwind`flex justify-center  bg-[${theme.background}] rounded-full w-10 h-10 `}
-              >
-                <Icon
-                  size={30}
-                  name={isFavorited ? "heart" : "heart-outline"}
-                  type="ionicon"
-                  color="#4CBB17"
-                />
-              </TouchableOpacity>
-              <Text
-                style={tailwind`font-bold text-[${theme.text}] mt-1 text-sm`}
-              >
-                {propertyData.price + " TND"}
-              </Text>
-            </View>
           </View>
-          <View style={tailwind`flex flex-col  items-center`}>
+          <View style={tailwind` flex flex-col  justify-start items-center`}>
             <TouchableOpacity
               onPress={() => handleFavoritesClick()}
               activeOpacity={0.8}
@@ -181,8 +162,10 @@ export default function PropertyDetails({
                 color="#4CBB17"
               />
             </TouchableOpacity>
-            <Text style={tailwind`font-bold text-[${theme.text}] mt-1 text-lg`}>
-              {"$" + propertyData.price}
+            <Text
+              style={tailwind`font-bold text-[${theme.text}] mt-1 text-base`}
+            >
+              {propertyData.price + " TND"}
             </Text>
           </View>
         </View>

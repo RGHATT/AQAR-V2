@@ -129,7 +129,7 @@ export default function LoginScreen({ navigation }: any) {
               source={require("../../assets/loginLogo.png")}
             />
           </View>
-          <View style={tailwind`flex-col items-center w-full`}>
+          <View style={tailwind`flex-col items-center w-full pb-5`}>
             <CustomInput
               secureTextEntry={false}
               keyboardType="default"

@@ -8,6 +8,7 @@ import MainContainer from "./app/index";
 import * as React from "react";
 import i18n from "./app/i18n/I18n";
 import { ActivityIndicator, View } from "react-native";
+
 export default function App() {
   const linking = {
     prefixes: [prefix],

@@ -109,16 +109,14 @@ export default function AddRequest() {
   }
 
   return (
-    <View style={tailwind`w-full h-full`}>
+    <View style={tailwind`bg-[${theme.background}] w-full h-full`}>
       <AlertModal
         OnSubmit={() => setAlertVisible(false)}
         titleText={i18n.t("your request was submited for admin review")}
         modalVisible={alertVisible}
       />
       <ScrollView>
-        <View
-          style={tailwind`flex-1 flex-col w-full items-center  bg-[${theme.background}] `}
-        >
+        <View style={tailwind`flex-1 flex-col w-full items-center `}>
           <View style={tailwind`px-3 my-2 w-full`}>
             <Text style={tailwind`font-bold text-[${theme.text}] text-xl`}>
               {i18n.t("select category") + ":"}
@@ -330,7 +328,7 @@ export default function AddRequest() {
                 {errorMessage}
               </Text>
             )}
-            <View style={tailwind`flex items-center w-full mb-5`}>
+            <View style={tailwind`flex items-center w-full pb-10`}>
               <CustomButton
                 disabled={isLoading}
                 title={i18n.t("add request")}

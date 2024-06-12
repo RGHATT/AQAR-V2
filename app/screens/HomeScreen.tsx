@@ -219,25 +219,17 @@ export default function HomeScreen({ navigation }: any) {
         markers={markersData ? markersData : []}
         onMarkerPress={onMarkerPress}
       />
-      <View style={tailwind`absolute w-full top-15`}>
-        <View style={tailwind` flex-row justify-center items-center w-full `}>
-          <ScrollView
-            horizontal
-            contentContainerStyle={tailwind` flex-row justify-center items-center`}
-            showsHorizontalScrollIndicator={false}
-            style={tailwind`w-full`}
-          >
-            <RadioButton
-              setSelected={(value) => {
-                const { category, ...restData } = filters;
-                setFilters({ category: value, ...restData });
-              }}
-              selectedOption={filters.category}
-              options={propertyCategories}
-              color={"#4CBB17"}
-            />
-          </ScrollView>
-        </View>
+      <View style={tailwind`absolute w-full flex items-center top-15`}>
+  
+          <RadioButton
+            setSelected={(value) => {
+              const { category, ...restData } = filters;
+              setFilters({ category: value, ...restData });
+            }}
+            selectedOption={filters.category}
+            options={propertyCategories}
+            color={"#4CBB17"}
+          />
       </View>
       <Animated.View
         style={[
@@ -255,28 +247,28 @@ export default function HomeScreen({ navigation }: any) {
       <TouchableOpacity
         onPress={() => (filtersIsOpen ? closeTab() : openTab())}
         activeOpacity={0.9}
-        style={tailwind`absolute left-10.3/12 top-2.3 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
+        style={tailwind`absolute left-10.6/12 top-2.3 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <FontAwesome name="sliders" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
         onPress={() => setLayoutVisible(true)}
         activeOpacity={0.9}
-        style={tailwind`absolute left-10.3/12 bottom-64 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
+        style={tailwind`absolute left-10.6/12 bottom-64 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <Icon type="ionicon" name="menu" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
         onPress={() => setIsSatalite(!isSatalite)}
         activeOpacity={0.9}
-        style={tailwind`absolute left-10.3/12 bottom-50 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
+        style={tailwind`absolute left-10.6/12 bottom-50 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <Icon name="layers" type="ionicon" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
         onPress={animateToCurrentLocation}
         activeOpacity={0.9}
-        style={tailwind`absolute left-10.3/12 bottom-36 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
+        style={tailwind`absolute left-10.6/12 bottom-36 bg-[${theme.background}] rounded-lg w-10 h-10 flex items-center justify-center`}
       >
         <FontAwesome name="location-arrow" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
