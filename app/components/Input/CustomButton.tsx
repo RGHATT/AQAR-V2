@@ -21,7 +21,7 @@ export default function CustomButton({
   disabled,
 }: ICustomButtonProps) {
   return (
-    <View style={tailwind`w-100 mt-3`}>
+    <View style={tailwind`w-10/12 max-w-100 mt-3`}>
       <TouchableOpacity
         disabled={disabled}
         activeOpacity={0.9}

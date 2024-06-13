@@ -122,15 +122,18 @@ export default function AddRequest() {
               {i18n.t("select category") + ":"}
             </Text>
           </View>
-          <RadioButton
-            setSelected={(value) => {
-              const { category, ...restData } = data;
-              setData({ category: value, ...restData });
-            }}
-            selectedOption={data.category}
-            options={propertyCategories}
-            color={"#4CBB17"}
-          />
+          <View style={tailwind`flex w-full h-15`}>
+            <RadioButton
+              setSelected={(value) => {
+                const { category, ...restData } = data;
+                setData({ category: value, ...restData });
+              }}
+              selectedOption={data.category}
+              options={propertyCategories}
+              color={"#4CBB17"}
+            />
+          </View>
+
           <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >

@@ -165,12 +165,8 @@ const AddAqarScreen = () => {
         modalVisible={chooseLocationVisible}
       />
       <ScrollView>
-        <View
-          style={tailwind`flex-1 flex-col w-full items-center  bg-[${theme.background}] `}
-        >
-          <View
-            style={tailwind`flex-1 flex-row justify-around mt-8 flex-wrap w-full bg-[${theme.background}]`}
-          >
+        <View style={tailwind`flex-1 flex-col w-full items-center `}>
+          <View style={tailwind`flex-row justify-center mt-8 flex-wrap w-full`}>
             <ImagePickerButton
               index={0}
               selectedImagesSrc={data.images}

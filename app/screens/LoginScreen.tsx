@@ -103,6 +103,8 @@ export default function LoginScreen({ navigation }: any) {
         setIsLoading(false);
         console.log(e);
       }
+    } else {
+      setIsLoading(false);
     }
   }, [googleResponse]);
 
@@ -125,7 +127,7 @@ export default function LoginScreen({ navigation }: any) {
         >
           <View style={tailwind`flex-col mt-5 items-center justify-center `}>
             <Image
-              style={tailwind`aspect-1 w-100 h-full`}
+              style={tailwind`aspect-1 w-85 h-full`}
               source={require("../../assets/loginLogo.png")}
             />
           </View>

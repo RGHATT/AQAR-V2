@@ -47,7 +47,7 @@ export default function ImagePickerButton({
   };
 
   return (
-    <View style={tailwind`w-50 h-50`}>
+    <View style={tailwind`m-2 w-40 h-40`}>
       <TouchableOpacity
         onPress={() => {
           selectImage();

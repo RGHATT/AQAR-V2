@@ -65,7 +65,7 @@
       },
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "aqar",
+    "scheme": "Aqar",
     "extra": {
       "router": {
         "origin": false
@@ -73,6 +73,7 @@
       "eas": {
         "projectId": "4f3ef013-fd71-475b-8cd8-158ea307be33"
       }
+      
     }
   }
 }
