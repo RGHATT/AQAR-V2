@@ -68,7 +68,9 @@ export default function PosterProfile({
       >
         <View style={tailwind`flex flex-row items-center justify-center mx-2`}>
           {showPhoneNumber ? (
-            <Text style={tailwind`font-bold`}>{userData.phoneNumber}</Text>
+            <Text style={tailwind`text-[${theme.text}] font-bold`}>
+              {userData.phoneNumber}
+            </Text>
           ) : (
             <TouchableOpacity
               onPress={() => {

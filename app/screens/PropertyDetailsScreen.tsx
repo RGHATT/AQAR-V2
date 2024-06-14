@@ -350,13 +350,15 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               <GoogleMap
                 mapContainerStyle={{ width: "100%", height: "100%" }}
                 options={{
+                  minZoom: 10,
+
                   disableDefaultUI: true, // Disable all default UI
                   mapTypeControl: false, // Hide map type control (satellite/street view)
                   zoomControl: false, // Hide zoom controls
                   fullscreenControl: false, // Hide fullscreen control
                   streetViewControl: false, // Hide street view control
                   draggable: true, // Disable map dragging
-                  scrollwheel: true, // Disable scroll to zoom
+                  scrollwheel: false, // Disable scroll to zoom
                   disableDoubleClickZoom: true, // Disable double click to zoom
                   styles: mapStyle,
                   mapTypeId: "roadmap",

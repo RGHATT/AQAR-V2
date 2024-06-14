@@ -89,6 +89,7 @@ export default function MainMap({
     <GoogleMap
       mapContainerStyle={{ width: "100%", height: "100%" }}
       options={{
+        minZoom: 6,
         styles: mapStyle,
         mapTypeId: isSatellite ? "satellite" : "roadmap",
         disableDefaultUI: true, // Disable all default UI
