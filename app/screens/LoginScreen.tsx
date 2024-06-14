@@ -97,6 +97,7 @@ export default function LoginScreen({ navigation }: any) {
         googleSignIn(
           idToken,
           () => {
+            setIsLoading(false);
             navigation.navigate("TabNavigator");
           },
           (error) => {
