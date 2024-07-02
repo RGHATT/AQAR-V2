@@ -38,11 +38,17 @@ export default function ImagePickerButton({
     });
 
     if (result.assets != undefined) {
-      let uris: string[] = [];
-      for (const asset of result.assets) {
-        uris.push(asset.uri);
+      const newUris = result.assets.map((asset) => asset.uri);
+
+      // Combine old and new URIs
+      let combinedUris = [...selectedImagesSrc, ...newUris];
+
+      // Ensure the length does not exceed the limit
+      if (combinedUris.length > 6) {
+        combinedUris = combinedUris.slice(-6); // Keep the last 6 items
       }
-      setSelectedImagesSrc(uris);
+
+      setSelectedImagesSrc(combinedUris);
     }
   };
 

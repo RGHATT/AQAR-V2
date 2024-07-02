@@ -17,6 +17,7 @@ import {
   removePropertyFromUserFavorites,
 } from "../../context/actions/userProfileActions";
 import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 interface IPropertyDetailsProps {
   navigationObj: any;
@@ -167,20 +168,24 @@ export default function PropertyDetails({
             >
               {propertyData.price + " TND"}
             </Text>
+            <View
+              style={tailwind` flex-row justify-center ml-1 h-3/12 max-w-10/12 items-center  `}
+            >
+              <Icon
+                name="location-pin"
+                size={20}
+                color={"#4CBB17"}
+                type="MaterialIcons"
+              />
+              <Text
+                style={tailwind` text-[12px] text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
+              >
+                {i18n.t(propertyData.governorate)}{" "}
+                {i18n.t(propertyData.municipality)}{" "}
+                {i18n.t(propertyData.district)}{" "}
+              </Text>
+            </View>
           </View>
-        </View>
-        <View style={tailwind`flex-row ml-1 h-4/12 max-w-9/12 items-center  `}>
-          <Icon
-            name="location-pin"
-            size={20}
-            color={"#4CBB17"}
-            type="MaterialIcons"
-          />
-          <Text
-            style={tailwind` text-xs text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
-          >
-            {propertyData.address}
-          </Text>
         </View>
       </View>
     </TouchableOpacity>

@@ -9,6 +9,7 @@
   "logout": "تسجيل الخروج",
   "delete account": " حذف الحساب",
   "an email with the password reset details was sent to your account": "تم إرسال بريد إلكتروني يحتوي على تفاصيل إعادة تعيين كلمة المرور إلى حسابك",
+
   "ok": "حسنآ",
   "submit": "تقديم النموذج",
   "cancel": "الغاء",
@@ -26,6 +27,8 @@
   "please choose a district": "يرجى تحديد المنطقة",
   "your request was submited for admin review": "تم إرسال طلبك للفحص من الإدارة",
   "add request": "إضافة طلب",
+  "enter your email address": "ادخل البريد الالكتروني",
+"email address":"البريد الالكتروني",
   "select category": "حدد الفئة",
   "governorate": "الولاية",
   "municipality": "البلدية",
