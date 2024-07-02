@@ -95,7 +95,7 @@ export default function PropertyDetails({
           <View style={tailwind`flex flex-row  justify-start items-start`}>
             <View style={tailwind`flex flex-col justify-start items-start`}>
               <Text
-                style={tailwind`font-bold ml-1 w-45 text-sm mb-1 text-[${theme.text}]`}
+                style={tailwind`font-bold ml-1 w-38 text-sm mb-1 text-[${theme.text}]`}
               >
                 {propertyData.title}
               </Text>
@@ -143,7 +143,9 @@ export default function PropertyDetails({
                 </View>
               </View>
             </View>
-            <View style={tailwind` flex flex-col  justify-start items-center`}>
+            <View
+              style={tailwind` flex flex-col  justify-start items-center  `}
+            >
               <TouchableOpacity
                 onPress={() => handleFavoritesClick()}
                 activeOpacity={0.8}
@@ -164,7 +166,7 @@ export default function PropertyDetails({
             </View>
           </View>
           <View
-            style={tailwind`flex-row ml-1 h-4/12 max-w-9/12 items-center  `}
+            style={tailwind` flex-row justify-center ml-1 h-2.2/12 max-w-10/12 items-center  `}
           >
             <Icon
               name="location-pin"
@@ -173,7 +175,7 @@ export default function PropertyDetails({
               type="MaterialIcons"
             />
             <Text
-              style={tailwind` text-xs text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
+              style={tailwind` text-[10px] text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
             >
               {propertyData.address}
             </Text>

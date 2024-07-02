@@ -14,11 +14,35 @@
       },
       "oauth_client": [
         {
+          "client_id": "204853505855-4u6tb4phcc9bqq663n0h2v85b97gmmhc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.immobilier.aqarat",
+            "certificate_hash": "8f9d6145a46e8bb1d3c7103e3ff12ddda72673e7"
+          }
+        },
+        {
           "client_id": "204853505855-eao9v86ccv8gvq7msash9eflv7r0l3l2.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.immobilier.aqarat",
             "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "204853505855-g4doqstn9nqh6t4po8ut21nc4f69a4pk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.immobilier.aqarat",
+            "certificate_hash": "4ad3ff64c89deac976460f236d0efc1af0bea21b"
+          }
+        },
+        {
+          "client_id": "204853505855-phk8dp3a6qambc26586eeibqtnva1a38.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.immobilier.aqarat",
+            "certificate_hash": "26b7657f7f833a99d359f3db5d9b4a6c06e30721"
           }
         },
         {

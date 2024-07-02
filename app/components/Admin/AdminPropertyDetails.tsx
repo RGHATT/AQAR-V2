@@ -53,7 +53,7 @@ export default function AdminPropertyDetails({
   }
 
   return (
-    <View style={tailwind`flex justify-center items-center w-full h-42`}>
+    <View style={tailwind`flex justify-center items-center w-full h-45`}>
       <TouchableOpacity
         style={tailwind`flex flex-row justify-center items-center pl-1 bg-[${theme.primary}] w-full h-full`}
         activeOpacity={0.9}
@@ -65,22 +65,22 @@ export default function AdminPropertyDetails({
         // This allows TouchableOpacity to respond to touch events
       >
         <View
-          style={tailwind`flex w-3.5/12 h-10/12 items-center justify-start ml-2 mr-1 `}
+          style={tailwind`flex w-3.5/12  h-full items-center justify-center ml-2 mr-1 `}
         >
           <Image
-            style={tailwind`aspect-1 w-full   bg-slate-500 rounded-lg`}
+            style={tailwind` w-full  h-10/12 bg-slate-500 rounded-lg`}
             source={{
               uri: propertyData.images[0],
             }}
           />
         </View>
-        <View
-          style={tailwind`flex-col w-8.5/12 h-full mt-6 justify-start items-start `}
-        >
+        <View style={tailwind`flex-col w-8.5/12 h-full mt-2 justify-center `}>
           <View style={tailwind`flex flex-row  justify-start items-start`}>
-            <View style={tailwind`flex flex-col justify-start items-start`}>
+            <View
+              style={tailwind` flex flex-col w-6.5/12  justify-start items-start`}
+            >
               <Text
-                style={tailwind`font-bold ml-1 w-45 h-10 text-sm mb-1 text-[${theme.text}]`}
+                style={tailwind`font-bold ml-1 mr-0.2 text-sm mb-1 text-[${theme.text}]`}
               >
                 {propertyData.title}
               </Text>
@@ -128,16 +128,16 @@ export default function AdminPropertyDetails({
                 </View>
               </View>
             </View>
-            <View style={tailwind` flex flex-col  justify-start items-center`}>
+            <View style={tailwind`flex flex-col  justify-center  items-center`}>
               <Text
                 style={tailwind`font-bold text-[${theme.text}] mt-1 text-lg`}
               >
-                {"$" + propertyData.price}
+                {propertyData.price + " TND"}
               </Text>
             </View>
           </View>
           <View
-            style={tailwind`flex-row ml-1 h-3.4/12 max-w-9/12 items-center  `}
+            style={tailwind`flex-row ml-1 h-3/12 max-w-9/12 items-center  `}
           >
             <Icon
               name="location-pin"

@@ -25,6 +25,7 @@ interface IMapProps {
   onMapPress: (event: PanDragEvent) => void;
   mapRef: any;
 }
+import { useMemo } from "react";
 
 export default function MainMap({
   isSatellite,
@@ -33,10 +34,10 @@ export default function MainMap({
   onMapPress,
   mapRef,
 }: IMapProps) {
-  const navigation = useNavigation();
-  // State to store the map type
   const { theme } = useTheme();
-  // Effect to update map type when isSatellite prop changes
+
+  // Memoize markers to avoid unnecessary re-renders
+  const memoizedMarkers = useMemo(() => markers, [markers]);
 
   return (
     <MapView
@@ -50,12 +51,12 @@ export default function MainMap({
       showsUserLocation={true}
       mapPadding={{ top: 50, right: 0, bottom: 0, left: 0 }}
     >
-      {markers.map((marker: MarkerData, index) => (
+      {memoizedMarkers.map((marker: MarkerData, index) => (
         <Marker
           key={index}
           coordinate={marker}
           onPress={(event) => onMarkerPress(event, marker)}
-          description={"This is a marker in React Natve"}
+          description={"This is a marker in React Native"}
         >
           <View style={tailwind`flex-col items-center justify-center`}>
             <Image source={require("../../../assets/marker.png")}></Image>
@@ -63,12 +64,12 @@ export default function MainMap({
               style={tailwind`flex-row items-center pb-3 justify-center absolute`}
             >
               <Text
-                style={tailwind`text-sm font-bold  justify-center  text-center text-white`}
+                style={tailwind`text-sm font-bold justify-center text-center text-white`}
               >
                 {marker.propertyData.price}
               </Text>
               <Text
-                style={tailwind`text-xs font-bold  justify-center  text-center text-white`}
+                style={tailwind`text-xs font-bold justify-center text-center text-white`}
               >
                 {" TND"}
               </Text>

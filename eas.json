@@ -6,6 +6,12 @@
     "preview": {
       "android": {
         "buildType": "apk"
+      },
+
+      "distribution": "internal",
+      "env": {
+        "ANDROID_SDK_ROOT": "/Users/ahmedshalaby/Library/Android/sdk",
+        "ANDROID_NDK_ROOT": "/Users/ahmedshalaby/Library/Android/NDK"
       }
     },
     "preview2": {
