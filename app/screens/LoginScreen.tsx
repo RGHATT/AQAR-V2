@@ -14,17 +14,14 @@ import { googleSignIn, signIn } from "../context/actions/authActions";
 import { useDispatch } from "react-redux";
 import validator from "validator";
 import * as WebBrowser from "expo-web-browser";
-import { makeRedirectUri } from "expo-auth-session";
-import * as Application from "expo-application";
-import {
-  GoogleSignin,
-  GoogleSigninButton,
-} from "@react-native-google-signin/google-signin";
+import { useIdTokenAuthRequest as useGoogleIdTokenAuthRequest } from "expo-auth-session/providers/google";
+
 import AlertModal from "../components/Display/AlertModal";
 import i18n from "../i18n/I18n";
 import ChangeInfo from "../components/Input/ChangeInfo";
 import { FIREBASE_AUTH } from "../firebase/config";
 import { sendPasswordResetEmail } from "firebase/auth";
+import { useTheme } from "../context/themeContext";
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -259,9 +256,9 @@ export default function LoginScreen({ navigation }: any) {
                   await handleLoginWithGoogle();
                 }}
               >
-                <View style={tailwind`w-6 h-6`}>
+                <View style={tailwind`w-8 h-8`}>
                   <Image
-                    style={tailwind`aspect-1 h-full`}
+                    style={tailwind`w-full h-full`}
                     source={require("../../assets/google.png")}
                   />
                 </View>

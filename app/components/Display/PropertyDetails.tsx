@@ -97,9 +97,11 @@ export default function PropertyDetails({
         />
       </View>
       <View style={tailwind`flex-col w-8.5/12 h-full mt-2 justify-center `}>
-        <View style={tailwind`flex flex-row  justify-start items-start`}>
+        <View
+          style={tailwind`flex flex-row h-full py-2 justify-start items-start`}
+        >
           <View
-            style={tailwind`flex flex-col w-8/12 justify-start items-start`}
+            style={tailwind`flex flex-col w-8/12 h-full  justify-between items-start`}
           >
             <Text
               style={tailwind`font-bold ml-1 text-sm mb-1 text-[${theme.text}]`}
@@ -149,7 +151,25 @@ export default function PropertyDetails({
                 </Text>
               </View>
             </View>
+            <View
+              style={tailwind` flex-row justify-center ml-1 h-3/12 max-w-10/12 items-center  `}
+            >
+              <Icon
+                name="location-pin"
+                size={20}
+                color={"#4CBB17"}
+                type="MaterialIcons"
+              />
+              <Text
+                style={tailwind` text-[12px] text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
+              >
+                {i18n.t(propertyData.governorate)}{" "}
+                {i18n.t(propertyData.municipality)}{" "}
+                {i18n.t(propertyData.district)}{" "}
+              </Text>
+            </View>
           </View>
+
           <View style={tailwind` flex flex-col  justify-start items-center`}>
             <TouchableOpacity
               onPress={() => handleFavoritesClick()}
@@ -168,23 +188,6 @@ export default function PropertyDetails({
             >
               {propertyData.price + " TND"}
             </Text>
-            <View
-              style={tailwind` flex-row justify-center ml-1 h-3/12 max-w-10/12 items-center  `}
-            >
-              <Icon
-                name="location-pin"
-                size={20}
-                color={"#4CBB17"}
-                type="MaterialIcons"
-              />
-              <Text
-                style={tailwind` text-[12px] text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
-              >
-                {i18n.t(propertyData.governorate)}{" "}
-                {i18n.t(propertyData.municipality)}{" "}
-                {i18n.t(propertyData.district)}{" "}
-              </Text>
-            </View>
           </View>
         </View>
       </View>
