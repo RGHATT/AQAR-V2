@@ -17,6 +17,7 @@ import {
   removePropertyFromUserFavorites,
 } from "../../context/actions/userProfileActions";
 import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 interface IPropertyDetailsProps {
   navigationObj: any;
@@ -166,7 +167,7 @@ export default function PropertyDetails({
             </View>
           </View>
           <View
-            style={tailwind` flex-row justify-center ml-1 h-2.2/12 max-w-10/12 items-center  `}
+            style={tailwind` flex-row justify-center ml-1 h-3/12 max-w-10/12 items-center  `}
           >
             <Icon
               name="location-pin"
@@ -175,9 +176,11 @@ export default function PropertyDetails({
               type="MaterialIcons"
             />
             <Text
-              style={tailwind` text-[10px] text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
+              style={tailwind` text-[12px] text-[${theme.text}] text-wrap ml-0.4 font-semibold`}
             >
-              {propertyData.address}
+              {i18n.t(propertyData.governorate)}{" "}
+              {i18n.t(propertyData.municipality)}{" "}
+              {i18n.t(propertyData.district)}{" "}
             </Text>
           </View>
         </View>

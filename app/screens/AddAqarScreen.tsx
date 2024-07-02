@@ -39,7 +39,6 @@ const AddAqarScreen = () => {
     governorate: "",
     municipality: "",
     district: "",
-    address: "",
     title: "",
     price: 0,
     area: 0,
@@ -92,14 +91,7 @@ const AddAqarScreen = () => {
       setErrorMessage(i18n.t("you need to enter a title for your AD"));
       return false;
     }
-    if (data.address.length < 2) {
-      setErrorMessage(i18n.t("you need to enter an address for your AD"));
-      return false;
-    }
-    if (data.address.length > 40) {
-      setErrorMessage(i18n.t("this address is too long"));
-      return false;
-    }
+
     if (data.price == 0) {
       setErrorMessage(i18n.t("you need to enter a price for your AD"));
       return false;
@@ -413,18 +405,7 @@ const AddAqarScreen = () => {
               placeholder={i18n.t("title")}
               label={i18n.t("title")}
             />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="default"
-              isIncorrect={false}
-              value={data.address}
-              OnChangeText={(text) => {
-                const { address, ...restData } = data;
-                setData({ address: text, ...restData });
-              }}
-              placeholder={i18n.t("location")}
-              label={i18n.t("aqar location")}
-            />
+
             <CustomInput
               secureTextEntry={false}
               keyboardType="numeric"

@@ -280,16 +280,6 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
 
         <View style={tailwind`flex justify-center items-center w-full`}>
           <View
-            style={tailwind`flex flex-row w-11/12 items-center justify-start`}
-          >
-            <Icon size={25} color={"#4CBB17"} name="location" type="ionicon" />
-            <Text
-              style={tailwind`text-[${theme.text}] ml-1 font-medium text-sm`}
-            >
-              {propertyData.address}
-            </Text>
-          </View>
-          <View
             style={tailwind`flex flex-row my-1 w-11/12 items-center justify-center`}
           >
             <View

@@ -25,7 +25,7 @@ export default function CustomButton({
       <TouchableOpacity
         disabled={disabled}
         activeOpacity={0.9}
-        style={tailwind`rounded-xl flex flex-col items-center justify-center  w-full h-12 bg-[${color}]`}
+        style={tailwind`rounded-full flex flex-col items-center justify-center  w-full h-12 bg-[${color}]`}
         accessibilityLabel="Learn more about this purple button"
         onPress={onPress}
       >

@@ -33,7 +33,7 @@ export default function CustomInput({
   return (
     <View style={tailwind`m-2 w-10/12 items-center justify-center `}>
       <Text
-        style={tailwind`text-[${theme.text}] self-start pb-1 text-lg font-bold	`}
+        style={tailwind`text-[${theme.text}] self-start pl-3 pb-1 text-lg font-bold	`}
       >
         {label}
       </Text>
@@ -44,7 +44,7 @@ export default function CustomInput({
         onChangeText={OnChangeText}
         style={tailwind`${
           isIncorrect ? "border-[#FF5733]" : "border-slate-400"
-        }  rounded border p-3	h-12 w-full pl-3 text-base text-[${
+        }  rounded-full border p-2	h-12 w-full pl-4 text-base text-[${
           theme.text
         }]  bg-[${theme.primary}]`}
         placeholder={placeholder}
