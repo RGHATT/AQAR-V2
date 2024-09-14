@@ -4,8 +4,9 @@
   },
   "build": {
     "preview": {
+      "autoIncrement": true,
       "android": {
-        "buildType": "apk"
+        "buildType": "app-bundle"
       },
 
       "distribution": "internal",
