@@ -58,7 +58,7 @@ export const signup = (
           phoneNumber: data.phoneNumber,
           favorites: [],
           darkMode: false,
-          language: "en",
+          language: "ar",
         };
         await setDoc(doc(FIRESTORE_DB, "users", userData.id), userData);
         dispatch({

@@ -12,13 +12,21 @@
       "distribution": "internal",
       "env": {
         "ANDROID_SDK_ROOT": "/Users/ahmedshalaby/Library/Android/sdk",
-        "ANDROID_NDK_ROOT": "/Users/ahmedshalaby/Library/Android/NDK"
+        "ANDROID_NDK_ROOT": "/Users/ahmedshalaby/Library/Android/sdk/ndk/26.3.11579264"
       }
     },
     "preview2": {
+      "autoIncrement": true,
+
       "android": {
         "gradleCommand": ":app:assembleRelease",
         "buildType": "apk"
+      },
+      "distribution": "internal",
+
+      "env": {
+        "ANDROID_SDK_ROOT": "/Users/ahmedshalaby/Library/Android/sdk",
+        "ANDROID_NDK_ROOT": "/Users/ahmedshalaby/Library/Android/sdk/ndk/26.3.11579264"
       }
     },
     "preview3": {

@@ -88,7 +88,7 @@ android {
         applicationId "com.immobilier.aqarat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
+        versionCode 5
         versionName "1.1.0"
     }
     signingConfigs {
