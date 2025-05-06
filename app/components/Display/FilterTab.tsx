@@ -1,4 +1,11 @@
-import { View, Text, Animated, PanResponder, ScrollView } from "react-native";
+import {
+  View,
+  Text,
+  Animated,
+  PanResponder,
+  ScrollView,
+  TouchableOpacity,
+} from "react-native";
 import React, { useRef } from "react";
 import tailwind from "twrnc";
 import RadioButton from "../Input/RadioButton";
@@ -13,13 +20,15 @@ import CustomRangeSlider from "../Input/CustomRangeSlider";
 import CustomToggle from "../Input/CustomToggle";
 import FiltersToggle from "../Input/FiltersToggle";
 import { FiltersData } from "../../context/types";
-import  SelectList  from "../react-native-dropdown-select-list/components/SelectList";
+import SelectList from "../react-native-dropdown-select-list/components/SelectList";
 import { useTheme } from "../../context/themeContext";
+import { Icon } from "@rneui/base";
 import i18n from "../../i18n/I18n";
 
 interface IFiltersTabProps {
   filtersData: FiltersData;
   setFiltersData: (data: FiltersData) => void;
+  onClose: () => void;
   translateY: Animated.Value;
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -30,6 +39,7 @@ export default function FiltersTab({
   filtersData,
   translateY,
   setIsOpen,
+  onClose,
 }: IFiltersTabProps) {
   const { theme } = useTheme();
   const panResponder = useRef(
@@ -72,8 +82,24 @@ export default function FiltersTab({
         style={tailwind`flex-col items-center w-90 h-150 rounded-3xl bg-[${theme.background}]`}
       >
         <View
-          style={tailwind`w-1.5/12 my-2 h-0.5 rounded-full bg-slate-300`}
-        ></View>
+          style={tailwind`flex-row items-center justify-between w-full px-4 pt-3`}
+        >
+          <TouchableOpacity
+            onPress={() => {
+              console.log("Back arrow pressed");
+              setIsOpen(false);
+              onClose();
+            }}
+            style={tailwind`mx-2 mr-5 z-10`}
+          >
+            <Icon
+              size={30}
+              name="arrow-back-outline"
+              type="ionicon"
+              color={theme.iconPrimary}
+            />
+          </TouchableOpacity>
+        </View>
         <View
           style={tailwind`absolute top--2 w-12/12 my-2 h-14 rounded-full`}
           {...panResponder.panHandlers}

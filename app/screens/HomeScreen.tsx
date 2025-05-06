@@ -378,6 +378,7 @@ export default function HomeScreen({ navigation }: any) {
           setFiltersData={(data: FiltersData) => applyFilters(data)}
           isOpen={filtersIsOpen}
           setIsOpen={setfiltersIsOpen}
+          onClose={() => closeTab()}
           translateY={translateY}
         />
       </Modal>
@@ -387,6 +388,7 @@ export default function HomeScreen({ navigation }: any) {
         setFiltersData={(data: FiltersData) => applyFilters(data)}
         isOpen={filtersIsOpen}
         setIsOpen={setfiltersIsOpen}
+        onClose={() => closeTab()}
         translateY={translateY}
       />
     </View>
