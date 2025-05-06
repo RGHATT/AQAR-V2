@@ -22,6 +22,8 @@ import { Icon } from "@rneui/base";
 import * as Location from "expo-location";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
+import { BackHandler } from "react-native";
+import { useFocusEffect } from "@react-navigation/native";
 
 export default function HomeScreen({ navigation }: any) {
   const animation = useRef(new Animated.Value(-200)).current;
@@ -89,6 +91,26 @@ export default function HomeScreen({ navigation }: any) {
     // Return the function to unsubscribe from the event so it gets removed on unmount
     return unsubscribe;
   }, [navigation]);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        if (filtersIsOpen) {
+          closeTab();
+          return true; // Prevent default back behavior
+        }
+        if (layoutVisible) {
+          setLayoutVisible(false);
+          return true;
+        }
+        return false; // Allow default back behavior
+      };
+
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () =>
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+    }, [filtersIsOpen])
+  );
 
   useEffect(() => {
     if (userData == null) return;

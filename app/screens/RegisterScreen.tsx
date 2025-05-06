@@ -86,7 +86,7 @@ export default function RegisterScreen({ navigation }: any) {
 
     dispatch(
       signup({ displayName, email, password, phoneNumber }, () => {
-        setErrorMessage("Email is already used!");
+        setErrorMessage("Something went wrong");
         setIsLoading(false);
       })
     );

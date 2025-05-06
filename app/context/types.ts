@@ -32,6 +32,7 @@ export interface PropertyData {
   governorate: string;
   municipality: string;
   district: string;
+  address: string;
   title: string;
   price: number;
   area: number;
