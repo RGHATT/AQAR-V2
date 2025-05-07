@@ -24,8 +24,6 @@
   "please choose a governorate": "Please choose a governorate",
   "please choose a category": "Please choose a Category",
   "my requests": "My Requests",
-  "my requests": "My Requests",
-
   "please choose a municipality": "Please choose a municipality",
   "please choose a district": "Please choose a district",
   "profile": "Profile",
@@ -117,6 +115,8 @@
   "property list": "Property List",
   "select option": "Select Option",
   "search": "Search",
+  "clear": "Clear",
+  "apply": "Apply",
   "this address is too long": "This address is too long",
   "approve": "Approve",
   "decline": "Decline",

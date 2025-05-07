@@ -260,7 +260,7 @@ export default function HomeScreen({ navigation }: any) {
         markers={markersData ? markersData : []}
         onMarkerPress={onMarkerPress}
       />
-      <View style={tailwind`absolute w-full top-15`}>
+      {/* <View style={tailwind`absolute w-full top-15`}>
         <RadioButton
           setSelected={(value) => {
             const { category, ...restData } = filters;
@@ -270,8 +270,8 @@ export default function HomeScreen({ navigation }: any) {
           options={propertyCategories}
           color={"#4CBB17"}
         />
-      </View>
-      <Animated.View
+      </View> */}
+      {/* <Animated.View
         style={[
           tailwind`flex flex-col justify-center items-center absolute bottom-20 w-full h-32`,
           { bottom: animation },
@@ -281,19 +281,50 @@ export default function HomeScreen({ navigation }: any) {
           propertyData={selectedProperty}
           navigationObj={navigation}
         />
-      </Animated.View>
-      <TouchableOpacity
+      </Animated.View> */}
+      {/* here need to add a search field in which we have filter button and on click of search field we will open tab and if tab already open then will close it  */}
+      {/* Search field with filter button */}
+      <View
+        style={tailwind`absolute top-2 mx-1 flex-row items-center bg-white rounded-full border border-gray-300 p-1.5 w-[95%]`}
+      >
+        <TouchableOpacity
+          onPress={() => {
+            if (!filtersIsOpen) openTab();
+            else closeTab();
+          }}
+          activeOpacity={0.9}
+          style={tailwind`flex-1 flex-row items-center justify-between px-3 py-2`}
+        >
+          {/* Text content mimicking the Flutter design */}
+          <View style={tailwind`flex-1`}>
+            <Text
+              style={tailwind`text-base font-medium text-black`}
+              numberOfLines={1}
+              ellipsizeMode="tail"
+            >
+              {i18n.t("search")}
+            </Text>
+          </View>
+          {/* Filter icon button */}
+          <View
+            style={tailwind`w-8 h-8 bg-white rounded-full items-center justify-center shadow-md`}
+          >
+            <FontAwesome name="sliders" size={20} color={"#4CBB17"} />
+          </View>
+        </TouchableOpacity>
+      </View>
+      {/* <TouchableOpacity
         onPress={() => {
           if (!filtersIsOpen) openTab();
           else {
-            closeTab();
+            closeTab(); 
           }
         }}
         activeOpacity={0.9}
         style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.3 bg-[${theme.background}] rounded-lg w-10 h-10`}
       >
         <FontAwesome name="sliders" size={25} color={"#4CBB17"} />
-      </TouchableOpacity>
+      </TouchableOpacity> */}
       <TouchableOpacity
         onPress={() => {
           setLayoutVisible(true);
