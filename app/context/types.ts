@@ -34,6 +34,7 @@ export interface PropertyData {
   district: string;
   address: string;
   title: string;
+  description: string;
   price: number;
   area: number;
   pieces: number;

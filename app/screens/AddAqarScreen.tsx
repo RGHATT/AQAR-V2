@@ -40,6 +40,8 @@ const AddAqarScreen = () => {
     municipality: "",
     district: "",
     title: "",
+    description: "",
+    address: "",
     price: 0,
     area: 0,
     pieces: 0,
@@ -405,7 +407,18 @@ const AddAqarScreen = () => {
               placeholder={i18n.t("title")}
               label={i18n.t("title")}
             />
-
+            <CustomInput
+              secureTextEntry={false}
+              keyboardType="default"
+              isIncorrect={false}
+              value={data.description}
+              OnChangeText={(text) => {
+                const { description, ...restData } = data;
+                setData({ description: text, ...restData });
+              }}
+              placeholder={i18n.t("description")}
+              label={i18n.t("description")}
+            />
             <CustomInput
               secureTextEntry={false}
               keyboardType="numeric"

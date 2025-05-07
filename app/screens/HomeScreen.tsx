@@ -68,6 +68,7 @@ export default function HomeScreen({ navigation }: any) {
     district: "",
     address: "",
     title: "",
+    description: "",
     price: 0,
     area: 0,
     pieces: 0,
