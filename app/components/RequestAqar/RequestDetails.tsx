@@ -16,7 +16,6 @@ export default function RequestDetails({
   data,
   navigationObj,
 }: IRequestDetailsProps) {
-
   const { theme } = useTheme();
 
   return (
@@ -44,7 +43,7 @@ export default function RequestDetails({
         <View
           style={tailwind`flex flex-col w-5/12 mt-5 h-full justify-start items-start`}
         >
-          {i18n.locale == "en"  ? (
+          {i18n.locale == "en" ? (
             <Text
               style={tailwind`font-bold text-[${theme.text}] text-base mb-1`}
             >
@@ -115,13 +114,13 @@ export default function RequestDetails({
           style={tailwind`w-3.5/12 h-full flex flex-col justify-center items-center mr-3`}
         >
           <Text style={tailwind`font-bold text-[${theme.text}] text-base`}>
-            {`${data.priceLow}$ `}
+            {`${data.priceLow}TND `}
           </Text>
           <Text style={tailwind`font-bold text-[${theme.text}] text-base`}>
             -
           </Text>
           <Text style={tailwind`font-bold text-[${theme.text}] text-base`}>
-            {`${data.priceHigh}$ `}
+            {`${data.priceHigh}TND `}
           </Text>
         </View>
       </TouchableOpacity>

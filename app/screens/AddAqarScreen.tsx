@@ -99,7 +99,7 @@ const AddAqarScreen = () => {
       return false;
     }
     if (data.area == 0) {
-      setErrorMessage(i18n.t("you need to enter the area of your AD"));
+      setErrorMessage(i18n.t("you need to enter the area for your AD"));
       return false;
     }
     if (data.pieces == 0) {
@@ -355,7 +355,7 @@ const AddAqarScreen = () => {
               disabled={false}
             />
           ) : (
-            <View style={tailwind`flex-col items-center w-10/12 mt-3`}>
+            <View style={tailwind`flex-col items-center w-full mt-3`}>
               <TouchableOpacity
                 disabled={false}
                 activeOpacity={0.9}
@@ -372,7 +372,7 @@ const AddAqarScreen = () => {
                 </Text>
               </TouchableOpacity>
               <View
-                style={tailwind`w-full bg-black mt-2 h-50 overflow-hidden rounded-2xl `}
+                style={tailwind`w-10/12 bg-black mt-2 h-50 overflow-hidden rounded-2xl `}
               >
                 <MapView
                   scrollEnabled={false}
@@ -391,133 +391,140 @@ const AddAqarScreen = () => {
                   <Marker key={0} coordinate={data.coordinates} />
                 </MapView>
               </View>
+              <View style={tailwind`flex-1 items-center w-full`}>
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="default"
+                  isIncorrect={false}
+                  value={data.title}
+                  OnChangeText={(text) => {
+                    const { title, ...restData } = data;
+                    setData({ title: text, ...restData });
+                  }}
+                  placeholder={i18n.t("title")}
+                  label={i18n.t("title")}
+                />
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="default"
+                  isIncorrect={false}
+                  value={data.description}
+                  OnChangeText={(text) => {
+                    const { description, ...restData } = data;
+                    setData({ description: text, ...restData });
+                  }}
+                  placeholder={i18n.t("description")}
+                  label={i18n.t("description")}
+                />
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="numeric"
+                  isIncorrect={false}
+                  value={data.price}
+                  OnChangeText={(text) => {
+                    if (Number.isNaN(parseInt(text))) text = "0";
+
+                    const { price, ...restData } = data;
+                    setData({ price: parseInt(text), ...restData });
+                  }}
+                  placeholder={i18n.t("price")}
+                  label={i18n.t("price")}
+                />
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="numeric"
+                  isIncorrect={false}
+                  value={data.area}
+                  OnChangeText={(text) => {
+                    if (Number.isNaN(parseInt(text))) text = "0";
+
+                    const { area, ...restData } = data;
+                    setData({ area: parseInt(text), ...restData });
+                  }}
+                  placeholder={i18n.t("area")}
+                  label={i18n.t("area")}
+                />
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="numeric"
+                  isIncorrect={false}
+                  value={data.pieces}
+                  OnChangeText={(text) => {
+                    if (Number.isNaN(parseInt(text))) text = "0";
+
+                    const { pieces, ...restData } = data;
+                    setData({ pieces: parseInt(text), ...restData });
+                  }}
+                  placeholder={i18n.t("pieces")}
+                  label={i18n.t("pieces")}
+                />
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="numeric"
+                  isIncorrect={false}
+                  value={data.floors?.toString() || ""}
+                  OnChangeText={(text) => {
+                    const { floors, ...restData } = data;
+                    if (text === "" || Number.isNaN(parseInt(text))) {
+                      setData({ floors: 0, ...restData }); // Set to undefined for empty/invalid input
+                    } else {
+                      setData({ floors: parseInt(text), ...restData });
+                    }
+                    // if (Number.isNaN(parseInt(text))) text = "0";
+                    // const { floors, ...restData } = data;
+                    // setData({ floors: parseInt(text), ...restData });
+                  }}
+                  placeholder={i18n.t("floors")}
+                  label={i18n.t("floors")}
+                />
+
+                <View
+                  style={tailwind`flex flex-row justify-center items-center w-10/12`}
+                >
+                  <CustomToggle
+                    title={i18n.t("garage")}
+                    optionOne={i18n.t("yes")}
+                    optionTwo={i18n.t("no")}
+                    currentValue={data.garage}
+                    setValue={(val) => {
+                      const { garage, ...restData } = data;
+                      setData({ garage: val, ...restData });
+                    }}
+                  />
+                  <CustomToggle
+                    title={i18n.t("furnished")}
+                    optionOne={i18n.t("yes")}
+                    optionTwo={i18n.t("no")}
+                    currentValue={data.furnished}
+                    setValue={(val) => {
+                      const { furnished, ...restData } = data;
+                      setData({ furnished: val, ...restData });
+                    }}
+                  />
+                </View>
+                <View
+                  style={tailwind`flex flex-row items-center w-10/12`}
+                ></View>
+                {errorMessage == "" ? (
+                  ""
+                ) : (
+                  <Text style={tailwind`mt-2 font-bold text-lg text-[#FF5733]`}>
+                    {errorMessage}
+                  </Text>
+                )}
+                <CustomButton
+                  disabled={isLoading}
+                  title={i18n.t("add property")}
+                  color="#4CBB17"
+                  onPress={() => {
+                    handleAddProperty();
+                  }}
+                />
+
+                <View style={tailwind`h-4`}></View>
+              </View>
             </View>
           )}
-
-          <View style={tailwind`flex-1 items-center w-full`}>
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="default"
-              isIncorrect={false}
-              value={data.title}
-              OnChangeText={(text) => {
-                const { title, ...restData } = data;
-                setData({ title: text, ...restData });
-              }}
-              placeholder={i18n.t("title")}
-              label={i18n.t("title")}
-            />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="default"
-              isIncorrect={false}
-              value={data.description}
-              OnChangeText={(text) => {
-                const { description, ...restData } = data;
-                setData({ description: text, ...restData });
-              }}
-              placeholder={i18n.t("description")}
-              label={i18n.t("description")}
-            />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="numeric"
-              isIncorrect={false}
-              value={data.price}
-              OnChangeText={(text) => {
-                if (Number.isNaN(parseInt(text))) text = "0";
-
-                const { price, ...restData } = data;
-                setData({ price: parseInt(text), ...restData });
-              }}
-              placeholder={i18n.t("price")}
-              label={i18n.t("price")}
-            />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="numeric"
-              isIncorrect={false}
-              value={data.area}
-              OnChangeText={(text) => {
-                if (Number.isNaN(parseInt(text))) text = "0";
-
-                const { area, ...restData } = data;
-                setData({ area: parseInt(text), ...restData });
-              }}
-              placeholder={i18n.t("area")}
-              label={i18n.t("area")}
-            />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="numeric"
-              isIncorrect={false}
-              value={data.pieces}
-              OnChangeText={(text) => {
-                if (Number.isNaN(parseInt(text))) text = "0";
-
-                const { pieces, ...restData } = data;
-                setData({ pieces: parseInt(text), ...restData });
-              }}
-              placeholder={i18n.t("pieces")}
-              label={i18n.t("pieces")}
-            />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="numeric"
-              isIncorrect={false}
-              value={data.floors}
-              OnChangeText={(text) => {
-                if (Number.isNaN(parseInt(text))) text = "0";
-                const { floors, ...restData } = data;
-                setData({ floors: parseInt(text), ...restData });
-              }}
-              placeholder={i18n.t("floors")}
-              label={i18n.t("floors")}
-            />
-
-            <View
-              style={tailwind`flex flex-row justify-center items-center w-10/12`}
-            >
-              <CustomToggle
-                title={i18n.t("garage")}
-                optionOne={i18n.t("yes")}
-                optionTwo={i18n.t("no")}
-                currentValue={data.garage}
-                setValue={(val) => {
-                  const { garage, ...restData } = data;
-                  setData({ garage: val, ...restData });
-                }}
-              />
-              <CustomToggle
-                title={i18n.t("furnished")}
-                optionOne={i18n.t("yes")}
-                optionTwo={i18n.t("no")}
-                currentValue={data.furnished}
-                setValue={(val) => {
-                  const { furnished, ...restData } = data;
-                  setData({ furnished: val, ...restData });
-                }}
-              />
-            </View>
-            <View style={tailwind`flex flex-row items-center w-10/12`}></View>
-            {errorMessage == "" ? (
-              ""
-            ) : (
-              <Text style={tailwind`mt-2 font-bold text-lg text-[#FF5733]`}>
-                {errorMessage}
-              </Text>
-            )}
-            <CustomButton
-              disabled={isLoading}
-              title={i18n.t("add property")}
-              color="#4CBB17"
-              onPress={() => {
-                handleAddProperty();
-              }}
-            />
-
-            <View style={tailwind`h-4`}></View>
-          </View>
         </View>
       </ScrollView>
     </View>
