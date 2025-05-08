@@ -257,15 +257,21 @@ export default function AddRequest() {
             <CustomRangeSlider
               start={20000}
               end={500000}
-              lowValue={data.priceLow}
-              highValue={data.priceHigh}
+              lowValue={isNaN(data.priceLow) ? 20000 : data.priceLow}
+              highValue={isNaN(data.priceHigh) ? 500000 : data.priceHigh}
               setLowValue={(value) => {
+                const sanitizedValue = isNaN(value)
+                  ? 20000
+                  : Math.max(20000, Math.min(value, 500000)); // Clamp and sanitize
                 const { priceLow, ...restData } = data;
-                setData({ priceLow: value, ...restData });
+                setData({ priceLow: sanitizedValue, ...restData });
               }}
               setHighValue={(value) => {
+                const sanitizedValue = isNaN(value)
+                  ? 500000
+                  : Math.max(20000, Math.min(value, 500000)); // Clamp and sanitize
                 const { priceHigh, ...restData } = data;
-                setData({ priceHigh: value, ...restData });
+                setData({ priceHigh: sanitizedValue, ...restData });
               }}
               label={i18n.t("price range")}
             />
