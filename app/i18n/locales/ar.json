@@ -9,7 +9,7 @@
   "logout": "تسجيل الخروج",
   "delete account": " حذف الحساب",
   "an email with the password reset details was sent to your account": "تم إرسال بريد إلكتروني يحتوي على تفاصيل إعادة تعيين كلمة المرور إلى حسابك",
-
+  "select location method": "حدد طريقة الموقع المفضلة لديك",
   "ok": "حسنآ",
   "submit": "تقديم النموذج",
   "cancel": "الغاء",
@@ -74,6 +74,8 @@
   "choose another location on map": "حدد موقع أخر على الخريطة",
   "this address is too long": "هذا العنوان طويل جدا",
   "select option": "اختار",
+  "pick on map": "اختر من الخريطة",
+  "select from dropdown": "حدد يدويًا",
   "search": "بحث",
   "clear": "مسح",
   "apply": "يتقدم",
