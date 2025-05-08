@@ -8,10 +8,10 @@ import {
   Image,
 } from "react-native";
 import Carousel from "react-native-reanimated-carousel";
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import tailwind from "twrnc";
 import { Icon } from "@rneui/base";
+import { Ionicons } from "@expo/vector-icons"; // Added for arrow icons
 import DetailsIcon from "../components/Display/DetailsIcon";
 import PosterProfile from "../components/Profile/PosterProfile";
 import PropertyFacility from "../components/Display/PropertyFacility";
@@ -31,6 +31,8 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
   const [imageViewVisible, setImageViewVisible] = useState(false);
   const PAGE_WIDTH = Dimensions.get("window").width;
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const mainCarouselRef = useRef(null); // Ref for main carousel
+  const modalCarouselRef = useRef(null); // Ref for modal carousel
 
   const { propertyData }: { propertyData: PropertyData } = route.params;
   const [ownerProfile, setOwnerProfile] = useState<User>();
@@ -38,6 +40,30 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
   const [isFavorited, setIsFavorited] = useState(false);
   const userData = useSelector((state: any) => state.auth).user as User;
   const { theme } = useTheme();
+
+  // Navigation functions for main and modal carousels
+  const goToPrevious = (carouselRef: any) => {
+    if (carouselRef.current) {
+      const prevIndex =
+        currentImageIndex === 0
+          ? propertyData.images.length - 1
+          : currentImageIndex - 1;
+      carouselRef.current.prev(); // Use prev() for reanimated-carousel
+      setCurrentImageIndex(prevIndex);
+    }
+  };
+
+  const goToNext = (carouselRef: any) => {
+    if (carouselRef.current) {
+      const nextIndex =
+        currentImageIndex === propertyData.images.length - 1
+          ? 0
+          : currentImageIndex + 1;
+      carouselRef.current.next(); // Use next() for reanimated-carousel
+      setCurrentImageIndex(nextIndex);
+    }
+  };
+
   useEffect(() => {
     const fetchOwnerData = async () => {
       const data = await getUserProfile(propertyData.ownerID);
@@ -74,6 +100,25 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
     }
   }
 
+  // Common renderItem for both carousels
+  const renderItem = ({ index }: { index: number }) => (
+    <TouchableOpacity
+      activeOpacity={1}
+      onPress={() => setImageViewVisible(true)}
+      key={index}
+      style={{
+        alignItems: "center",
+        justifyContent: "center",
+        flex: 1,
+      }}
+    >
+      <Image
+        style={tailwind`w-full h-full`}
+        source={{ uri: `${propertyData.images[index]}` }}
+      />
+    </TouchableOpacity>
+  );
+
   return (
     <ScrollView>
       <Modal
@@ -98,31 +143,32 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               />
             </TouchableOpacity>
           </View>
-          <View style={tailwind`pt-15 h-full w-full`}>
+          <View style={tailwind`relative pt-15 h-full w-full`}>
             <Carousel
+              ref={modalCarouselRef}
               loop
               defaultIndex={currentImageIndex}
               width={PAGE_WIDTH}
               height={PAGE_WIDTH / 1}
               data={propertyData.images}
-              onSnapToItem={(index) => setCurrentImageIndex(index)} // Optional: Track the index during scroll
-              renderItem={({ index }) => (
-                <TouchableOpacity
-                  activeOpacity={1}
-                  key={index}
-                  style={{
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flex: 1,
-                  }}
-                >
-                  <Image
-                    style={tailwind` w-full h-full`}
-                    source={{ uri: `${propertyData.images[index]}` }}
-                  />
-                </TouchableOpacity>
-              )}
+              onSnapToItem={(index) => setCurrentImageIndex(index)}
+              renderItem={renderItem}
             />
+            {/* Navigation Buttons for Modal Carousel */}
+            <TouchableOpacity
+              style={tailwind`absolute left-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 rounded-full p-2`}
+              onPress={() => goToPrevious(modalCarouselRef)}
+              accessibilityLabel="Previous image"
+            >
+              <Ionicons name="chevron-back" size={24} color="white" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={tailwind`absolute right-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 rounded-full p-2`}
+              onPress={() => goToNext(modalCarouselRef)}
+              accessibilityLabel="Next image"
+            >
+              <Ionicons name="chevron-forward" size={24} color="white" />
+            </TouchableOpacity>
           </View>
         </View>
       </Modal>
@@ -143,47 +189,50 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             />
           </TouchableOpacity>
           <Text
-            style={tailwind`text-[${theme.text}] font-bold text-xl ml-5	my-3`}
+            style={tailwind`text-[${theme.text}] font-bold text-xl ml-5 my-3`}
           >
             {i18n.t("property details")}
           </Text>
         </View>
 
-        <Carousel
-          loop
-          defaultIndex={currentImageIndex}
-          width={PAGE_WIDTH}
-          height={PAGE_WIDTH / 1.4}
-          data={propertyData.images}
-          onSnapToItem={(index) => setCurrentImageIndex(index)} // Optional: Track the index during scroll
-          renderItem={({ index }) => (
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => setImageViewVisible(true)}
-              key={index}
-              style={{
-                alignItems: "center",
-                justifyContent: "center",
-                flex: 1,
-              }}
-            >
-              <Image
-                style={tailwind`w-full h-full`}
-                source={{ uri: `${propertyData.images[index]}` }}
-              />
-            </TouchableOpacity>
-          )}
-        />
+        <View style={tailwind`relative w-full`}>
+          <Carousel
+            ref={mainCarouselRef}
+            loop
+            defaultIndex={currentImageIndex}
+            width={PAGE_WIDTH}
+            height={PAGE_WIDTH / 1.4}
+            data={propertyData.images}
+            onSnapToItem={(index) => setCurrentImageIndex(index)}
+            renderItem={renderItem}
+          />
+          {/* Navigation Buttons for Main Carousel */}
+          <TouchableOpacity
+            style={tailwind`absolute left-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 rounded-full p-2`}
+            onPress={() => goToPrevious(mainCarouselRef)}
+            accessibilityLabel="Previous image"
+          >
+            <Ionicons name="chevron-back" size={24} color="white" />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={tailwind`absolute right-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 rounded-full p-2`}
+            onPress={() => goToNext(mainCarouselRef)}
+            accessibilityLabel="Next image"
+          >
+            <Ionicons name="chevron-forward" size={24} color="white" />
+          </TouchableOpacity>
+        </View>
+
         <View style={tailwind`w-full`}>
           <Text
-            style={tailwind`text-[${theme.text}] font-bold text-2xl ml-5	mt-2 mb-1`}
+            style={tailwind`text-[${theme.text}] font-bold text-2xl ml-5  mt-2 mb-1`}
           >
             {propertyData.title}
           </Text>
         </View>
         <View style={tailwind`flex flex-row items-center w-full`}>
           <View
-            style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[${theme.primary}] ml-5	`}
+            style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[${theme.primary}] ml-5 `}
           >
             <Text
               style={tailwind`text-[${theme.text}] font-bold text-sm text-center text-[#4CBB17]`}
@@ -192,7 +241,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             </Text>
           </View>
           <View
-            style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[${theme.primary}] ml-2	`}
+            style={tailwind`flex items-center justify-center  w-3/12 aspect-6/2 rounded-lg bg-[${theme.primary}] ml-2 `}
           >
             <Text
               style={tailwind`text-[${theme.text}] font-bold text-base text-center text-[#4CBB17]`}
@@ -237,14 +286,6 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
         </View>
         <View style={tailwind`w-10.6/12 my-1 h-0.5 bg-slate-100`}></View>
 
-        {/* <View style={tailwind`w-full px-6`}>
-          <Text style={tailwind`font-bold text-2xl`}>Description :</Text>
-          <Text style={tailwind`text-slate-600 py-2`}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eget
-            leo in nisl laoreet vestibulum ut in ante. Nulla auctor non sem vel
-            blandit. Curabitur semper felis quis augue maximus condimentum.
-          </Text>
-        </View> */}
         <View style={tailwind`flex flex-col my-2 w-full px-6`}>
           <Text style={tailwind` text-[${theme.text}] font-bold mb-2 text-xl`}>
             {i18n.t("facilities") + ":"}
