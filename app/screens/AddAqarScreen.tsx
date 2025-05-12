@@ -560,6 +560,7 @@ const AddAqarScreen = () => {
               }
               placeholder={i18n.t("description")}
               label={i18n.t("description")}
+              multiline={true} // Enable multiline for description
             />
             <CustomInput
               secureTextEntry={false}

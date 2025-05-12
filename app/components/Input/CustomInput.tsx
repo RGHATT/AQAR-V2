@@ -18,6 +18,7 @@ interface ICustomInputProps {
   value: string | number;
   OnChangeText: ((text: string) => void) | undefined;
   isIncorrect: boolean;
+  multiline?: boolean;
 }
 
 export default function CustomInput({
@@ -28,6 +29,7 @@ export default function CustomInput({
   placeholder,
   label,
   isIncorrect = true,
+  multiline = false,
 }: ICustomInputProps) {
   const { theme } = useTheme();
   return (
@@ -44,11 +46,17 @@ export default function CustomInput({
         onChangeText={OnChangeText}
         style={tailwind`${
           isIncorrect ? "border-[#FF5733]" : "border-slate-400"
-        }  rounded-full border p-2	h-12 w-full pl-4 text-base text-[${
+        } rounded-lg border p-2 w-full pl-4 text-base text-[${
           theme.text
-        }]  bg-[${theme.primary}]`}
+        }] bg-[${theme.primary}] ${
+          multiline
+            ? "h-24 text-left" // Taller height for multiline
+            : "h-12" // Default height for single-line
+        }`}
         placeholder={placeholder}
         placeholderTextColor={theme.text}
+        multiline={multiline} // Enable multiline
+        textAlignVertical={multiline ? "top" : "center"}
       />
     </View>
   );
