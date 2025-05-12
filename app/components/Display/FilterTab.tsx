@@ -611,21 +611,27 @@ export default function FiltersTab({
             }}
             label={i18n.t("area range")}
           />
-          <CustomRangeSlider
-            start={1}
-            end={50}
-            lowValue={filtersData.piecesLow}
-            highValue={filtersData.piecesHigh}
-            setLowValue={(value) => {
-              const { piecesLow, ...restData } = filtersData;
-              setFiltersData({ piecesLow: value, ...restData });
-            }}
-            setHighValue={(value) => {
-              const { piecesHigh, ...restData } = filtersData;
-              setFiltersData({ piecesHigh: value, ...restData });
-            }}
-            label={i18n.t("number of pieces")}
-          />
+          {/* Conditionally render pieces and floors inputs only for type 1 */}
+          {propertyCategories.find((cat) => cat.value === filtersData.category)
+            ?.type === 1 && (
+            <>
+              <CustomRangeSlider
+                start={1}
+                end={50}
+                lowValue={filtersData.piecesLow}
+                highValue={filtersData.piecesHigh}
+                setLowValue={(value) => {
+                  const { piecesLow, ...restData } = filtersData;
+                  setFiltersData({ piecesLow: value, ...restData });
+                }}
+                setHighValue={(value) => {
+                  const { piecesHigh, ...restData } = filtersData;
+                  setFiltersData({ piecesHigh: value, ...restData });
+                }}
+                label={i18n.t("number of pieces")}
+              />
+            </>
+          )}
           <View style={tailwind`flex-row mb-6`}>
             <FiltersToggle
               title={i18n.t("garage")}
