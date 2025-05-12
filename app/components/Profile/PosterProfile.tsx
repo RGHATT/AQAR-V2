@@ -32,7 +32,7 @@ export default function PosterProfile({
 
   return (
     <View
-      style={tailwind`flex flex-row justify-start items-center w-10/12 h-18 bg-[${theme.primary}] rounded-full `}
+      style={tailwind`flex flex-row justify-start items-center w-10/10 h-18 bg-[${theme.primary}] rounded-full `}
     >
       <TouchableOpacity
         onPress={() => {
@@ -61,6 +61,7 @@ export default function PosterProfile({
           </View>
         </View>
       </TouchableOpacity>
+
       <View
         style={tailwind`flex-row items-center ml-auto mr-4 h-full justify-center  w-3/12`}
       >
@@ -75,6 +76,7 @@ export default function PosterProfile({
             <Icon size={25} name="call" type="ionicon" color="#4CBB17" />
           </TouchableOpacity>
         </View>
+
         <View style={tailwind`flex flex-row items-center justify-center ml-2`}>
           <TouchableOpacity
             onPress={() => {
@@ -86,6 +88,23 @@ export default function PosterProfile({
             <Icon
               size={25}
               name="logo-whatsapp"
+              type="ionicon"
+              color="#4CBB17"
+            />
+          </TouchableOpacity>
+        </View>
+
+        <View style={tailwind`flex flex-row items-center justify-center ml-2`}>
+          <TouchableOpacity
+            onPress={() => {
+              // handleMessageOwner();
+            }}
+            activeOpacity={0.9}
+            style={tailwind`flex justify-center `}
+          >
+            <Icon
+              size={25}
+              name="chatbubble-outline"
               type="ionicon"
               color="#4CBB17"
             />
