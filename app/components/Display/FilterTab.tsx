@@ -470,7 +470,141 @@ export default function FiltersTab({
               color={"#4CBB17"}
             />
           </View>
+          {/* Dropdowns for Location (shown only in dropdown mode) */}
           <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.locale === "en" && (
+              <Text
+                style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
+              >
+                {i18n.t("governorate")}
+              </Text>
+            )}
+            <View style={tailwind`w-40`}>
+              <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
+                setSelected={(val: string) => {
+                  const { governorate, ...restData } = filtersData;
+                  setFiltersData({ governorate: val, ...restData });
+                }}
+                data={governorateData.map((g) => ({
+                  key: g.name,
+                  value: g.name,
+                }))}
+                maxHeight={150}
+                save="value"
+                dropdownShown={false}
+              />
+            </View>
+            {i18n.locale === "ar" && (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
+              >
+                {i18n.t("governorate")}
+              </Text>
+            )}
+          </View>
+
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.locale === "en" && (
+              <Text
+                style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
+              >
+                {i18n.t("municipality")}
+              </Text>
+            )}
+            <View style={tailwind`w-40`}>
+              <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
+                disabled={!filtersData.governorate}
+                setSelected={(val: string) => {
+                  const { municipality, ...restData } = filtersData;
+                  setFiltersData({ municipality: val, ...restData });
+                }}
+                data={
+                  filtersData.governorate &&
+                  municipalityData[filtersData.governorate]
+                    ? municipalityData[filtersData.governorate].map(
+                        (m: any) => ({
+                          key: m.name,
+                          value: m.name,
+                        })
+                      )
+                    : []
+                }
+                maxHeight={150}
+                save="value"
+                dropdownShown={false}
+              />
+            </View>
+            {i18n.locale === "ar" && (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
+              >
+                {i18n.t("municipality")}
+              </Text>
+            )}
+          </View>
+
+          <View
+            style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
+          >
+            {i18n.locale === "en" && (
+              <Text
+                style={tailwind`w-28 text-[${theme.text}] font-bold text-base`}
+              >
+                {i18n.t("district")}
+              </Text>
+            )}
+            <View style={tailwind`w-40`}>
+              <SelectList
+                placeholder="select option"
+                dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                inputStyles={tailwind`text-[${theme.text}]`}
+                boxStyles={tailwind`${
+                  theme.dark ? "" : "bg-white"
+                } border-white`}
+                disabled={!filtersData.municipality}
+                setSelected={(val: string) => {
+                  const { district, ...restData } = filtersData;
+                  setFiltersData({ district: val, ...restData });
+                }}
+                data={
+                  filtersData.municipality &&
+                  districtData[filtersData.municipality]
+                    ? districtData[filtersData.municipality].map((d: any) => ({
+                        key: d.name,
+                        value: d.name,
+                      }))
+                    : []
+                }
+                maxHeight={150}
+                save="value"
+                dropdownShown={false}
+              />
+            </View>
+            {i18n.locale === "ar" && (
+              <Text
+                style={tailwind`w-30 text-[${theme.text}] text-center font-bold text-base`}
+              >
+                {i18n.t("district")}
+              </Text>
+            )}
+          </View>
+          {/* <View
             style={tailwind`flex flex-row my-2 justify-center w-10/12 items-center`}
           >
             {i18n.locale == "en" ? (
@@ -588,7 +722,7 @@ export default function FiltersTab({
             ) : (
               ""
             )}
-          </View>
+          </View> */}
           {/* Price Range Dropdowns */}
           <View style={tailwind`w-10/12 my-2`}>
             <Text
