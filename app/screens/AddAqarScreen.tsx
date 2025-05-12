@@ -219,10 +219,10 @@ const AddAqarScreen = () => {
       setErrorMessage(i18n.t("you need to enter the pieces for your AD"));
       return false;
     }
-    if (data.floors === 0) {
-      setErrorMessage(i18n.t("you need to enter the floors for your AD"));
-      return false;
-    }
+    // if (data.floors === 0) {
+    //   setErrorMessage(i18n.t("you need to enter the floors for your AD"));
+    //   return false;
+    // }
     return true;
   }
 
