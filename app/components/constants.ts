@@ -2812,12 +2812,12 @@ export const districtData: any = {
 // };
 
 export const propertyCategories = [
-  { label: "apartments for sell", value: "Apartments For Sell" },
-  { label: "apartments for rent", value: "Apartments For Rent" },
-  { label: "lands for sell", value: "Lands For Sell" },
-  { label: "lands for rent", value: "Lands For Rent" },
-  { label: "villas for sell", value: "Villas For Sell" },
-  { label: "villas for rent", value: "Villas For Rent" },
-  { label: "commercial offers", value: "Commercial Offers" },
-  { label: "agro-industrial offers", value: "Agro-Industrial Offers" },
+  { label: "apartments for sell", value: "Apartments For Sell", type:1 },
+  { label: "apartments for rent", value: "Apartments For Rent", type:1  },
+  { label: "lands for sell", value: "Lands For Sell", type:2  },
+  { label: "lands for rent", value: "Lands For Rent", type:2 },
+  { label: "villas for sell", value: "Villas For Sell" , type:1 },
+  { label: "villas for rent", value: "Villas For Rent" , type:1 },
+  { label: "commercial offers", value: "Commercial Offers", type:1  },
+  { label: "agro-industrial offers", value: "Agro-Industrial Offers" , type:1 },
 ];

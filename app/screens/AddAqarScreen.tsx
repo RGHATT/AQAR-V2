@@ -585,30 +585,40 @@ const AddAqarScreen = () => {
               placeholder={i18n.t("area")}
               label={i18n.t("area")}
             />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="numeric"
-              isIncorrect={false}
-              value={data.pieces.toString()}
-              OnChangeText={(text) => {
-                const value = Number.isNaN(parseInt(text)) ? 0 : parseInt(text);
-                setData((prev) => ({ ...prev, pieces: value }));
-              }}
-              placeholder={i18n.t("pieces")}
-              label={i18n.t("pieces")}
-            />
-            <CustomInput
-              secureTextEntry={false}
-              keyboardType="numeric"
-              isIncorrect={false}
-              value={data.floors.toString()}
-              OnChangeText={(text) => {
-                const value = Number.isNaN(parseInt(text)) ? 0 : parseInt(text);
-                setData((prev) => ({ ...prev, floors: value }));
-              }}
-              placeholder={i18n.t("floors")}
-              label={i18n.t("floors")}
-            />
+            {/* Conditionally render pieces and floors inputs only for type 1 */}
+            {propertyCategories.find((cat) => cat.value === data.category)
+              ?.type === 1 && (
+              <>
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="numeric"
+                  isIncorrect={false}
+                  value={data.pieces.toString()}
+                  OnChangeText={(text) => {
+                    const value = Number.isNaN(parseInt(text))
+                      ? 0
+                      : parseInt(text);
+                    setData((prev) => ({ ...prev, pieces: value }));
+                  }}
+                  placeholder={i18n.t("pieces")}
+                  label={i18n.t("pieces")}
+                />
+                <CustomInput
+                  secureTextEntry={false}
+                  keyboardType="numeric"
+                  isIncorrect={false}
+                  value={data.floors.toString()}
+                  OnChangeText={(text) => {
+                    const value = Number.isNaN(parseInt(text))
+                      ? 0
+                      : parseInt(text);
+                    setData((prev) => ({ ...prev, floors: value }));
+                  }}
+                  placeholder={i18n.t("floors")}
+                  label={i18n.t("floors")}
+                />
+              </>
+            )}
 
             <View
               style={tailwind`flex flex-row justify-center items-center w-10/12`}
