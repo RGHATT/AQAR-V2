@@ -409,6 +409,14 @@ export default function FiltersTab({
     setIsOpen(false);
   };
 
+  const generateRangeOptions = (start: number, end: number, step: number) => {
+    const options = [];
+    for (let i = start; i <= end; i += step) {
+      options.push({ key: i.toString(), value: i.toString() });
+    }
+    return options;
+  };
+
   return (
     <Animated.View
       style={[
@@ -581,7 +589,210 @@ export default function FiltersTab({
               ""
             )}
           </View>
-          <CustomRangeSlider
+          {/* Price Range Dropdowns */}
+          <View style={tailwind`w-10/12 my-2`}>
+            <Text
+              style={tailwind`text-[${theme.text}] font-bold text-base mb-2`}
+            >
+              {i18n.t("price range")}
+            </Text>
+            <View style={tailwind`flex-row justify-between`}>
+              <View style={tailwind`w-5/12`}>
+                <SelectList
+                  placeholder="min price"
+                  dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                  inputStyles={tailwind`text-[${theme.text}]`}
+                  boxStyles={tailwind`${
+                    theme.dark ? "" : "bg-white"
+                  } border-white`}
+                  maxHeight={130}
+                  setSelected={(val: string) => {
+                    const value = parseInt(val);
+                    if (value <= filtersData.priceHigh) {
+                      const { priceLow, ...restData } = filtersData;
+                      setFiltersData({ priceLow: value, ...restData });
+                    }
+                  }}
+                  data={generateRangeOptions(20000, 500000, 10000)}
+                  save="value"
+                  defaultOption={
+                    filtersData.priceLow
+                      ? {
+                          key: filtersData.priceLow.toString(),
+                          value: filtersData.priceLow.toString(),
+                        }
+                      : undefined
+                  }
+                />
+              </View>
+              <View style={tailwind`w-5/12`}>
+                <SelectList
+                  placeholder="max price"
+                  dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                  inputStyles={tailwind`text-[${theme.text}]`}
+                  boxStyles={tailwind`${
+                    theme.dark ? "" : "bg-white"
+                  } border-white`}
+                  maxHeight={130}
+                  setSelected={(val: string) => {
+                    const value = parseInt(val);
+                    if (value >= filtersData.priceLow) {
+                      const { priceHigh, ...restData } = filtersData;
+                      setFiltersData({ priceHigh: value, ...restData });
+                    }
+                  }}
+                  data={generateRangeOptions(20000, 500000, 10000)}
+                  save="value"
+                  defaultOption={
+                    filtersData.priceHigh
+                      ? {
+                          key: filtersData.priceHigh.toString(),
+                          value: filtersData.priceHigh.toString(),
+                        }
+                      : undefined
+                  }
+                />
+              </View>
+            </View>
+          </View>
+
+          {/* Area Range Dropdowns */}
+          <View style={tailwind`w-10/12 my-2`}>
+            <Text
+              style={tailwind`text-[${theme.text}] font-bold text-base mb-2`}
+            >
+              {i18n.t("area range")}
+            </Text>
+            <View style={tailwind`flex-row justify-between`}>
+              <View style={tailwind`w-5/12`}>
+                <SelectList
+                  placeholder="min area"
+                  dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                  inputStyles={tailwind`text-[${theme.text}]`}
+                  boxStyles={tailwind`${
+                    theme.dark ? "" : "bg-white"
+                  } border-white`}
+                  maxHeight={130}
+                  setSelected={(val: string) => {
+                    const value = parseInt(val);
+                    if (value <= filtersData.areaHigh) {
+                      const { areaLow, ...restData } = filtersData;
+                      setFiltersData({ areaLow: value, ...restData });
+                    }
+                  }}
+                  data={generateRangeOptions(10, 2500, 10)}
+                  save="value"
+                  defaultOption={
+                    filtersData.areaLow
+                      ? {
+                          key: filtersData.areaLow.toString(),
+                          value: filtersData.areaLow.toString(),
+                        }
+                      : undefined
+                  }
+                />
+              </View>
+              <View style={tailwind`w-5/12`}>
+                <SelectList
+                  placeholder="max area"
+                  dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                  inputStyles={tailwind`text-[${theme.text}]`}
+                  boxStyles={tailwind`${
+                    theme.dark ? "" : "bg-white"
+                  } border-white`}
+                  maxHeight={130}
+                  setSelected={(val: string) => {
+                    const value = parseInt(val);
+                    if (value >= filtersData.areaLow) {
+                      const { areaHigh, ...restData } = filtersData;
+                      setFiltersData({ areaHigh: value, ...restData });
+                    }
+                  }}
+                  data={generateRangeOptions(10, 2500, 10)}
+                  save="value"
+                  defaultOption={
+                    filtersData.areaHigh
+                      ? {
+                          key: filtersData.areaHigh.toString(),
+                          value: filtersData.areaHigh.toString(),
+                        }
+                      : undefined
+                  }
+                />
+              </View>
+            </View>
+          </View>
+
+          {/* Number of Pieces Dropdowns (Conditional) */}
+          {propertyCategories.find((cat) => cat.value === filtersData.category)
+            ?.type === 1 && (
+            <View style={tailwind`w-10/12 my-2`}>
+              <Text
+                style={tailwind`text-[${theme.text}] font-bold text-base mb-2`}
+              >
+                {i18n.t("number of pieces")}
+              </Text>
+              <View style={tailwind`flex-row justify-between`}>
+                <View style={tailwind`w-5/12`}>
+                  <SelectList
+                    placeholder="min pieces"
+                    dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                    inputStyles={tailwind`text-[${theme.text}]`}
+                    boxStyles={tailwind`${
+                      theme.dark ? "" : "bg-white"
+                    } border-white`}
+                    maxHeight={130}
+                    setSelected={(val: string) => {
+                      const value = parseInt(val);
+                      if (value <= filtersData.piecesHigh) {
+                        const { piecesLow, ...restData } = filtersData;
+                        setFiltersData({ piecesLow: value, ...restData });
+                      }
+                    }}
+                    data={generateRangeOptions(1, 50, 1)}
+                    save="value"
+                    defaultOption={
+                      filtersData.piecesLow
+                        ? {
+                            key: filtersData.piecesLow.toString(),
+                            value: filtersData.piecesLow.toString(),
+                          }
+                        : undefined
+                    }
+                  />
+                </View>
+                <View style={tailwind`w-5/12`}>
+                  <SelectList
+                    placeholder="max pieces"
+                    dropdownTextStyles={tailwind`text-[${theme.text}]`}
+                    inputStyles={tailwind`text-[${theme.text}]`}
+                    boxStyles={tailwind`${
+                      theme.dark ? "" : "bg-white"
+                    } border-white`}
+                    maxHeight={130}
+                    setSelected={(val: string) => {
+                      const value = parseInt(val);
+                      if (value >= filtersData.piecesLow) {
+                        const { piecesHigh, ...restData } = filtersData;
+                        setFiltersData({ piecesHigh: value, ...restData });
+                      }
+                    }}
+                    data={generateRangeOptions(1, 50, 1)}
+                    save="value"
+                    defaultOption={
+                      filtersData.piecesHigh
+                        ? {
+                            key: filtersData.piecesHigh.toString(),
+                            value: filtersData.piecesHigh.toString(),
+                          }
+                        : undefined
+                    }
+                  />
+                </View>
+              </View>
+            </View>
+          )}
+          {/* <CustomRangeSlider
             start={20000}
             end={500000}
             lowValue={filtersData.priceLow}
@@ -610,8 +821,8 @@ export default function FiltersTab({
               setFiltersData({ areaHigh: value, ...restData });
             }}
             label={i18n.t("area range")}
-          />
-          {/* Conditionally render pieces and floors inputs only for type 1 */}
+          /> */}
+          {/* Conditionally render pieces and floors inputs only for type 1
           {propertyCategories.find((cat) => cat.value === filtersData.category)
             ?.type === 1 && (
             <>
@@ -631,7 +842,7 @@ export default function FiltersTab({
                 label={i18n.t("number of pieces")}
               />
             </>
-          )}
+          )} */}
           <View style={tailwind`flex-row mb-6`}>
             <FiltersToggle
               title={i18n.t("garage")}

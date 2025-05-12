@@ -14,9 +14,14 @@ import i18n from "../../../i18n/I18n";
 import { useTheme } from "../../../context/themeContext";
 
 import { SelectListProps } from "..";
+
+interface ExtendedSelectListProps extends SelectListProps {
+  translateValues?: boolean; // New prop to control translation of values
+}
+
 type L1Keys = { key?: any; value?: any; disabled?: boolean | undefined };
 
-const SelectList: React.FC<SelectListProps> = ({
+const SelectList: React.FC<ExtendedSelectListProps> = ({
   disabled,
   setSelected,
   placeholder,
@@ -40,6 +45,7 @@ const SelectList: React.FC<SelectListProps> = ({
   save = "key",
   dropdownShown = false,
   fontFamily,
+  translateValues = true,
 }) => {
   const { theme } = useTheme();
 
@@ -67,6 +73,21 @@ const SelectList: React.FC<SelectListProps> = ({
     }).start(() => setDropdown(false));
   };
 
+  // Helper function to determine display value
+  const getDisplayValue = (value: any) => {
+    if (translateValues && value) {
+      const translated = i18n.t(value);
+      // If the translation returns the key itself, assume it doesn't exist
+      if (
+        translated !== value &&
+        translated !== `[missing "${i18n.locale}.${value}" translation]`
+      ) {
+        return translated;
+      }
+    }
+    return value;
+  };
+
   React.useEffect(() => {
     if (maxHeight) setHeight(maxHeight);
   }, [maxHeight]);
@@ -89,7 +110,6 @@ const SelectList: React.FC<SelectListProps> = ({
       defaultOption &&
       oldOption.current != defaultOption.key
     ) {
-      // oldOption.current != null
       oldOption.current = defaultOption.key;
       setSelected(defaultOption.key);
       setSelectedVal(defaultOption.value);
@@ -129,7 +149,7 @@ const SelectList: React.FC<SelectListProps> = ({
               onChangeText={(val) => {
                 let result = data.filter((item: L1Keys) => {
                   val.toLowerCase();
-                  let row = item.value.toLowerCase();
+                  let row = String(item.value).toLowerCase();
                   return row.search(val.toLowerCase()) > -1;
                 });
                 setFilteredData(result);
@@ -168,10 +188,8 @@ const SelectList: React.FC<SelectListProps> = ({
         >
           <Text style={[{ fontFamily }, inputStyles]}>
             {selectedval == ""
-              ? i18n.t(placeholder!)
-                ? i18n.t(placeholder!)
-                : i18n.t("select option")
-              : i18n.t(selectedval)}
+              ? i18n.t(placeholder!) || i18n.t("select option")
+              : getDisplayValue(selectedval)}
           </Text>
           {!arrowicon ? (
             <Image
@@ -220,7 +238,7 @@ const SelectList: React.FC<SelectListProps> = ({
                           disabledTextStyles,
                         ]}
                       >
-                        {i18n.t(value)}
+                        {getDisplayValue(value)}
                       </Text>
                     </TouchableOpacity>
                   );
@@ -245,7 +263,7 @@ const SelectList: React.FC<SelectListProps> = ({
                       }}
                     >
                       <Text style={[{ fontFamily }, dropdownTextStyles]}>
-                        {i18n.t(value)}
+                        {getDisplayValue(value)}
                       </Text>
                     </TouchableOpacity>
                   );
