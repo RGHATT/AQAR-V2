@@ -1,9 +1,7 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getAuth, initializeAuth, getReactNativePersistence} from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import * as firebaseAuth from "firebase/auth";
-
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getStorage } from "firebase/storage";
 
@@ -22,11 +20,11 @@ export const firebaseConfig = {
 
 
 
-const reactNativePersistence = (firebaseAuth as any).getReactNativePersistence;
+const reactNativePersistence = getReactNativePersistence;
 
 // Initialize Firebase
 export const FIREBASE_APP = initializeApp(firebaseConfig);
-export const FIREBASE_AUTH = firebaseAuth.initializeAuth(FIREBASE_APP, {
+export const FIREBASE_AUTH = initializeAuth(FIREBASE_APP, {
   persistence: reactNativePersistence(AsyncStorage),
 });
 export const FIRESTORE_DB = getFirestore(FIREBASE_APP);

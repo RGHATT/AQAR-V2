@@ -97,7 +97,10 @@ export default function PosterProfile({
         <View style={tailwind`flex flex-row items-center justify-center ml-2`}>
           <TouchableOpacity
             onPress={() => {
-              // handleMessageOwner();
+              navigation.navigate("Chat", {
+                userId: userData.id,
+                userName: userData.displayName || userData.email,
+              });
             }}
             activeOpacity={0.9}
             style={tailwind`flex justify-center `}

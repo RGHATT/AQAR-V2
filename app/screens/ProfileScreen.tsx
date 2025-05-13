@@ -346,6 +346,35 @@ const ProfileScreen = ({ navigation }: any) => {
           </View>
         </TouchableOpacity>
         <TouchableOpacity
+          onPress={() => {
+            navigation.navigate("messages", { uid: userData.id });
+          }}
+          //  activeOpacity={0.9}
+          style={tailwind`flex-row  w-full px-8 pt-7 items-center`}
+        >
+          <View style={tailwind` flex items-center justify-center w-15 h-10`}>
+            <Icon
+              size={30}
+              name="chatbubble-outline"
+              type="ionicon"
+              color={theme.text}
+            />
+          </View>
+          <Text
+            style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
+          >
+            {i18n.t("messages")}
+          </Text>
+          <View style={tailwind`ml-auto`}>
+            <Icon
+              size={30}
+              color={theme.text}
+              name="chevron-forward"
+              type="ionicon"
+            />
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
           onPress={() => setChangePasswordVisible(true)}
           //  activeOpacity={0.9}
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
