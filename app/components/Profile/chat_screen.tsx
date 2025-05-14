@@ -133,8 +133,22 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ route, navigation }) => {
           : styles.receivedMessage,
       ]}
     >
-      <Text style={styles.messageText}>{item.text}</Text>
-      <Text style={styles.messageTime}>
+      <Text
+        style={
+          item.senderId === currentUser?.uid
+            ? styles.messageText
+            : styles.receivedMessageText
+        }
+      >
+        {item.text}
+      </Text>
+      <Text
+        style={
+          item.senderId === currentUser?.uid
+            ? styles.receivedMessageTime
+            : styles.messageTime
+        }
+      >
         {(() => {
           let date;
           if (isFirestoreTimestamp(item.timestamp)) {
@@ -232,7 +246,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#E5E5EA",
   },
   messageText: { color: "#FFFFFF", fontSize: 16 },
+  receivedMessageText: { color: "#333", fontSize: 16 },
   messageTime: { color: "#999", fontSize: 12, marginTop: 5 },
+  receivedMessageTime: { color: "#FFFFFF", fontSize: 12, marginTop: 5 },
   inputContainer: {
     flexDirection: "row",
     padding: 10,

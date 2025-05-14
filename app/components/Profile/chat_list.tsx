@@ -64,15 +64,24 @@ const ChatListScreen: React.FC<ChatListScreenProps> = ({ navigation }) => {
             .map((doc) => {
               const data = doc.data();
               return {
-                uid: data.id || doc.id, // Use 'id' from your User type
+                uid: data.id || doc.id,
                 email: data.email || "",
                 displayName: data.displayName || "",
-                photoURL: data.pfp || "", // Use 'pfp' from your User type
+                photoURL: data.pfp || "",
                 lastMessage: data.lastMessage || "",
                 lastMessageTime: data.lastMessageTime || "",
               } as User;
             })
-            .filter((user: User) => user.uid && user.uid !== user.uid);
+            // .filter(
+            //   (user: User) =>
+            //     user.uid && user.uid !== FIREBASE_AUTH.currentUser?.uid
+            // );
+            .filter(
+              (user: User) =>
+                user.uid &&
+                user.uid !== FIREBASE_AUTH.currentUser?.uid &&
+                user.lastMessage // Only include users with a lastMessage
+            );
           setUsers(userList);
           setLoading(false);
         },
@@ -120,7 +129,14 @@ const ChatListScreen: React.FC<ChatListScreenProps> = ({ navigation }) => {
           {item.lastMessage || "Start a conversation"}
         </Text>
       </View>
-      <Text style={styles.timestamp}>{item.lastMessageTime || ""}</Text>
+      <Text style={styles.timestamp}>
+        {item.lastMessageTime
+          ? new Date(item.lastMessageTime).toLocaleDateString("en-GB", {
+              day: "2-digit",
+              month: "short",
+            })
+          : ""}
+      </Text>
     </TouchableOpacity>
   );
 
