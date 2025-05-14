@@ -47,6 +47,7 @@ export interface PropertyData {
 }
 
 export interface FiltersData {
+  id: string
   ownerID: string;
   category: string;
   governorate: string;

@@ -8,6 +8,7 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
+import { Timestamp } from "firebase/firestore";
 import { FIRESTORE_DB, FIREBASE_AUTH } from "../../firebase/config";
 import {
   collection,
@@ -21,6 +22,10 @@ import {
 } from "firebase/firestore";
 import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack"; // Correct import
+import { Icon } from "@rneui/base";
+import tailwind from "twrnc";
+import { useTheme } from "../../context/themeContext";
+import i18n from "../../i18n/I18n";
 
 // Define RootStackParamList in the file or import it
 type RootStackParamList = {
@@ -79,6 +84,10 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ route, navigation }) => {
   const [newMessage, setNewMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const currentUser = FIREBASE_AUTH.currentUser;
+  const { theme } = useTheme();
+  const isFirestoreTimestamp = (timestamp: any): timestamp is Timestamp => {
+    return timestamp && typeof timestamp.toDate === "function";
+  };
 
   useEffect(() => {
     if (!currentUser) return;
@@ -126,7 +135,26 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ route, navigation }) => {
     >
       <Text style={styles.messageText}>{item.text}</Text>
       <Text style={styles.messageTime}>
-        {new Date(item.timestamp).toLocaleTimeString()}
+        {(() => {
+          let date;
+          if (isFirestoreTimestamp(item.timestamp)) {
+            // Firestore Timestamp
+            date = item.timestamp.toDate();
+          } else if (
+            item.timestamp &&
+            !isNaN(new Date(item.timestamp).getTime())
+          ) {
+            // String or millisecond timestamp
+            date = new Date(item.timestamp);
+          } else {
+            return "Invalid Time";
+          }
+          return date.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          });
+        })()}
       </Text>
     </View>
   );
@@ -138,11 +166,25 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ route, navigation }) => {
       </View>
     );
   }
-
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{userName}</Text>
+      <View style={tailwind`flex-row items-center self-start p-3`}>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.goBack();
+          }}
+          style={tailwind`mx-2 mr-5`}
+        >
+          <Icon
+            size={30}
+            name="arrow-back-outline"
+            type="ionicon"
+            color={theme.iconPrimary}
+          />
+        </TouchableOpacity>
+        <Text style={tailwind`font-bold text-[${theme.text}] text-2xl`}>
+          {userName}
+        </Text>
       </View>
       <FlatList
         data={messages}
@@ -155,10 +197,10 @@ const ChatScreen: React.FC<ChatScreenProps> = ({ route, navigation }) => {
           style={styles.input}
           value={newMessage}
           onChangeText={setNewMessage}
-          placeholder="Type a message..."
+          placeholder={i18n.t("type_message")}
         />
         <TouchableOpacity style={styles.sendButton} onPress={handleSend}>
-          <Text style={styles.sendButtonText}>Send</Text>
+          <Text style={styles.sendButtonText}>{i18n.t("send")}</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -183,13 +225,13 @@ const styles = StyleSheet.create({
   },
   sentMessage: {
     alignSelf: "flex-end",
-    backgroundColor: "#007AFF",
+    backgroundColor: "#4CBB17",
   },
   receivedMessage: {
     alignSelf: "flex-start",
     backgroundColor: "#E5E5EA",
   },
-  messageText: { color: "#333", fontSize: 16 },
+  messageText: { color: "#FFFFFF", fontSize: 16 },
   messageTime: { color: "#999", fontSize: 12, marginTop: 5 },
   inputContainer: {
     flexDirection: "row",
@@ -207,7 +249,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   sendButton: {
-    backgroundColor: "#007AFF",
+    backgroundColor: "#4CBB17",
     borderRadius: 20,
     padding: 10,
     justifyContent: "center",

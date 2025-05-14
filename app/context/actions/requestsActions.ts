@@ -41,8 +41,11 @@ export const getAllUserRequests = (
       const docSnap = await getDocs(q);
       let requestsData: FiltersData[] = [];
       docSnap.forEach((doc) => {
-        // doc.data() is never undefined for query doc snapshots
-        requestsData.push({ ...(doc.data() as FiltersData) });
+        console.log('property id request:', doc.id, doc.data());
+        requestsData.push({
+          ...doc.data(), 
+          id: doc.id,
+        } as FiltersData);
       });
 
       dispatch({

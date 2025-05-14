@@ -49,6 +49,8 @@
   "floors": "Floors (Optional)",
   "new": "New",
   "owner": "Owner",
+  "type_message":"Type message here..",
+  "send": "Send",
   "filters": "Filters",
   "favorites": "Favorites",
   "property details": "Property Details",

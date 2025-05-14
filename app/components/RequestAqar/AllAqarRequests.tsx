@@ -31,11 +31,13 @@ export default function AllRequests({ navigation }: any) {
     <View style={tailwind`bg-[${theme.background}] w-full h-full`}>
       <ScrollView>
         <View style={tailwind` flex-col w-full h-full`}>
-          {requestsData.map((data, index) => (
-            <View key={index} style={tailwind`my-3`}>
-              <RequestDetails data={data} navigationObj={navigation} />
-            </View>
-          ))}
+          {requestsData.map((data, index) => {
+            return (
+              <View key={index} style={tailwind`my-3`}>
+                <RequestDetails data={data} navigationObj={navigation} />
+              </View>
+            );
+          })}
         </View>
       </ScrollView>
     </View>
