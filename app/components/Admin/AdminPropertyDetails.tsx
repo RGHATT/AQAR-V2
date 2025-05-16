@@ -19,6 +19,7 @@ import {
 import { adminGetAllPropertyData } from "../../context/actions/adminActions";
 import i18n from "../../i18n/I18n";
 import { useTheme } from "../../context/themeContext";
+import { getAllApprovedPropertyData } from "../../context/actions/propertiesActions";
 
 interface IAdminPropertyDetailsProps {
   navigationObj: any;
@@ -38,6 +39,7 @@ export default function AdminPropertyDetails({
     setIsLoading(true);
 
     await adminApproveAd(propertyData.id);
+    await dispatch(getAllApprovedPropertyData((error) => console.error(error)));
     await dispatch(adminGetAllPropertyData((error) => console.error(error)));
     setIsLoading(false);
   }
