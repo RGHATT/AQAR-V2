@@ -215,7 +215,10 @@ const AddAqarScreen = () => {
       setErrorMessage(i18n.t("you need to enter the area of your AD"));
       return false;
     }
-    if (data.pieces === 0) {
+    if (
+      data.pieces === 0 &&
+      propertyCategories.find((cat) => cat.value === data.category)?.type === 1
+    ) {
       setErrorMessage(i18n.t("you need to enter the pieces for your AD"));
       return false;
     }
