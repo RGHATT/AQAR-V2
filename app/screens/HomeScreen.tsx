@@ -38,6 +38,7 @@ export default function HomeScreen({ navigation }: any) {
   ) as PropertyData[];
 
   const [filters, setFilters] = useState<FiltersData>({
+    id: "",
     ownerID: "",
     category: "",
     governorate: "",
@@ -54,7 +55,8 @@ export default function HomeScreen({ navigation }: any) {
   });
 
   const [filteredData, setFilteredData] = useState<PropertyData[]>([]);
-  const [isVisible, setIsVisible] = useState(false);
+  const [showSingleProperty, setShowSingleProperty] =
+    useState<PropertyData | null>(null);
   const allData = useSelector((state: any) => state.admin).data;
   const userData = useSelector((state: any) => state.auth).user as User;
 
@@ -188,12 +190,14 @@ export default function HomeScreen({ navigation }: any) {
     closePropertyDetails();
   };
   const openPropertyDetails = () => {
+    if (filtersIsOpen) closeTab();
     Animated.timing(animation, {
       toValue: 5,
       duration: 500,
       useNativeDriver: false,
     }).start();
-    setIsVisible(true);
+    setShowSingleProperty(selectedProperty);
+    setLayoutVisible(true);
   };
 
   const closePropertyDetails = () => {
@@ -202,7 +206,8 @@ export default function HomeScreen({ navigation }: any) {
       duration: 300,
       useNativeDriver: false,
     }).start();
-    setIsVisible(false);
+    setShowSingleProperty(null);
+    setLayoutVisible(false);
   };
 
   const openTab = () => {
@@ -362,6 +367,7 @@ export default function HomeScreen({ navigation }: any) {
           <View style={tailwind`ml-6 mt-4 flex-row items-center `}>
             <TouchableOpacity
               onPress={() => {
+                setShowSingleProperty(null);
                 setLayoutVisible(false);
               }}
               style={tailwind``}
@@ -392,7 +398,17 @@ export default function HomeScreen({ navigation }: any) {
         </View>
         <View style={tailwind`h-11/12 bg-[${theme.background}]`}>
           <ScrollView>
-            {filteredData !== null &&
+            {showSingleProperty ? (
+              <View style={tailwind`flex-1`}>
+                <View style={tailwind`my-4`}>
+                  <PropertyDetails
+                    propertyData={showSingleProperty}
+                    navigationObj={navigation}
+                  />
+                </View>
+              </View>
+            ) : (
+              filteredData !== null &&
               filteredData.map((data, index) => (
                 <View key={index} style={tailwind`flex-1`}>
                   <View style={tailwind`my-4`}>
@@ -402,7 +418,8 @@ export default function HomeScreen({ navigation }: any) {
                     />
                   </View>
                 </View>
-              ))}
+              ))
+            )}
           </ScrollView>
         </View>
         <FiltersTab
