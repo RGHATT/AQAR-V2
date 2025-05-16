@@ -85,7 +85,7 @@ export const addRequestToAdmin = (
         // doc.data() is never undefined for query doc snapshots
         requestsData.push({ ...(doc.data() as FiltersData) });
       });
-      requestsData.push(data);
+      // requestsData.push(data);
       dispatch({
         type: SET_MYREQUESTS,
         payload: requestsData,
