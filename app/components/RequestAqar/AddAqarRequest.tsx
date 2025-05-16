@@ -34,6 +34,7 @@ export default function AddRequest() {
     .myRequests as FiltersData[];
   const dispatch = useDispatch<any>();
   const [data, setData] = React.useState<FiltersData>({
+    id: "",
     ownerID: "",
     category: "",
     governorate: "",
@@ -80,6 +81,7 @@ export default function AddRequest() {
     );
     console.log(requestsData.length);
     setData({
+      id: "",
       ownerID: "",
       category: "",
       governorate: "",
@@ -199,6 +201,11 @@ export default function AddRequest() {
             <View style={tailwind`w-40`}>
               <SelectList
                 placeholder="select option"
+                defaultOption={
+                  data.municipality
+                    ? { key: data.municipality, value: data.municipality }
+                    : { key: "", value: "" }
+                }
                 dropdownTextStyles={tailwind`text-[${theme.text}]`}
                 inputStyles={tailwind`text-[${theme.text}]`}
                 boxStyles={tailwind`${
@@ -247,6 +254,11 @@ export default function AddRequest() {
             <View style={tailwind`w-40`}>
               <SelectList
                 placeholder="select option"
+                defaultOption={
+                  data.district
+                    ? { key: data.district, value: data.district }
+                    : { key: "", value: "" }
+                }
                 dropdownTextStyles={tailwind`text-[${theme.text}]`}
                 inputStyles={tailwind`text-[${theme.text}]`}
                 boxStyles={tailwind`${

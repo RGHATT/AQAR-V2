@@ -387,6 +387,7 @@ export default function FiltersTab({
   // Function to clear filters
   const clearFilters = () => {
     setFiltersData({
+      id: "",
       ownerID: "",
       category: "",
       governorate: "",
@@ -491,7 +492,12 @@ export default function FiltersTab({
                 } border-white`}
                 setSelected={(val: string) => {
                   const { governorate, ...restData } = filtersData;
-                  setFiltersData({ governorate: val, ...restData });
+                  setFiltersData({
+                    governorate: val,
+                    ...restData,
+                    municipality: "",
+                    district: "",
+                  });
                 }}
                 data={governorateData.map((g) => ({
                   key: g.name,
@@ -524,6 +530,14 @@ export default function FiltersTab({
             <View style={tailwind`w-40`}>
               <SelectList
                 placeholder="select option"
+                defaultOption={
+                  filtersData.municipality
+                    ? {
+                        key: filtersData.municipality,
+                        value: filtersData.municipality,
+                      }
+                    : { key: "", value: "" }
+                }
                 dropdownTextStyles={tailwind`text-[${theme.text}]`}
                 inputStyles={tailwind`text-[${theme.text}]`}
                 boxStyles={tailwind`${
@@ -532,7 +546,11 @@ export default function FiltersTab({
                 disabled={!filtersData.governorate}
                 setSelected={(val: string) => {
                   const { municipality, ...restData } = filtersData;
-                  setFiltersData({ municipality: val, ...restData });
+                  setFiltersData({
+                    municipality: val,
+                    ...restData,
+                    district: "",
+                  });
                 }}
                 data={
                   filtersData.governorate &&
@@ -572,6 +590,11 @@ export default function FiltersTab({
             <View style={tailwind`w-40`}>
               <SelectList
                 placeholder="select option"
+                defaultOption={
+                  filtersData.district
+                    ? { key: filtersData.district, value: filtersData.district }
+                    : { key: "", value: "" }
+                }
                 dropdownTextStyles={tailwind`text-[${theme.text}]`}
                 inputStyles={tailwind`text-[${theme.text}]`}
                 boxStyles={tailwind`${

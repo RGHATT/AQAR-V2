@@ -423,6 +423,11 @@ const AddAqarScreen = () => {
                 )}
                 <View style={tailwind`w-40`}>
                   <SelectList
+                    defaultOption={
+                      data.municipality
+                        ? { key: data.municipality, value: data.municipality }
+                        : { key: "", value: "" }
+                    }
                     placeholder="select option"
                     dropdownTextStyles={tailwind`text-[${theme.text}]`}
                     inputStyles={tailwind`text-[${theme.text}]`}
@@ -472,6 +477,11 @@ const AddAqarScreen = () => {
                 <View style={tailwind`w-40`}>
                   <SelectList
                     placeholder="select option"
+                    defaultOption={
+                      data.district
+                        ? { key: data.district, value: data.district }
+                        : { key: "", value: "" }
+                    }
                     dropdownTextStyles={tailwind`text-[${theme.text}]`}
                     inputStyles={tailwind`text-[${theme.text}]`}
                     boxStyles={tailwind`${
