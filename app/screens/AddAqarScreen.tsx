@@ -183,19 +183,19 @@ const AddAqarScreen = () => {
       setErrorMessage(i18n.t("you need to select two or more images!"));
       return false;
     }
-    if (data.category.length < 2) {
+    if (data.category.trim() === "") {
       setErrorMessage(i18n.t("you need to select a category for your AD"));
       return false;
     }
-    if (data.governorate.length < 2) {
+    if (data.governorate.trim() === "") {
       setErrorMessage(i18n.t("you need to select a governorate for your AD"));
       return false;
     }
-    if (data.municipality.length < 2) {
+    if (data.municipality.trim() === "") {
       setErrorMessage(i18n.t("you need to select a municipality for your AD"));
       return false;
     }
-    if (data.district.length < 2) {
+    if (data.district.trim() === "") {
       setErrorMessage(i18n.t("you need to select a district for your AD"));
       return false;
     }
@@ -203,7 +203,7 @@ const AddAqarScreen = () => {
       setErrorMessage(i18n.t("you need to select a location for your AD"));
       return false;
     }
-    if (data.title.length < 2) {
+    if (data.title.trim() === "") {
       setErrorMessage(i18n.t("you need to enter a title for your AD"));
       return false;
     }

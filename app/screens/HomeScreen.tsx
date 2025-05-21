@@ -44,12 +44,12 @@ export default function HomeScreen({ navigation }: any) {
     governorate: "",
     municipality: "",
     district: "",
-    priceLow: 20000,
-    priceHigh: 500000,
-    areaLow: 10,
-    areaHigh: 2500,
-    piecesLow: 1,
-    piecesHigh: 50,
+    priceLow: 0,
+    priceHigh: 50000000,
+    areaLow: 0,
+    areaHigh: 25000,
+    piecesLow: 0,
+    piecesHigh: 150,
     garage: false,
     furnished: false,
   });
@@ -135,37 +135,30 @@ export default function HomeScreen({ navigation }: any) {
     );
   }, [dispatch, allData]); // Include dataLoaded in the dependency array
 
-  useEffect(() => {
-    if (propertiesData == null) return;
-    // Assuming properties is your array of PropertyData
-    const filteredProperties = propertiesData.filter((property) => {
-      // Check if each property satisfies the filter conditions
+  const filteredProperties = React.useMemo(() => {
+    if (!propertiesData) return [];
+    return propertiesData.filter((property) => {
       return (
-        // Check category
         (filters.category === "" || property.category === filters.category) &&
-        // Check governorate
         (filters.governorate === "" ||
           property.governorate === filters.governorate) &&
-        // Check municipality
         (filters.municipality === "" ||
           property.municipality === filters.municipality) &&
-        // Check district
         (filters.district === "" || property.district === filters.district) &&
-        // Check price range
         property.price >= filters.priceLow &&
         property.price <= filters.priceHigh &&
-        // Check area range
         property.area >= filters.areaLow &&
         property.area <= filters.areaHigh &&
-        // Check pieces range
         property.pieces >= filters.piecesLow &&
         property.pieces <= filters.piecesHigh &&
-        // Check garage
         (!filters.garage || property.garage) &&
-        // Check isNew
         (!filters.furnished || property.furnished)
       );
     });
+  }, [propertiesData, filters]);
+
+  useEffect(() => {
+    if (propertiesData == null) return;
     setFilteredData(filteredProperties);
     const markers: MarkerData[] = filteredProperties.map((propertyData) => ({
       latitude: propertyData.coordinates.latitude,
@@ -359,68 +352,88 @@ export default function HomeScreen({ navigation }: any) {
         <FontAwesome name="location-arrow" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
 
-      <Modal
-        style={tailwind`flex-col w-full h-full bg-[${theme.background}]`}
-        visible={layoutVisible}
-      >
-        <View style={tailwind`h-1/12 bg-[${theme.background}]`}>
-          <View style={tailwind`ml-6 mt-4 flex-row items-center `}>
-            <TouchableOpacity
-              onPress={() => {
-                setShowSingleProperty(null);
-                setLayoutVisible(false);
-              }}
-              style={tailwind``}
-            >
-              <Icon
-                size={30}
-                name="arrow-back-outline"
-                type="ionicon"
-                color="#4CBB17"
-              />
-            </TouchableOpacity>
-            <Text style={tailwind`text-[${theme.text}] ml-5 font-bold text-xl`}>
-              {i18n.t("property list")}
-            </Text>
-          </View>
+      {/* Single Property View with Animated.View */}
+      {showSingleProperty && (
+        <Animated.View
+          style={[
+            tailwind`flex flex-col justify-center items-center absolute bottom-0 w-full`,
+            { transform: [{ translateY: animation }] },
+          ]}
+        >
+          <PropertyDetails
+            propertyData={showSingleProperty}
+            navigationObj={navigation}
+          />
+          {/* Back button for single property */}
           <TouchableOpacity
             onPress={() => {
-              if (!filtersIsOpen) openTab();
-              else {
-                closeTab();
-              }
+              closePropertyDetails();
             }}
-            activeOpacity={0.9}
-            style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.7 bg-[${theme.primary}] rounded-lg w-10 h-10`}
+            style={tailwind`absolute top-4 left-4 bg-[${theme.background}] rounded-full p-2`}
           >
-            <FontAwesome name="sliders" size={25} color={theme.iconPrimary} />
+            <Icon
+              size={30}
+              name="arrow-back-outline"
+              type="ionicon"
+              color="#4CBB17"
+            />
           </TouchableOpacity>
-        </View>
-        <View style={tailwind`h-11/12 bg-[${theme.background}]`}>
-          <ScrollView>
-            {showSingleProperty ? (
-              <View style={tailwind`flex-1`}>
-                <View style={tailwind`my-4`}>
+        </Animated.View>
+      )}
+
+      {/* Modal for Property List */}
+      <Modal
+        style={tailwind`flex-col w-full h-full bg-[${theme.background}]`}
+        visible={layoutVisible && !showSingleProperty}
+        animationType="slide"
+      >
+        <View style={tailwind`flex-1 bg-[${theme.background}]`}>
+          {/* Header for property list */}
+          <View style={tailwind`h-1/12 bg-[${theme.background}]`}>
+            <View style={tailwind`ml-6 mt-4 flex-row items-center`}>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowSingleProperty(null);
+                  setLayoutVisible(false);
+                }}
+              >
+                <Icon
+                  size={30}
+                  name="arrow-back-outline"
+                  type="ionicon"
+                  color="#4CBB17"
+                />
+              </TouchableOpacity>
+              <Text
+                style={tailwind`text-[${theme.text}] ml-5 font-bold text-xl`}
+              >
+                {i18n.t("property list")}
+              </Text>
+            </View>
+            <TouchableOpacity
+              onPress={() => {
+                if (!filtersIsOpen) openTab();
+                else closeTab();
+              }}
+              activeOpacity={0.9}
+              style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.7 bg-[${theme.primary}] rounded-lg w-10 h-10`}
+            >
+              <FontAwesome name="sliders" size={25} color={theme.iconPrimary} />
+            </TouchableOpacity>
+          </View>
+          {/* Property list */}
+          <View style={tailwind`flex-1 bg-[${theme.background}]`}>
+            <ScrollView>
+              {filteredData?.map((data, index) => (
+                <View key={index} style={tailwind`my-4`}>
                   <PropertyDetails
-                    propertyData={showSingleProperty}
+                    propertyData={data}
                     navigationObj={navigation}
                   />
                 </View>
-              </View>
-            ) : (
-              filteredData !== null &&
-              filteredData.map((data, index) => (
-                <View key={index} style={tailwind`flex-1`}>
-                  <View style={tailwind`my-4`}>
-                    <PropertyDetails
-                      propertyData={data}
-                      navigationObj={navigation}
-                    />
-                  </View>
-                </View>
-              ))
-            )}
-          </ScrollView>
+              ))}
+            </ScrollView>
+          </View>
         </View>
         <FiltersTab
           filtersData={filters}
@@ -431,6 +444,15 @@ export default function HomeScreen({ navigation }: any) {
           translateY={translateY}
         />
       </Modal>
+
+      <FiltersTab
+        filtersData={filters}
+        setFiltersData={(data: FiltersData) => applyFilters(data)}
+        isOpen={filtersIsOpen}
+        setIsOpen={setfiltersIsOpen}
+        onClose={() => closeTab()}
+        translateY={translateY}
+      />
 
       <FiltersTab
         filtersData={filters}
