@@ -15,7 +15,6 @@ jobs:
       # Build for web using Expo
       - name: Build for web using Expo
         run: npx expo export:web
-        working-directory: Aqar
 
 
       # Deploy to Firebase Hosting
