@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "akarat-acedd"
-  }
+    "default": "akarat-acedd",
+    "Aqar": "akarat-acedd"
+  },
+  "targets": {},
+  "etags": {}
 }
