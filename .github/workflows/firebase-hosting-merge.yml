@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: npm install -g expo-cli
+      
+       name: Install project dependencies
+        run: npm install
 
       # Build for web using Expo
       - name: Build for web using Expo
