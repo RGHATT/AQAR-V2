@@ -10,14 +10,14 @@ jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
 
+#Install Expo CLI globally
       - name: Install Expo CLI globally
-      - run: npm install -g expo-cli
+      - uses: npm install -g expo-cli
 
+# Install project depend
       - name: Install project dependencies
-        run: npm install
+        uses: npm install
 
       # Build for web using Expo
       - name: Build for web using Expo
