@@ -24,4 +24,4 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AKARAT_ACEDD }}
           channelId: live
           projectId: akarat-acedd
-          entryPoint: ./web
+          entryPoint: .
