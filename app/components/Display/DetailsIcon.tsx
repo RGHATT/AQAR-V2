@@ -3,6 +3,8 @@ import React from "react";
 import { Icon } from "@rneui/base";
 import tailwind from "twrnc";
 import { useTheme } from "../../context/themeContext";
+import { MdDoorFront, MdStairs } from "react-icons/md";
+import { IoResize } from "react-icons/io5";
 
 interface IDetailsIcon {
   iconName: string;
@@ -24,7 +26,15 @@ export default function DetailsIcon({
         <View
           style={tailwind`flex items-center justify-center rounded-full w-12 h-12 bg-[${theme.primary}]`}
         >
-          <Icon color="#4CBB17" name={iconName} type={iconType} />
+          {iconName === "door-front" ? (
+            <MdDoorFront color="#4CBB17" size={30} />
+          ) : iconName === "stairs" ? (
+            <MdStairs color="#4CBB17" size={30} />
+          ) : iconName === "resize-full-screen" ? (
+            <IoResize color="#4CBB17" size={30} />
+          ) : (
+            ""
+          )}
         </View>
         <Text style={tailwind`text-[${theme.text}] font-bold`}>{label}</Text>
       </View>

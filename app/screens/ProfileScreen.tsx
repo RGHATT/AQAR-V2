@@ -8,8 +8,14 @@ import {
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import tailwind, { useAppColorScheme } from "twrnc";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import { Icon } from "@rneui/base";
+import {
+  BsFillPencilFill,
+  BsFillPersonFill,
+  BsFillTelephoneFill,
+} from "react-icons/bs";
+import { IoChevronForwardOutline, IoLanguage } from "react-icons/io5";
+import { BiHistory } from "react-icons/bi";
+import { MdPassword, MdLogout, MdOutlineWbSunny } from "react-icons/md";
 import { useDispatch } from "react-redux";
 import { logout } from "../context/actions/authActions";
 import { useSelector } from "react-redux";
@@ -246,11 +252,10 @@ const ProfileScreen = ({ navigation }: any) => {
               uri: userData?.pfp,
             }}
           />
-          <FontAwesome
+          <BsFillPencilFill
             style={tailwind`absolute top-22 left-23`}
             color={"#4CBB17"}
             size={30}
-            name="pencil-square"
           />
         </TouchableOpacity>
 
@@ -275,7 +280,7 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-7 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <FontAwesome size={30} color={theme.text} name="history" />
+            <BiHistory size={39} color={theme.text} />
           </View>
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
@@ -283,12 +288,7 @@ const ProfileScreen = ({ navigation }: any) => {
             {i18n.t("view post history")}
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon
-              size={30}
-              color={theme.text}
-              name="chevron-forward"
-              type="ionicon"
-            />
+            <IoChevronForwardOutline size={30} color={theme.text} />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
@@ -301,7 +301,7 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon size={30} color={theme.text} name="phone" type="enttypo" />
+            <BsFillTelephoneFill size={30} color={theme.text} />
           </View>
 
           <Text
@@ -310,12 +310,7 @@ const ProfileScreen = ({ navigation }: any) => {
             {i18n.t("change phone number")}
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon
-              size={32}
-              color={theme.text}
-              name="chevron-forward"
-              type="ionicon"
-            />
+            <IoChevronForwardOutline size={32} color={theme.text} />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
@@ -328,7 +323,7 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <FontAwesome color={theme.text} size={30} name="user" />
+            <BsFillPersonFill color={theme.text} size={30} name="user" />
           </View>
 
           <Text
@@ -337,7 +332,7 @@ const ProfileScreen = ({ navigation }: any) => {
             {i18n.t("change username")}
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon
+            <IoChevronForwardOutline
               size={30}
               color={theme.text}
               name="chevron-forward"
@@ -351,7 +346,7 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon
+            <MdPassword
               size={30}
               color={theme.text}
               name="password"
@@ -365,7 +360,7 @@ const ProfileScreen = ({ navigation }: any) => {
             {i18n.t("reset password")}
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon
+            <IoChevronForwardOutline
               size={30}
               color={theme.text}
               name="chevron-forward"
@@ -382,7 +377,7 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon
+            <MdOutlineWbSunny
               size={30}
               color={theme.text}
               name="light-down"
@@ -414,7 +409,12 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon size={30} color={theme.text} name="language" type="ionicon" />
+            <IoLanguage
+              size={30}
+              color={theme.text}
+              name="language"
+              type="ionicon"
+            />
           </View>
           <Text
             style={tailwind`ml-5 font-semibold text-base text-[${theme.text}]`}
@@ -435,7 +435,7 @@ const ProfileScreen = ({ navigation }: any) => {
           style={tailwind`flex-row  w-full pb-8 px-8 pt-8 items-center`}
         >
           <View style={tailwind` flex items-center justify-center w-15 h-10`}>
-            <Icon
+            <MdLogout
               size={30}
               color={theme.text}
               style={tailwind`pl-2`}
@@ -448,7 +448,7 @@ const ProfileScreen = ({ navigation }: any) => {
             {i18n.t("logout")}
           </Text>
           <View style={tailwind`ml-auto`}>
-            <Icon
+            <IoChevronForwardOutline
               size={30}
               color={"#FA706F"}
               name="chevron-forward"

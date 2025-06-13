@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import { User } from "../../context/types";
 import { useTheme } from "../../context/themeContext";
 import i18n from "../../i18n/I18n";
+import { BsFillTelephoneFill, BsWhatsapp } from "react-icons/bs";
 
 interface IposterProfileProps {
   userData: User | undefined;
@@ -79,7 +80,12 @@ export default function PosterProfile({
               activeOpacity={0.9}
               style={tailwind`flex justify-center `}
             >
-              <Icon size={25} name="call" type="ionicon" color="#4CBB17" />
+              <BsFillTelephoneFill
+                size={25}
+                name="call"
+                type="ionicon"
+                color="#4CBB17"
+              />
             </TouchableOpacity>
           )}
         </View>
@@ -91,7 +97,7 @@ export default function PosterProfile({
             activeOpacity={0.9}
             style={tailwind`flex justify-center `}
           >
-            <Icon
+            <BsWhatsapp
               size={25}
               name="logo-whatsapp"
               type="ionicon"

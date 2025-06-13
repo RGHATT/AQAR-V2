@@ -10,7 +10,7 @@ import { PropertyData } from "../context/types";
 import { getOwnerProperties } from "../context/actions/propertiesActions";
 import tailwind from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
-import { Icon } from "@rneui/base";
+import { IoArrowBackOutline } from "react-icons/io5";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
 
@@ -46,7 +46,7 @@ export default function PostHistoryScreen({ route, navigation }: any) {
           }}
           style={tailwind`mx-2 mr-5`}
         >
-          <Icon
+          <IoArrowBackOutline
             size={30}
             name="arrow-back-outline"
             type="ionicon"

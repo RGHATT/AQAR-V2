@@ -11,19 +11,19 @@ import RadioButton from "../components/Input/RadioButton";
 import tailwind from "twrnc";
 import PropertyDetails from "../components/Display/PropertyDetails";
 import MapView, { MarkerPressEvent, PanDragEvent } from "react-native-maps";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
 import FiltersTab from "../components/Display/FilterTab";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllApprovedPropertyData } from "../context/actions/propertiesActions";
 import { FiltersData, MarkerData, PropertyData, User } from "../context/types";
 import { propertyCategories } from "../components/constants";
-import { Icon } from "@rneui/base";
 import * as Location from "expo-location";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
 import { BackHandler } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import MainMap from "../components/Map/MainMap";
+import { FaSlidersH, FaLocationArrow } from "react-icons/fa";
+import { IoMenu, IoLayers, IoArrowBackOutline } from "react-icons/io5";
 
 export default function HomeScreen({ navigation }: any) {
   const animation = useRef(new Animated.Value(-200)).current;
@@ -301,11 +301,11 @@ export default function HomeScreen({ navigation }: any) {
               {i18n.t("search")}
             </Text>
           </View>
-          {/* Filter icon button */}
+          {/* Filter Ionicons button */}
           <View
             style={tailwind`w-8 h-8 bg-white rounded-full items-center justify-center shadow-md`}
           >
-            <FontAwesome name="sliders" size={20} color={"#4CBB17"} />
+            <FaSlidersH name="sliders" size={20} color={"#4CBB17"} />
           </View>
         </TouchableOpacity>
       </View>
@@ -328,7 +328,7 @@ export default function HomeScreen({ navigation }: any) {
         activeOpacity={0.9}
         style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-64 bg-[${theme.background}]  rounded-lg w-10 h-10`}
       >
-        <Icon type="ionicon" name="menu" size={25} color={"#4CBB17"} />
+        <IoMenu type="ionicon" name="menu" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
         onPress={() => {
@@ -337,7 +337,7 @@ export default function HomeScreen({ navigation }: any) {
         activeOpacity={0.9}
         style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-50 bg-[${theme.background}]  rounded-lg w-10 h-10`}
       >
-        <Icon name="layers" type="ionicon" size={25} color={"#4CBB17"} />
+        <IoLayers name="layers" type="ionicon" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
       <TouchableOpacity
         onPress={async () => {
@@ -346,7 +346,7 @@ export default function HomeScreen({ navigation }: any) {
         activeOpacity={0.9}
         style={tailwind`absolute flex items-center justify-center left-10.3/12 bottom-36 bg-[${theme.background}]  rounded-lg w-10 h-10`}
       >
-        <FontAwesome name="location-arrow" size={25} color={"#4CBB17"} />
+        <FaLocationArrow name="location-arrow" size={25} color={"#4CBB17"} />
       </TouchableOpacity>
 
       {/* Single Property View with Animated.View */}
@@ -368,7 +368,7 @@ export default function HomeScreen({ navigation }: any) {
             }}
             style={tailwind`absolute top-4 left-4 bg-[${theme.background}] rounded-full p-2`}
           >
-            <Icon
+            <IoArrowBackOutline
               size={30}
               name="arrow-back-outline"
               type="ionicon"
@@ -394,7 +394,7 @@ export default function HomeScreen({ navigation }: any) {
                   setLayoutVisible(false);
                 }}
               >
-                <Icon
+                <IoArrowBackOutline
                   size={30}
                   name="arrow-back-outline"
                   type="ionicon"
@@ -415,7 +415,7 @@ export default function HomeScreen({ navigation }: any) {
               activeOpacity={0.9}
               style={tailwind`absolute flex items-center justify-center left-10.3/12 top-2.7 bg-[${theme.primary}] rounded-lg w-10 h-10`}
             >
-              <FontAwesome name="sliders" size={25} color={theme.iconPrimary} />
+              <FaSlidersH name="sliders" size={25} color={theme.iconPrimary} />
             </TouchableOpacity>
           </View>
           {/* Property list */}

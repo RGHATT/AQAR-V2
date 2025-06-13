@@ -2,12 +2,15 @@ import { View, Text, ActivityIndicator } from "react-native";
 import React from "react";
 import tw from "twrnc";
 import CustomButton from "../components/Input/CustomButton";
-import { Icon } from "@rneui/base";
 import AllRequests from "../components/RequestAqar/AllAqarRequests";
 import AddRequest from "../components/RequestAqar/AddAqarRequest";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
+
+// React Icons
+import { IoMenu } from "react-icons/io5";
+import { IoAddCircle, IoAddCircleOutline } from "react-icons/io5";
 
 export default function RequestAqarScreen() {
   const TopTab = createMaterialTopTabNavigator();
@@ -20,26 +23,25 @@ export default function RequestAqarScreen() {
       initialRouteName={requestsName}
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarIcon: ({ focused, color }) => {
-          let iconName: string = "";
-          let iconType: string = "";
-          let rn = route.name;
+        tabBarIcon: ({ focused }) => {
+          let iconElement: JSX.Element = <></>;
 
-          switch (rn) {
+          switch (route.name) {
             case requestsName:
-              iconName = focused ? "menu" : "menu";
-              iconType = "ionicon";
+              iconElement = (
+                <IoMenu size={20} color={theme.iconPrimary} />
+              );
               break;
             case addRequestName:
-              iconName = focused ? "add-circle" : "add-circle-outline";
-              iconType = "ionicon";
-
+              iconElement = focused ? (
+                <IoAddCircle size={20} color={theme.iconPrimary} />
+              ) : (
+                <IoAddCircleOutline size={20} color={theme.iconPrimary} />
+              );
               break;
           }
 
-          return (
-            <Icon name={iconName} type={iconType} color={theme.iconPrimary} />
-          );
+          return iconElement;
         },
         indicatorStyle: {
           backgroundColor: "#4CBB17",
@@ -48,13 +50,13 @@ export default function RequestAqarScreen() {
           paddingBottom: 12,
           fontSize: 10,
           fontWeight: "bold",
-          color: `${theme.dark ? theme.text : "#808080"}`,
+          color: theme.dark ? theme.text : "#808080",
         },
         tabBarStyle: {
           paddingBottom: 5,
           paddingTop: 5,
           height: 65,
-          backgroundColor: `${theme.navigatorBackground}`,
+          backgroundColor: theme.navigatorBackground,
         },
       })}
     >

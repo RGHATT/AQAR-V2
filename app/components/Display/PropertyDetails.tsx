@@ -18,6 +18,9 @@ import {
 } from "../../context/actions/userProfileActions";
 import { useTheme } from "../../context/themeContext";
 import i18n from "../../i18n/I18n";
+import { IoResize } from "react-icons/io5";
+import { IoMdHeartEmpty, IoMdHeart } from "react-icons/io";
+import { MdDoorFront, MdStairs, MdLocationOn } from "react-icons/md";
 
 interface IPropertyDetailsProps {
   navigationObj: any;
@@ -110,7 +113,7 @@ export default function PropertyDetails({
             </Text>
             <View style={tailwind`flex flex-row`}>
               <View style={tailwind` flex-row items-center justify-center`}>
-                <Icon
+                <IoResize
                   name="resize-sharp"
                   size={20}
                   color={"#4CBB17"}
@@ -124,7 +127,7 @@ export default function PropertyDetails({
               </View>
 
               <View style={tailwind` flex-row items-center justify-center`}>
-                <Icon
+                <MdDoorFront
                   name="door-front"
                   size={20}
                   color={"#4CBB17"}
@@ -138,7 +141,7 @@ export default function PropertyDetails({
               </View>
 
               <View style={tailwind`flex-row items-center justify-center`}>
-                <Icon
+                <MdStairs
                   name="stairs"
                   size={20}
                   color={"#4CBB17"}
@@ -154,7 +157,7 @@ export default function PropertyDetails({
             <View
               style={tailwind` flex-row justify-center ml-1 h-3/12 max-w-10/12 items-center  `}
             >
-              <Icon
+              <MdLocationOn
                 name="location-pin"
                 size={20}
                 color={"#4CBB17"}
@@ -176,12 +179,11 @@ export default function PropertyDetails({
               activeOpacity={0.8}
               style={tailwind`flex justify-center  bg-[${theme.background}] rounded-full w-10 h-10 `}
             >
-              <Icon
-                size={30}
-                name={isFavorited ? "heart" : "heart-outline"}
-                type="ionicon"
-                color="#4CBB17"
-              />
+              {isFavorited ? (
+                <IoMdHeart size={35} color="#4CBB17" style={{padding: 4}} />
+              ) : (
+                <IoMdHeartEmpty size={32} color="#5CBB17" style={{padding: 4}}/>
+              )}
             </TouchableOpacity>
             <Text
               style={tailwind`font-bold text-[${theme.text}] mt-1 text-base`}

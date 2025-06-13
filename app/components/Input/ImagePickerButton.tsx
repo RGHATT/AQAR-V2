@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity, Image } from "react-native";
 import React, { useState } from "react";
 import tailwind from "twrnc";
-import Ionicons from "react-native-vector-icons/Ionicons";
+import { IoImage } from "react-icons/io5";
 import {
   launchCamera,
   Asset,
@@ -70,7 +70,7 @@ export default function ImagePickerButton({
             }}
           />
         ) : (
-          <Ionicons name="image" size={25} color="green" />
+          <IoImage name="image" size={25} color="green" />
         )}
       </TouchableOpacity>
     </View>

@@ -12,9 +12,13 @@ import { useSelector } from "react-redux";
 import { User } from "../context/types";
 import { useTheme } from "../context/themeContext";
 import i18n from "../i18n/I18n";
-import Icon from "react-native-vector-icons/Ionicons";
 
-// Screen names
+// Icons
+import { BsHeart, BsHeartFill, BsPerson, BsPersonFill } from "react-icons/bs";
+import { IoHomeOutline, IoHome, IoMenuOutline, IoMenu } from "react-icons/io5";
+import { RiAddCircleLine, RiAddCircleFill } from "react-icons/ri";
+import { IoSettingsOutline, IoSettings } from "react-icons/io5";
+
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigator() {
@@ -32,34 +36,57 @@ export default function TabNavigator() {
       initialRouteName={homeName}
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarIcon: ({ focused, color, size }) => {
-          let iconName = "";
+        tabBarIcon: ({ focused, size }) => {
+          let IconComponent: JSX.Element = <></>;
           let label = "";
-          let rn = route.name;
 
-          switch (rn) {
+          switch (route.name) {
             case homeName:
-              iconName = focused ? "home" : "home-outline";
+              IconComponent = focused ? (
+                <IoHome size={size} color={theme.iconPrimary} />
+              ) : (
+                <IoHomeOutline size={size} color={theme.iconPrimary} />
+              );
               label = i18n.t("home");
               break;
             case addAqarName:
-              iconName = focused ? "add-circle" : "add-circle-outline";
+              IconComponent = focused ? (
+                <RiAddCircleFill size={size} color={theme.iconPrimary} />
+              ) : (
+                <RiAddCircleLine size={size} color={theme.iconPrimary} />
+              );
               label = i18n.t("add aqar");
               break;
             case requestAqarName:
-              iconName = focused ? "menu" : "menu-outline";
+              IconComponent = focused ? (
+                <IoMenu size={size} color={theme.iconPrimary} />
+              ) : (
+                <IoMenuOutline size={size} color={theme.iconPrimary} />
+              );
               label = i18n.t("request aqar");
               break;
             case favouritesName:
-              iconName = focused ? "heart" : "heart-outline";
+              IconComponent = focused ? (
+                <BsHeartFill size={size} color={theme.iconPrimary} />
+              ) : (
+                <BsHeart size={size} color={theme.iconPrimary} />
+              );
               label = i18n.t("favorites");
               break;
             case profileName:
-              iconName = focused ? "person" : "person-outline";
+              IconComponent = focused ? (
+                <BsPersonFill size={size} color={theme.iconPrimary} />
+              ) : (
+                <BsPerson size={size} color={theme.iconPrimary} />
+              );
               label = i18n.t("profile");
               break;
             case adminName:
-              iconName = focused ? "settings" : "settings-outline";
+              IconComponent = focused ? (
+                <IoSettings size={size} color={theme.iconPrimary} />
+              ) : (
+                <IoSettingsOutline size={size} color={theme.iconPrimary} />
+              );
               label = i18n.t("admin");
               break;
           }
@@ -72,7 +99,7 @@ export default function TabNavigator() {
                 alignItems: "center",
               }}
             >
-              <Icon name={iconName} size={size} color={theme.iconPrimary} />
+              {IconComponent}
               <Text
                 style={{
                   marginTop: 3,
@@ -88,13 +115,12 @@ export default function TabNavigator() {
             </View>
           );
         },
-        tabBarLabel: () => null, // This ensures the default label doesn't render
+        tabBarLabel: () => null,
         tabBarStyle: {
           paddingBottom: 5,
           paddingTop: 5,
           height: 65,
-
-          backgroundColor: `${theme.navigatorBackground}`,
+          backgroundColor: theme.navigatorBackground,
         },
       })}
     >

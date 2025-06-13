@@ -11,8 +11,9 @@ import Carousel from "react-native-reanimated-carousel";
 import { GoogleMap, OverlayView, useJsApiLoader } from "@react-google-maps/api";
 import React, { useEffect, useState, useRef } from "react";
 import tailwind from "twrnc";
-import { Icon } from "@rneui/base";
-import { Ionicons } from "@expo/vector-icons"; // Added for arrow icons
+import { IoArrowBackOutline } from "react-icons/io5";
+import { IoChevronBack, IoChevronForward } from "react-icons/io5";
+import { IoMdHeartEmpty, IoMdHeart } from "react-icons/io";
 import DetailsIcon from "../components/Display/DetailsIcon";
 import PosterProfile from "../components/Profile/PosterProfile";
 import PropertyFacility from "../components/Display/PropertyFacility";
@@ -27,6 +28,7 @@ import { useTheme } from "../context/themeContext";
 import { darkMapStyle, lightMapStyle } from "../components/Map/mapStyles";
 import i18n from "../i18n/I18n";
 import { INITIAL_REGION } from "../components/constants";
+import { Icon } from "@rneui/base";
 
 export default function PropertyDetailsScreen({ route, navigation }: any) {
   const [imageViewVisible, setImageViewVisible] = useState(false);
@@ -139,7 +141,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               }}
               style={tailwind`mx-4 mt-2`}
             >
-              <Icon
+              <IoArrowBackOutline
                 size={40}
                 name="arrow-back-outline"
                 type="ionicon"
@@ -166,14 +168,18 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
               onPress={() => goToPrevious(modalCarouselRef)}
               accessibilityLabel="Previous image"
             >
-              <Ionicons name="chevron-back" size={24} color="white" />
+              <IoChevronBack name="chevron-back" size={24} color="white" />
             </TouchableOpacity>
             <TouchableOpacity
               style={tailwind`absolute right-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 rounded-full p-2`}
               onPress={() => goToNext(modalCarouselRef)}
               accessibilityLabel="Next image"
             >
-              <Ionicons name="chevron-forward" size={24} color="white" />
+              <IoChevronForward
+                name="chevron-forward"
+                size={24}
+                color="white"
+              />
             </TouchableOpacity>
           </View>
         </View>
@@ -187,7 +193,7 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             }}
             style={tailwind`ml-3.5 mt-1`}
           >
-            <Icon
+            <IoArrowBackOutline
               size={30}
               name="arrow-back-outline"
               type="ionicon"
@@ -221,14 +227,14 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             onPress={() => goToPrevious(mainCarouselRef)}
             accessibilityLabel="Previous image"
           >
-            <Ionicons name="chevron-back" size={24} color="white" />
+            <IoChevronBack name="chevron-back" size={24} color="white" />
           </TouchableOpacity>
           <TouchableOpacity
             style={tailwind`absolute right-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 rounded-full p-2`}
             onPress={() => goToNext(mainCarouselRef)}
             accessibilityLabel="Next image"
           >
-            <Ionicons name="chevron-forward" size={24} color="white" />
+            <IoChevronForward name="chevron-forward" size={24} color="white" />
           </TouchableOpacity>
         </View>
 
@@ -265,12 +271,15 @@ export default function PropertyDetailsScreen({ route, navigation }: any) {
             activeOpacity={0.8}
             style={tailwind`flex justify-center ml-auto bg-[${theme.primary}] rounded-full w-12 h-12 mr-7`}
           >
-            <Icon
-              size={30}
-              name={isFavorited ? "heart" : "heart-outline"}
-              type="ionicon"
-              color="#4CBB17"
-            />
+            {isFavorited ? (
+              <IoMdHeart size={35} color="#4CBB17" style={{ padding: 4 }} />
+            ) : (
+              <IoMdHeartEmpty
+                size={35}
+                color="#5CBB17"
+                style={{ padding: 4 }}
+              />
+            )}
           </TouchableOpacity>
         </View>
         <View style={tailwind`flex flex-row w-full items-center my-2`}>
