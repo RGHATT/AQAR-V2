@@ -20,12 +20,14 @@ import * as Application from "expo-application";
 import {
   GoogleSignin,
   GoogleSigninButton,
+  statusCodes,
 } from "@react-native-google-signin/google-signin";
 import AlertModal from "../components/Display/AlertModal";
 import i18n from "../i18n/I18n";
 import ChangeInfo from "../components/Input/ChangeInfo";
 import { FIREBASE_AUTH } from "../firebase/config";
 import { sendPasswordResetEmail } from "firebase/auth";
+import auth from "@react-native-firebase/auth";
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -56,6 +58,8 @@ export default function LoginScreen({ navigation }: any) {
     GoogleSignin.configure({
       webClientId:
         "204853505855-an0s9621l5p61rmu217g99n9goni079s.apps.googleusercontent.com",
+      offlineAccess: true,
+      scopes: ["profile", "email"],
     });
   }, []);
   function handleLogin() {
@@ -116,28 +120,26 @@ export default function LoginScreen({ navigation }: any) {
     setIsLoading(true);
     setErrorMessage("");
     try {
-      await GoogleSignin.hasPlayServices();
-
+      await GoogleSignin.hasPlayServices({
+        showPlayServicesUpdateDialog: true,
+      });
       const { idToken } = await GoogleSignin.signIn();
-
-      // Create a Google credential with the token
-      dispatch(
-        googleSignIn(
-          idToken,
-          () => {
-            setIsLoading(false);
-            navigation.navigate("TabNavigator");
-          },
-          (error) => {
-            setErrorMessage("Error logging in using google!");
-            setIsLoading(false);
-            console.log(error);
-          }
-        )
-      );
-    } catch (e) {
+      const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+      await auth().signInWithCredential(googleCredential);
       setIsLoading(false);
-      console.log(e);
+      navigation.navigate("TabNavigator");
+    } catch (error: any) {
+      setIsLoading(false);
+      if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+        setErrorMessage("Google Sign-In was cancelled");
+      } else if (error.code === statusCodes.IN_PROGRESS) {
+        setErrorMessage("Sign-In is already in progress");
+      } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        setErrorMessage("Google Play Services not available");
+      } else {
+        setErrorMessage("Error logging in with Google: " + error.message);
+        console.error(error);
+      }
     }
   }
 

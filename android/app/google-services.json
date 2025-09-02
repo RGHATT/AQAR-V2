@@ -38,11 +38,35 @@
           }
         },
         {
+          "client_id": "204853505855-of5qi47jek5qsad8gsuhpm86rfuiud4r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.immobilier.aqarat",
+            "certificate_hash": "2d000e54482b20a33cb1a9a63fea1a3f8a8bfd82"
+          }
+        },
+        {
           "client_id": "204853505855-phk8dp3a6qambc26586eeibqtnva1a38.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.immobilier.aqarat",
             "certificate_hash": "26b7657f7f833a99d359f3db5d9b4a6c06e30721"
+          }
+        },
+        {
+          "client_id": "204853505855-so4fauvshrjfkom04qc1i08b8tdah3np.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.immobilier.aqarat",
+            "certificate_hash": "7384e952d0daa0890dd6a3c9fe045d8b593da644"
+          }
+        },
+        {
+          "client_id": "204853505855-tbu24t3tgqfbl09u02k8jkf86ui50hqv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.immobilier.aqarat",
+            "certificate_hash": "5c161b0e8f919b4213de35be88cc17a554c8b6f5"
           }
         },
         {

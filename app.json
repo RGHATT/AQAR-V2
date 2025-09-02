@@ -12,9 +12,7 @@
       "backgroundColor": "#ffffff"
     },
     "plugins": [
-      [
-        "@react-native-google-signin/google-signin"
-      ],
+      ["@react-native-google-signin/google-signin"],
       "expo-localization",
       [
         "expo-image-picker",
@@ -32,9 +30,7 @@
       ],
       "expo-router"
     ],
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "userInterfaceStyle": "automatic",
       "supportsTablet": true,
@@ -46,7 +42,7 @@
     },
     "android": {
       "versionCode": 5,
-      "googleServicesFile": "./android/google-services.json",
+      "googleServicesFile": "android/google-services.json",
       "userInterfaceStyle": "automatic",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
